@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RENDERFLOW - Admin</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:sans-serif;background:#0b0e1a;color:white}
+  .topbar{background:#12152b;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffd70055;position:sticky;top:0;z-index:10}
+  .topbar b{font-size:19px} .topbar b span{color:#ffd700}
+  .wrap{max-width:900px;margin:auto;padding:16px}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+  .stat{background:linear-gradient(135deg,#1a2340,#12192d);border:1px solid #ffffff22;border-radius:14px;padding:16px;text-align:center}
+  .stat b{font-size:28px;color:#ffd700;display:block}
+  .stat span{font-size:12px;color:#94a3b8}
+  .tabs{display:flex;gap:8px;margin:12px 0}
+  .tabs button{flex:1;padding:12px;border:none;border-radius:99px;background:#1e2336;color:white;font-weight:800;cursor:pointer}
+  .tabs button.active{background:#ffd700;color:#000}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid #2b324d;background:#1e2336;color:white;font-size:15px;margin:6px 0}
+  .btn{padding:12px 18px;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+  .green{background:#25D366;color:white;width:100%}
+  .gold{background:#ffd700;color:#000}
+  .card{background:#141a2e;border:1px solid #ffffff15;border-radius:14px;padding:14px;margin:10px 0;display:flex;gap:12px;align-items:center}
+  .card img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+  .avatar{width:48px;height:48px;border-radius:50%;background:#ffd700;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0}
+  .card small{color:#94a3b8;line-height:1.6}
+  .badge{font-size:11px;padding:3px 8px;border-radius:99px;font-weight:800}
+  .badge-g{background:#4285F4;color:white} .badge-p{background:#22c55e;color:white}
+  .wa{background:#25D366;color:white;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}
+  .call{background:#6366f1;color:white;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:800}
+  #loginBox{max-width:380px;margin:80px auto;text-align:center;background:#12192d;padding:26px;border-radius:18px;border:2px solid #ffd700}
+  .search-row{display:flex;gap:8px} .search-row input{flex:1}
+</style>
+</head>
+<body>
+
+<div id="loginBox">
+  <div style="font-size:50px">👑</div>
+  <h2>RENDERFLOW <span style="color:#ffd700">Admin</span></h2>
+  <p style="color:#94a3b8;font-size:13px">Owner Only - Customers ලට මේ Page එක පේන්නේ නෑ</p>
+  <input id="adminPass" type="password" placeholder="Admin Password">
+  <button class="btn green" onclick="checkAdmin()">Login to Dashboard →</button>
+  <p id="loginMsg" style="color:#ff6b6b;font-size:13px"></p>
+  <p style="font-size:11px;color:#94a3b8">Password: <b style="color:#ffd700">admin123</b></p>
+</div>
+
+<div id="dash" style="display:none">
+  <div class="topbar"><b>RENDERFLOW <span>ADMIN</span></b><button onclick="location.reload()" style="background:#334155;color:white" class="btn">Logout</button></div>
+  <div class="wrap">
+    <h2 style="margin:8px 0">👋 ආයුබෝවන් Sasanka!</h2>
+    <p style="color:#94a3b8;margin:0;font-size:13px" id="todayText"></p>
+
+    <div class="stats">
+      <div class="stat"><b id="statCust">0</b><span>👥 Total Customers</span></div>
+      <div class="stat"><b id="statOrd">0</b><span>📦 Total Orders</span></div>
+      <div class="stat"><b id="statToday">0</b><span>🔥 Today Orders</span></div>
+    </div>
+
+    <div class="search-row">
+      <input id="searchInput" placeholder="🔍 Customer Name / Phone / Email හොයන්න..." oninput="renderAdmin()">
+      <button class="btn gold" onclick="loadData()">🔄 Refresh</button>
+    </div>
+
+    <div class="tabs">
+      <button id="tabCust" class="active" onclick="showTab('cust')">👥 Customers</button>
+      <button id="tabOrd" onclick="showTab('ord')">📦 Orders</button>
+    </div>
+
+    <button class="btn" style="background:#22c55e;color:white;width:100%" onclick="exportCSV()">⬇️ Customers List Download (CSV)</button>
+
+    <div id="list"></div>
+    <p id="empty" style="text-align:center;color:#94a3b8"></p>
+  </div>
+</div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCvWm00k4DJedp6BF7CMrq-bEike94Y0w",
+  authDomain: "renderflow-c9879.firebaseapp.com",
+  projectId: "renderflow-c9879",
+  storageBucket: "renderflow-c9879.firebasestorage.app",
+  messagingSenderId: "904377594976",
+  appId: "1:904377594976:web:8221ce407fcd78c565bf05",
+  measurementId: "G-2T4D4GF47N"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+var customers=[], orders=[], tab='cust';
+document.getElementById('todayText').innerText = new Date().toLocaleDateString('en-LK',{weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+function checkAdmin(){
+  if(document.getElementById('adminPass').value === 'admin123'){
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('dash').style.display='block';
+    loadData();
+  } else { document.getElementById('loginMsg').innerText='❌ Password එක වැරදියි!'; }
+}
+function showTab(t){ tab=t; document.getElementById('tabCust').classList.toggle('active', t==='cust'); document.getElementById('tabOrd').classList.toggle('active', t==='ord'); renderAdmin(); }
+
+function loadData(){
+  document.getElementById('empty').innerText='Loading...';
+  db.collection("customers").get().then(function(s){
+    customers=[]; s.forEach(function(d){ customers.push(d.data()); });
+    return db.collection("orders").orderBy("createdAt","desc").limit(100).get();
+  }).then(function(s){
+    orders=[]; s.forEach(function(d){ orders.push(d.data()); });
+    document.getElementById('empty').innerText='';
+    renderAdmin();
+  }).catch(function(e){ document.getElementById('empty').innerText='⚠️ Firestore ON කරලා නෑ! Firebase → Build → Firestore Database → Create database → Start in test mode කරන්න.'; });
+}
+
+function renderAdmin(){
+  var q = document.getElementById('searchInput').value.toLowerCase();
+  document.getElementById('statCust').innerText = customers.length;
+  document.getElementById('statOrd').innerText = orders.length;
+  var today = new Date().toLocaleDateString();
+  document.getElementById('statToday').innerText = orders.filter(function(o){ return (o.created||'').includes(today) || (o.createdAt||'').includes(new Date().toISOString().slice(0,10)); }).length;
+  var list = document.getElementById('list');
+
+  if(tab==='cust'){
+    var f = customers.filter(function(c){ return ((c.name||'')+' '+(c.phone||'')+' '+(c.email||'')).toLowerCase().includes(q); });
+    if(f.length===0){ list.innerHTML='<p style="text-align:center;color:#94a3b8">Customers ලා නෑ</p>'; return; }
+    list.innerHTML = f.map(function(c){
+      var phoneClean = (c.phone||'').replace(/^0/,'');
+      return '<div class="card">'+(c.photo?'<img src="'+c.photo+'">':'<div class="avatar">'+(c.name||'?')[0]+'</div>')+'<div style="flex:1"><b>'+(c.name||'-')+'</b> <span class="badge '+(c.google?'badge-g':'badge-p')+'">'+(c.google?'Google':'Phone')+'</span><br><small>📱 '+(c.phone||'No Phone')+'<br>✉️ '+(c.email||'No Email')+'<br>🏢 '+(c.business||'-')+'<br>🕒 '+(c.lastLogin||'')+'</small></div><div style="display:flex;flex-direction:column;gap:6px"><a class="wa" href="https://wa.me/94'+phoneClean+'" target="_blank">WhatsApp 💬</a><a class="call" href="tel:'+(c.phone||'')+'">Call 📞</a></div></div>';
+    }).join('');
+  } else {
+    var f2 = orders.filter(function(o){ return ((o.name||'')+' '+(o.phone||'')+' '+(o.designs||'')).toLowerCase().includes(q); });
+    if(f2.length===0){ list.innerHTML='<p style="text-align:center;color:#94a3b8">Orders නෑ</p>'; return; }
+    list.innerHTML = f2.map(function(o){
+      return '<div class="card"><div class="avatar" style="background:#22c55e">📦</div><div style="flex:1"><b>'+(o.designs||'-')+'</b><br><small>👤 '+(o.name||'-')+' | 📱 '+(o.phone||'-')+'<br>💰 '+(o.budget||'-')+' | 📅 '+(o.date||'-')+' | 🎁 '+(o.code||'-')+'<br>📝 '+(o.details||'')+'<br>🕒 '+(o.created||'')+'</small></div></div>';
+    }).join('');
+  }
+}
+
+function exportCSV(){
+  var rows = [['Name','Phone','Email','Business','Type','LastLogin']];
+  customers.forEach(function(c){ rows.push([c.name||'', c.phone||'', c.email||'', c.business||'', c.google?'Google':'Phone', c.lastLogin||'']); });
+  var csv = rows.map(function(r){ return r.map(function(x){ return '"'+String(x).replace(/"/g,'""')+'"'; }).join(','); }).join('\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='renderflow-customers.csv'; a.click();
+}
+</script>
+</body>
+</html>
