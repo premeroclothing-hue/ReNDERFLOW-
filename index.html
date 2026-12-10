@@ -88,12 +88,15 @@
   .admin-tabs { display: flex; gap: 8px; margin: 12px 0; }
   .admin-tabs button { flex: 1; background: #1e2336; color: white; padding: 10px; }
   .admin-tabs button.active { background: #ffd700; color: #000; }
-    .design-by { display: flex; align-items: center; justify-content: center; gap: 10px; background: rgba(255,215,0,0.08); border: 1px solid rgba(255,215,0,0.3); padding: 12px; border-radius: 99px; margin: 20px auto; max-width: 320px; }
-.design-by img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd700; }
-.design-by b { color: #ffd700; font-size: 14px; display: block; text-align: left; }
-.design-by span { font-size: 11px; color: #94a3b8; display: block; text-align: left; }
-.design-by-float { position: fixed; bottom: 60px; left: 12px; z-index: 9997; background: rgba(0,0,0,0.7); border: 1px solid #ffd700; padding: 6px 10px 6px 6px; border-radius: 99px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; }
-.design-by-float img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+  .design-by { display: flex; align-items: center; justify-content: center; gap: 10px; background: rgba(255,215,0,0.08); border: 1px solid rgba(255,215,0,0.3); padding: 12px; border-radius: 99px; margin: 20px auto; max-width: 320px; }
+  .design-by img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd700; }
+  .design-by b { color: #ffd700; font-size: 14px; display: block; text-align: left; }
+  .design-by span { font-size: 11px; color: #94a3b8; display: block; text-align: left; }
+  .design-by-float { position: fixed; bottom: 60px; left: 12px; z-index: 9997; background: rgba(0,0,0,0.7); border: 1px solid #ffd700; padding: 6px 10px 6px 6px; border-radius: 99px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; }
+  .design-by-float img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+  .order-status{font-size:11px;padding:4px 10px;border-radius:99px;font-weight:800;display:inline-block}
+  .st-Pending{background:#f59e0b;color:#000} .st-Accepted{background:#3b82f6;color:white} .st-Working{background:#a855f7;color:white} .st-Done{background:#22c55e;color:white} .st-Rejected{background:#ef4444;color:white}
+  .status-msg{font-size:12px;color:#94a3b8;margin-top:4px}
 </style>
 </head>
 <body>
@@ -126,7 +129,7 @@
 <div id="loginModal"><div class="login-card">
   <div class="login-avatar">📱</div><div id="loginSuccess">🎉</div>
   <h2 id="loginTitle" style="margin:6px 0">Welcome Back! 👋</h2>
-  <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px">Phone Number එකෙන් Login වෙන්න!</p>
+  <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px">Phone Number එකෙන් Login වෙන්න! (අනිවාර්ය නෑ)</p>
   <div class="login-tabs"><button id="tabLogin" class="active" onclick="switchTab('login')">Login</button><button id="tabSignup" onclick="switchTab('signup')">Sign Up</button></div>
   <div id="loginFormBox" style="text-align:left">
     <label>WhatsApp Number *</label><input id="loginPhone" class="login-input" placeholder="07XXXXXXXX">
@@ -134,7 +137,7 @@
     <div id="signupExtra" style="display:none"><label>Full Name *</label><input id="signupName" class="login-input" placeholder="Ex: Sasanka"><label>Business Name</label><input id="signupBusiness" class="login-input" placeholder="Ex: Sasanka Designs"></div>
     <button class="green" onclick="doAuth()" id="authBtn">Login → 🚀</button>
     <div class="login-msg" id="loginMsg"></div>
-    <p style="font-size:11px;color:#94a3b8;text-align:center">🔒 පළවෙනි පාර නම් Sign Up Tab එකෙන් Account එකක් හදන්න</p>
+    <p style="font-size:11px;color:#94a3b8;text-align:center">🔒 පළවෙනි පාර නම් Sign Up Tab එකෙන් Account එකක් හදන්න<br>Login නැතුවත් Order දාන්න පුළුවන් ✅</p>
   </div>
   <button onclick="document.getElementById('loginModal').classList.remove('show')" style="background:#334155;color:white;margin-top:8px">Close ✕</button>
 </div></div>
@@ -186,7 +189,7 @@
 
 <div class="box" id="order">
   <h2>🎅 Order Your Design</h2>
-  <p id="loginHint" style="background:#334155;padding:10px;border-radius:8px;font-size:13px">👤 Login වෙලා නැද්ද? <b style="color:#ffd700;cursor:pointer" onclick="document.getElementById('loginModal').classList.add('show')">Login වෙන්න ✨</b></p>
+  <p style="background:rgba(86,255,177,0.1);border:1px solid rgba(86,255,177,0.4);padding:10px;border-radius:8px;font-size:13px">✅ Login නැතුවත් Order දාන්න පුළුවන්! Login වුනොත් Status එක Auto පේනවා.</p>
   <div class="card"><form id="briefForm">
     <label>Full Name *</label><input id="name" placeholder="Ex: Sasanka" required>
     <label>WhatsApp Number *</label><input id="phone" placeholder="07XXXXXXXX" required>
@@ -202,7 +205,16 @@
     <label>Needed Date *</label><input type="date" id="deadline" required>
     <label>Details</label><textarea id="details" placeholder="Shop name? Colours? Style?"></textarea>
     <button type="submit" class="green">SUBMIT - Send on WhatsApp → 💬</button>
-  </form><div id="myOrdersBox" class="my-orders" style="display:none"><b>📦 My Orders:</b><div id="myOrdersList"></div></div></div>
+  </form>
+  <div id="myOrdersBox" class="my-orders" style="display:none"><b>📦 My Orders:</b><div id="myOrdersList"></div></div>
+  <div style="background:rgba(255,215,0,0.08);border:1px dashed #ffd700;border-radius:10px;padding:12px;margin-top:12px">
+    <b>🔍 Login නැතුව Order Status බලන්න</b>
+    <p style="font-size:12px;color:#94a3b8;margin:4px 0">Order එක දැම්ම Phone Number එක ගහන්න</p>
+    <input id="trackPhone" placeholder="07XXXXXXXX" style="margin:0">
+    <button onclick="trackOrderByPhone()" style="background:#ffd700;color:#000;width:100%;margin-top:8px">Track My Order 🔍</button>
+    <div id="trackResult"></div>
+  </div>
+  </div>
 </div>
 
 <p style="color:#94a3b8;font-size:13px;padding:20px">🎄 RENDERFLOW © 2026 - 2027 | WhatsApp: 071 53 75 553<br><span style="color:#334155;cursor:pointer;font-size:11px" onclick="document.getElementById('adminModal').classList.add('show')">👑 Admin</span></p>
@@ -254,13 +266,48 @@ function loginSuccess(u){ localStorage.setItem('rf_current', JSON.stringify(u));
 function doLogout(){ localStorage.removeItem('rf_current'); updateLoginUI(); document.getElementById('name').value=''; document.getElementById('phone').value=''; document.getElementById('business').value=''; }
 function updateLoginUI(){
   var u=getCurrentUser(); var chip=document.getElementById('userChip');
-  if(u){ chip.style.display='inline-flex'; chip.innerHTML='👋 '+u.name; document.getElementById('loginBtn').style.display='none'; document.getElementById('logoutBtn').style.display='inline-block'; document.getElementById('welcomeBox').style.display='block'; document.getElementById('welcomeName').innerText=u.name; document.getElementById('loginHint').style.display='none'; showMyOrders(); }
-  else { chip.style.display='none'; document.getElementById('loginBtn').style.display='inline-block'; document.getElementById('logoutBtn').style.display='none'; document.getElementById('welcomeBox').style.display='none'; document.getElementById('loginHint').style.display='block'; document.getElementById('myOrdersBox').style.display='none'; }
+  if(u){ chip.style.display='inline-flex'; chip.innerHTML='👋 '+u.name; document.getElementById('loginBtn').style.display='none'; document.getElementById('logoutBtn').style.display='inline-block'; document.getElementById('welcomeBox').style.display='block'; document.getElementById('welcomeName').innerText=u.name; showMyOrders(); }
+  else { chip.style.display='none'; document.getElementById('loginBtn').style.display='inline-block'; document.getElementById('logoutBtn').style.display='none'; document.getElementById('welcomeBox').style.display='none'; document.getElementById('myOrdersBox').style.display='none'; }
 }
 function fillOrderForm(u){ if(!u) return; document.getElementById('name').value=u.name||''; if(u.phone) document.getElementById('phone').value=u.phone; if(u.business) document.getElementById('business').value=u.business; }
 function showMyOrders(){
-  var u=getCurrentUser(); if(!u) return; var key='rf_orders_'+(u.phone||u.email||'google'); var orders=[]; try{ orders=JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){}
-  if(orders.length>0){ document.getElementById('myOrdersBox').style.display='block'; document.getElementById('myOrdersList').innerHTML=orders.slice(-3).reverse().map(function(o){ return '<div style="border-bottom:1px solid rgba(255,255,255,0.1);padding:6px 0">📦 '+o.designs+' - <b>'+o.date+'</b> - '+o.code+'</div>'; }).join(''); }
+  var u=getCurrentUser(); if(!u) return;
+  var box=document.getElementById('myOrdersBox'); box.style.display='block';
+  document.getElementById('myOrdersList').innerHTML='Loading... ⏳';
+  db.collection("orders").where("phone","==",u.phone).orderBy("createdAt","desc").limit(10).get().then(function(snap){
+    if(snap.empty){ document.getElementById('myOrdersList').innerHTML='<p style="color:#94a3b8">තවම Orders නෑ. පළවෙනි Order එක දාන්න! ✨</p>'; return; }
+    var html='';
+    snap.forEach(function(doc){
+      var o=doc.data(); var st=o.status||'Pending'; var msg='';
+      if(st==='Pending') msg='⏳ ඔයාගේ Order එක අපි බැලුවේ නෑ තාම, ටිකක් ඉන්න!';
+      if(st==='Accepted') msg='✅ Order එක බාරගත්තා! අපි වැඩේ පටන් ගන්නවා!';
+      if(st==='Working') msg='🎨 ඔයාගේ Design එක දැන් හදමින් ඉන්නවා!';
+      if(st==='Done') msg='🏁 Design එක ඉවරයි! WhatsApp එක බලන්න! 🎉';
+      if(st==='Rejected') msg='❌ සමාවෙන්න, මේ Order එක බාරගන්න බැරි වුනා. WhatsApp Msg එකක් දාන්න!';
+      html+='<div style="border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px;margin:8px 0;text-align:left"><b>📦 '+(o.designs||'-')+'</b> <span class="order-status st-'+st+'">'+st+'</span><br><small>📅 '+(o.date||'-')+' | 💰 '+(o.budget||'-')+' | 🎁 '+(o.code||'-')+'</small><br><div class="status-msg">'+msg+'</div></div>';
+    });
+    document.getElementById('myOrdersList').innerHTML=html+'<button onclick="showMyOrders()" style="background:#334155;color:white;padding:8px 14px;margin-top:6px;font-size:12px;width:auto">🔄 Status Refresh කරන්න</button>';
+  }).catch(function(e){ document.getElementById('myOrdersList').innerHTML='⚠️ Load වුනේ නෑ - Refresh කරන්න'; });
+}
+function trackOrderByPhone(){
+  var phone=document.getElementById('trackPhone').value.trim();
+  var box=document.getElementById('trackResult');
+  if(phone.length<9){ box.innerHTML='<p style="color:#ff6b6b">⚠️ Number එක හරියට ගහන්න!</p>'; return; }
+  box.innerHTML='Searching... ⏳';
+  db.collection("orders").where("phone","==",phone).orderBy("createdAt","desc").limit(5).get().then(function(snap){
+    if(snap.empty){ box.innerHTML='<p style="color:#ff6b6b">❌ මේ Number එකෙන් Orders නෑ!</p>'; return; }
+    var html='';
+    snap.forEach(function(doc){
+      var o=doc.data(); var st=o.status||'Pending'; var msg='';
+      if(st==='Pending') msg='⏳ අපි බැලුවේ නෑ තාම';
+      if(st==='Accepted') msg='✅ බාරගත්තා!';
+      if(st==='Working') msg='🎨 හදමින් ඉන්නවා!';
+      if(st==='Done') msg='🏁 ඉවරයි! WhatsApp බලන්න! 🎉';
+      if(st==='Rejected') msg='❌ බාරගන්න බැරි වුනා';
+      html+='<div style="border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px;margin:8px 0;text-align:left"><b>📦 '+(o.designs||'-')+'</b> <span class="order-status st-'+st+'">'+st+'</span><br><small>📅 '+(o.date||'-')+' | 💰 '+(o.budget||'-')+'</small><br><span style="font-size:12px;color:#94a3b8">'+msg+'</span></div>';
+    });
+    box.innerHTML=html;
+  }).catch(function(e){ box.innerHTML='⚠️ Error: '+e.message; });
 }
 updateLoginUI(); var cu=getCurrentUser(); if(cu) fillOrderForm(cu);
 
@@ -273,7 +320,7 @@ function checkAdmin(){
 function showAdminTab(t){ adminTab=t; document.getElementById('tabCust').classList.toggle('active', t==='cust'); document.getElementById('tabOrd').classList.toggle('active', t==='ord'); renderAdmin(); }
 function loadAdminData(){
   document.getElementById('adminEmpty').innerText='Loading...';
-  db.collection("customers").get().then(function(snap){ adminCustomers=[]; snap.forEach(function(d){ adminCustomers.push(d.data()); }); return db.collection("orders").orderBy("createdAt","desc").limit(50).get(); }).then(function(snap){ adminOrders=[]; snap.forEach(function(d){ adminOrders.push(d.data()); }); document.getElementById('adminEmpty').innerText=''; renderAdmin(); }).catch(function(e){ document.getElementById('adminEmpty').innerText='⚠️ Firestore Error: '+e.message; });
+  db.collection("customers").get().then(function(snap){ adminCustomers=[]; snap.forEach(function(d){ adminCustomers.push(d.data()); }); return db.collection("orders").orderBy("createdAt","desc").limit(50).get(); }).then(function(snap){ adminOrders=[]; snap.forEach(function(d){ var oo=d.data(); oo._id=d.id; if(!oo.status) oo.status='Pending'; adminOrders.push(oo); }); document.getElementById('adminEmpty').innerText=''; renderAdmin(); }).catch(function(e){ document.getElementById('adminEmpty').innerText='⚠️ Firestore Error: '+e.message; });
 }
 function renderAdmin(){
   document.getElementById('statCustomers').innerText=adminCustomers.length;
@@ -285,7 +332,7 @@ function renderAdmin(){
     list.innerHTML=adminCustomers.map(function(c){ return '<div class="cust-row"><div style="width:40px;height:40px;border-radius:50%;background:#ffd700;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900">'+(c.name||'?')[0]+'</div><div style="flex:1"><b>'+(c.name||'-')+'</b><br><small>📱 '+(c.phone||'No Phone')+' | ✉️ '+(c.email||'No Email')+'<br>🏢 '+(c.business||'-')+' | 📱 Phone | '+ (c.lastLogin||'') +'</small></div><a href="https://wa.me/94'+(c.phone||'').replace(/^0/,'')+'" target="_blank" style="background:#25D366;color:white;padding:6px 10px;border-radius:8px;text-decoration:none;font-size:12px">WhatsApp</a></div>'; }).join('');
   } else {
     if(adminOrders.length===0){ list.innerHTML='<p style="text-align:center;color:#94a3b8">තවම Orders නෑ</p>'; return; }
-    list.innerHTML=adminOrders.map(function(o){ return '<div class="cust-row"><div style="flex:1"><b>📦 '+(o.designs||'-')+'</b><br><small>👤 '+(o.name||'-')+' | 📱 '+(o.phone||'-')+'<br>💰 '+(o.budget||'-')+' | 📅 '+(o.date||'-')+' | 🎁 '+(o.code||'-')+'<br>📝 '+(o.details||'')+'</small></div></div>'; }).join('');
+    list.innerHTML=adminOrders.map(function(o){ var st=o.status||'Pending'; return '<div class="cust-row"><div style="flex:1"><b>📦 '+(o.designs||'-')+'</b> <span class="order-status st-'+st+'">'+st+'</span><br><small>👤 '+(o.name||'-')+' | 📱 '+(o.phone||'-')+'<br>💰 '+(o.budget||'-')+' | 📅 '+(o.date||'-')+' | 🎁 '+(o.code||'-')+'<br>📝 '+(o.details||'')+'</small></div></div>'; }).join('');
   }
 }
 
@@ -295,8 +342,10 @@ document.getElementById('briefForm').addEventListener('submit', function(e){
   var s=[...document.querySelectorAll('input[name="service[]"]')].filter(b=>b.checked).map(b=>b.value);
   if(s.length==0){ alert('Please select one design!'); return; }
   var cu2=getCurrentUser();
-  db.collection("orders").add({ name:name, phone:phone, business:business, designs:s.join(", "), budget:budget, date:deadline, code:giftCodeField, details:details, createdAt: new Date().toISOString(), created: new Date().toLocaleString() }).catch(function(e){ console.log(e); });
-  if(cu2){ var key='rf_orders_'+(cu2.phone||cu2.email||'google'); var arr=[]; try{ arr=JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){} arr.push({designs:s.join(', '), date:deadline, code:giftCodeField}); localStorage.setItem(key, JSON.stringify(arr)); showMyOrders(); }
+  db.collection("orders").add({ name:name, phone:phone, business:business, designs:s.join(", "), budget:budget, date:deadline, code:giftCodeField, details:details, status:"Pending", createdAt: new Date().toISOString(), created: new Date().toLocaleString() }).catch(function(e){ console.log(e); });
+  if(cu2){ var key='rf_orders_'+(cu2.phone||cu2.email||'google'); var arr=[]; try{ arr=JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){} arr.push({designs:s.join(', '), date:deadline, code:giftCodeField}); localStorage.setItem(key, JSON.stringify(arr)); }
+  document.getElementById('trackPhone').value = phone;
+  setTimeout(function(){ showMyOrders(); trackOrderByPhone(); }, 800);
   var msg="*NEW ORDER - RENDERFLOW*%0A%0A*Name:* "+name+"%0A*Phone:* "+phone+"%0A*Business:* "+business+"%0A%0A*Designs:* "+s.join(", ")+"%0A*Budget:* "+budget+"%0A*Date:* "+deadline+"%0A*Gift Code:* "+giftCodeField+"%0A%0A*Details:* "+details;
   window.open("https://wa.me/94715375553?text="+msg, '_blank');
 });
