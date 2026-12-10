@@ -1,121 +1,343 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RENDERFLOW</title>
+<title>RENDERFLOW - Christmas & New Year Special</title>
 <style>
-body{background:#090b12;color:white;font-family:sans-serif;margin:0;padding:0;text-align:center}
-nav{background:#0c0e18;padding:15px;display:flex;justify-content:space-between}
-.logo{font-weight:900;font-size:20px}
-.box{padding:30px 15px;max-width:700px;margin:auto}
-.card{background:#121521;padding:18px;border-radius:12px;margin:10px 0;text-align:left}
-input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border-radius:8px;border:none;background:#1e2336;color:white;font-size:15px}
-button{padding:13px 20px;border:none;border-radius:10px;font-weight:800;cursor:pointer}
-.green{background:#25D366;color:white;width:100%;font-size:17px}
-.purple{background:#6366f1;color:white}
-.price{color:#56FFB1;font-weight:800}
+  * { box-sizing: border-box; }
+  body {
+    background: radial-gradient(circle at top, #151b33 0%, #090b12 60%);
+    color: white;
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  /* Falling Snowflakes & Sparkles Canvas */
+  #festive-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Top Festive Banner */
+  .festive-banner {
+    background: linear-gradient(90deg, #b91c1c, #15803d, #b91c1c);
+    background-size: 200% 100%;
+    animation: bannerShift 6s ease infinite;
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  @keyframes bannerShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  nav {
+    background: #0c0e18;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    position: relative;
+  }
+
+  .logo {
+    font-weight: 900;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  .santa-hat {
+    position: absolute;
+    top: -12px;
+    left: -6px;
+    font-size: 20px;
+    transform: rotate(-18deg);
+  }
+
+  /* Twinkling Christmas Lights String */
+  .lights {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 10px;
+    height: 18px;
+    background: #090b12;
+    overflow: hidden;
+  }
+  .bulb {
+    width: 10px;
+    height: 14px;
+    border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+    margin-top: 2px;
+    animation: twinkle 1.6s infinite alternate;
+  }
+  .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; animation-delay: 0s; }
+  .bulb:nth-child(4n+2) { background: #ffd700; box-shadow: 0 0 10px #ffd700; animation-delay: 0.4s; }
+  .bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 0.8s; }
+  .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.2s; }
+  @keyframes twinkle {
+    0% { opacity: 0.45; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1.08); }
+  }
+
+  .box {
+    padding: 30px 15px;
+    max-width: 700px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 215, 0, 0.12);
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    color: #ffd700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    background: linear-gradient(90deg, #ffffff, #ffd700, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card {
+    background: #121521;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 12px 0;
+    text-align: left;
+    border: 1px solid rgba(255, 215, 0, 0.18);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 215, 0, 0.45);
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0 12px;
+    border-radius: 8px;
+    border: 1px solid #2b324d;
+    background: #1e2336;
+    color: white;
+    font-size: 15px;
+  }
+  input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    accent-color: #22c55e;
+  }
+
+  button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .green { background: #25D366; color: white; width: 100%; font-size: 17px; }
+  .purple {
+    background: linear-gradient(90deg, #ef4444, #6366f1);
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.35);
+  }
+  .price { color: #56FFB1; font-weight: 800; }
 </style>
 </head>
 <body>
 
+<canvas id="festive-canvas"></canvas>
 
-<nav><div class="logo"><img src="logo.jpg" style="width:40px;height:px;border-radius:50%;vertical-align:middle"> RENDERFLOW</div>
- 
+<div class="festive-banner">
+  🎄 Merry Christmas &amp; Happy New Year 2027! ✨ Festive Designs &amp; Sale Posters Ready in 24H 🎆
+</div>
 
- <a href="https://wa.me/94775979930"><button class="green" style="width:auto;padding:8px 14px">WhatsApp 💬</button></a></nav>
+<nav>
+  <div class="logo">
+    <span class="logo-wrap">
+      <span class="santa-hat">🎅</span>
+      <img src="logo.jpg" style="width:40px;height:40px;object-fit:cover;border-radius:50%;vertical-align:middle">
+    </span>
+    RENDERFLOW ✨
+  </div>
+  <a href="https://wa.me/94775979930" target="_blank"><button class="green" style="width:auto;padding:8px 14px">WhatsApp 💬</button></a>
+</nav>
 
-<div class="box">
-<h1>Your Idea.<br>We Render It Beautifully.</h1>
-<p>Logo, Poster, Social Post, Business Card - හැමදේම Professional විදිහට.</p>
-<p>⭐ 100kClients | ⚡ 24H Delivery | 💰 From Rs.500</p>
-<a href="#order"><button class="purple">Order Now →</button></a>
+<!-- Christmas Fairy Lights -->
+<div class="lights" aria-hidden="true">
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
 </div>
 
 <div class="box">
-<h2>What We Do</h2>
-<div class="card">🎯 <b>Logo Design</b> - Brand එකට ගැලපෙන Logo එකක්<br><span class="price">From Rs.1,500</span></div>
-<div class="card">📢 <b>Poster / Flyer</b> - Shop, Event Poster<br><span class="price">From Rs.800</span></div>
-<div class="card">📱 <b>Social Media Post</b> - Page Grow කරන්න<br><span class="price">From Rs.500</span></div>
-<div class="card">💼 <b>Business Card</b> - Print Ready<br><span class="price">From Rs.1,000</span></div>
-<div class="card">🖼️ <b>Banner / Thumbnail</b> - YouTube, FB Cover<br><span class="price">From Rs.700</span></div>
-<div class="card">📦 <b>Packaging</b> - Product Label<br><span class="price">From Rs.2,500</span></div>
+  <div class="hero-badge">🎁 Season's Greetings • 2026 / 2027</div>
+  <h1>Your Idea.<br>We Render It Beautifully.</h1>
+  <p>Logo, Poster, Social Post, Business Card - හැමදේම Professional විදිහට. 🎄</p>
+  <p>⭐ 100k Clients | ⚡ 24H Delivery | 💰 From Rs.500</p>
+  <a href="https://wa.me/94715375553?text=Hi%20RENDERFLOW%2C%20I%20would%20like%20to%20order%20a%20design!" target="_blank"><button class="purple">Order Now → 💬</button></a>
 </div>
 
 <div class="box">
-<div class="box">
-
-<div class="card" style="text-align:center">
-<img src="./css.jpg" style="width:100%;border-radius:10px">
-<h3>My Design </h3>
-<p>Design by RENDERFLOW</p>
+  <h2>🎄 What We Do</h2>
+  <div class="card">🎯 <b>Logo Design</b> - Brand එකට ගැලපෙන Logo එකක්<br><span class="price">From Rs.1,500</span></div>
+  <div class="card">📢 <b>Poster / Flyer</b> - Shop, Event &amp; New Year Sale Poster<br><span class="price">From Rs.800</span></div>
+  <div class="card">📱 <b>Social Media Post</b> - Page Grow කරන්න<br><span class="price">From Rs.500</span></div>
+  <div class="card">💼 <b>Business Card</b> - Print Ready<br><span class="price">From Rs.1,000</span></div>
+  <div class="card">🖼️ <b>Banner / Thumbnail</b> - YouTube, FB Cover<br><span class="price">From Rs.700</span></div>
+  <div class="card">📦 <b>Packaging</b> - Product Label<br><span class="price">From Rs.2,500</span></div>
 </div>
 
 <div class="box">
-<h2>Pricing</h2>
-<div class="card">✅ <b>Single Design - Rs.800</b><br>1 Design + 2 Revisions + 24H Delivery</div>
-<div class="card">✅ <b>Business Pack - Rs.2,500</b> (Most Popular)<br>Logo + Poster + 3 Posts + All Files</div>
-<div class="card">✅ <b>Monthly Plan - Rs.8,000/mo</b><br>15 Social Posts + Priority Support</div>
+  <div class="card" style="text-align:center">
+    <img src="./css.jpg" style="width:100%;border-radius:10px">
+    <h3>My Design ✨</h3>
+    <p>Design by RENDERFLOW</p>
+  </div>
+</div>
+
+<div class="box">
+  <h2>🖼️ Our Work</h2>
+  <div class="card" style="text-align:center">
+    <img src="design1.jpg" style="width:100%;border-radius:10px">
+    <h3>My Design 1</h3>
+  </div>
+  <div class="card" style="text-align:center">
+    <img src="PASTE KARANA LINK EKA METHANA" style="width:100%;border-radius:10px">
+    <h3>Tech Logo</h3>
+    <p>Modern Logo for IT Company</p>
+  </div>
+  <div class="card" style="text-align:center">
+    <img src="PASTE KARANA LINK EKA METHANA" style="width:100%;border-radius:10px">
+    <h3>Shop Poster</h3>
+    <p>New Year Sale Poster 🎆</p>
+  </div>
+</div>
+
+<div class="box">
+  <h2>🎁 Pricing</h2>
+  <div class="card">✅ <b>Single Design - Rs.800</b><br>1 Design + 2 Revisions + 24H Delivery</div>
+  <div class="card">⭐ <b>Business Pack - Rs.2,500</b> (Most Popular)<br>Logo + Poster + 3 Posts + All Files</div>
+  <div class="card">🔥 <b>Monthly Plan - Rs.8,000/mo</b><br>15 Social Posts + Priority Support</div>
 </div>
 
 <div class="box" id="order">
-<h2>Order Your Design</h2>
-<div class="card">
-<form id="briefForm">
-<label>Full Name *</label><input id="name" placeholder="Ex: Sasanka" required>
-<label>WhatsApp Number *</label><input id="phone" placeholder="07XXXXXXXX" required>
-<label>Business Name</label><input id="business" placeholder="Ex: Sasanka Designs">
-<label>Design එක තෝරන්න *</label><br>
-<label><input type="checkbox" name="service[]" value="Logo Design"> Logo Design</label><br>
-<label><input type="checkbox" name="service[]" value="Poster / Flyer"> Poster / Flyer</label><br>
-<label><input type="checkbox" name="service[]" value="Business Card"> Business Card</label><br>
-<label><input type="checkbox" name="service[]" value="Social Media Post"> Social Media Post</label><br><br>
-<label>Budget</label><select id="budget"><option>Below Rs.1000</option><option>Rs.1000 - Rs.3000</option><option>Rs.3000 - Rs.5000</option><option>Above Rs.5000</option></select>
-<label>Needed Date *</label><input type="date" id="deadline" required>
-<label>Details</label><textarea id="details" placeholder="Shop name? Colours? Style?"></textarea>
-<button type="submit" class="green">SUBMIT - Send on WhatsApp → 💬</button>
-</form>
-</div>
+  <h2>🎅 Order Your Design</h2>
+  <div class="card">
+    <form id="briefForm">
+      <label>Full Name *</label><input id="name" placeholder="Ex: Sasanka" required>
+      <label>WhatsApp Number *</label><input id="phone" placeholder="07XXXXXXXX" required>
+      <label>Business Name</label><input id="business" placeholder="Ex: Sasanka Designs">
+      <label>Design එක තෝරන්න *</label><br>
+      <label><input type="checkbox" name="service[]" value="Logo Design"> Logo Design</label><br>
+      <label><input type="checkbox" name="service[]" value="Poster / Flyer"> Poster / Flyer</label><br>
+      <label><input type="checkbox" name="service[]" value="Business Card"> Business Card</label><br>
+      <label><input type="checkbox" name="service[]" value="Social Media Post"> Social Media Post</label><br><br>
+      <label>Budget</label>
+      <select id="budget">
+        <option>Below Rs.1000</option>
+        <option>Rs.1000 - Rs.3000</option>
+        <option>Rs.3000 - Rs.5000</option>
+        <option>Above Rs.5000</option>
+      </select>
+      <label>Needed Date *</label><input type="date" id="deadline" required>
+      <label>Details</label><textarea id="details" placeholder="Shop name? Colours? Style?"></textarea>
+      <button type="submit" class="green">SUBMIT - Send on WhatsApp → 💬</button>
+    </form>
+  </div>
 </div>
 
-<p style="color:#64748b;font-size:13px;padding:20px">RENDERFLOW © 2026 | WhatsApp: 071 53 75 553</p>
+<p style="color:#94a3b8;font-size:13px;padding:20px">🎄 RENDERFLOW © 2026 - 2027 | Wishing You a Happy New Year! ✨ | WhatsApp: 071 53 75 553</p>
 
 <script>
 document.getElementById('briefForm').addEventListener('submit', function(e){
-e.preventDefault();
-var name=document.getElementById('name').value;
-var phone=document.getElementById('phone').value;
-var business=document.getElementById('business').value||"-";
-var budget=document.getElementById('budget').value;
-var deadline=document.getElementById('deadline').value;
-var details=document.getElementById('details').value||"-";
-var s=[...document.querySelectorAll('input[name="service[]"]')].filter(b=>b.checked).map(b=>b.value);
-if(s.length==0){alert('Please select one design!');return;}
-var msg="*NEW ORDER - RENDERFLOW*%0A%0A*Name:* "+name+"%0A*Phone:* "+phone+"%0A*Business:* "+business+"%0A%0A*Designs:* "+s.join(", ")+"%0A*Budget:* "+budget+"%0A*Date:* "+deadline+"%0A%0A*Details:* "+details;
-window.open("https://wa.me/94715375553?text="+msg,'_blank');
+  e.preventDefault();
+  var name = document.getElementById('name').value;
+  var phone = document.getElementById('phone').value;
+  var business = document.getElementById('business').value || "-";
+  var budget = document.getElementById('budget').value;
+  var deadline = document.getElementById('deadline').value;
+  var details = document.getElementById('details').value || "-";
+  var s = [...document.querySelectorAll('input[name="service[]"]')].filter(b => b.checked).map(b => b.value);
+  if (s.length == 0) { alert('Please select one design!'); return; }
+  var msg = "*NEW ORDER - RENDERFLOW*%0A%0A*Name:* " + name + "%0A*Phone:* " + phone + "%0A*Business:* " + business + "%0A%0A*Designs:* " + s.join(", ") + "%0A*Budget:* " + budget + "%0A*Date:* " + deadline + "%0A%0A*Details:* " + details;
+  window.open("https://wa.me/94715375553?text=" + msg, '_blank');
 });
-  <div class="card" style="text-align:center">
-<img src="design1.jpg" style="width:100%;border-radius:10px">
-<h3>My Design 1</h3>
-<div class="box">
-<h2>Our Work</h2>
 
-<div class="card" style="text-align:center">
-<img src="PASTE KARANA LINK EKA METHANA" style="width:100%;border-radius:10px">
-<h3>Tech Logo</h3>
-<p>Modern Logo for IT Company</p>
-</div>
+// Snowfall + New Year Gold Sparkles Animation
+(function() {
+  var canvas = document.getElementById('festive-canvas');
+  var ctx = canvas.getContext('2d');
+  var width, height, particles = [];
 
-<div class="card" style="text-align:center">
-<img src="PASTE KARANA LINK EKA METHANA" style="width:100%;border-radius:10px">
-<h3>Shop Poster</h3>
-<p>New Year Sale Poster</p>
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
 
-<div class="box">
-<h2>Our Work</h2>
-   
-   
-   
-  </div>
+  var count = 55;
+  for (var i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3 + 1.5,
+      speedY: Math.random() * 1.1 + 0.4,
+      speedX: Math.random() * 0.6 - 0.3,
+      gold: Math.random() < 0.25,
+      alpha: Math.random() * 0.6 + 0.35
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.gold
+        ? 'rgba(255, 215, 0, ' + p.alpha + ')'
+        : 'rgba(255, 255, 255, ' + p.alpha + ')';
+      ctx.fill();
+
+      p.y += p.speedY;
+      p.x += p.speedX;
+      if (p.y > height) { p.y = -5; p.x = Math.random() * width; }
+      if (p.x > width) { p.x = 0; }
+      if (p.x < 0) { p.x = width; }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
 </script>
 </body>
 </html>
