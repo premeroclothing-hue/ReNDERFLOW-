@@ -5,204 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RENDERFLOW - Christmas & New Year Special</title>
 <style>
-  * { box-sizing: border-box; }
-  body {
-    background: radial-gradient(circle at top, #151b33 0%, #090b12 60%);
-    color: white;
-    font-family: sans-serif;
-    margin: 0;
-    padding: 0;
-    text-align: center;
-    overflow-x: hidden;
-  }
-
-  /* Falling Snowflakes & Sparkles Canvas */
-  #festive-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 9999;
-  }
-
-  /* Top Festive Banner */
-  .festive-banner {
-    background: linear-gradient(90deg, #b91c1c, #15803d, #b91c1c);
-    background-size: 200% 100%;
-    animation: bannerShift 6s ease infinite;
-    color: #fff;
-    padding: 8px 12px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-  }
-  @keyframes bannerShift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-
-  nav {
-    background: #0c0e18;
-    padding: 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
-    position: relative;
-  }
-
-  .logo {
-    font-weight: 900;
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .logo-wrap {
-    position: relative;
-    display: inline-block;
-  }
-  .santa-hat {
-    position: absolute;
-    top: -12px;
-    left: -6px;
-    font-size: 20px;
-    transform: rotate(-18deg);
-  }
-
-  /* Twinkling Christmas Lights String */
-  .lights {
-    display: flex;
-    justify-content: space-around;
-    padding: 0 10px;
-    height: 18px;
-    background: #090b12;
-    overflow: hidden;
-  }
-  .bulb {
-    width: 10px;
-    height: 14px;
-    border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-    margin-top: 2px;
-    animation: twinkle 1.6s infinite alternate;
-  }
-  .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; animation-delay: 0s; }
+    * { box-sizing: border-box; }
+  body { background: radial-gradient(circle at top, #151b33 0%, #090b12 60%); color: white; font-family: sans-serif; margin: 0; padding: 0; text-align: center; overflow-x: hidden; padding-bottom: 52px; }
+  #festive-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+  #real-santa { position: fixed; top: 62px; left: -140px; width: 120px; max-width: 32vw; z-index: 9998; pointer-events: none; animation: santaFly 16s linear infinite; }
+  #real-santa img { width: 100%; display: block; mix-blend-mode: screen; filter: drop-shadow(0 0 10px rgba(255,215,0,0.5)); animation: santaBob 0.9s ease-in-out infinite alternate; }
+  @keyframes santaFly { 0% { left: -140px; opacity: 0; top: 80px; } 5% { opacity: 1; } 50% { top: 55px; } 95% { opacity: 1; } 100% { left: 110vw; opacity: 0; top: 80px; } }
+  @keyframes santaBob { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-5px) rotate(1deg); } }
+  .falling-gift { position: fixed; top: 130px; z-index: 9996; text-align: center; cursor: pointer; animation: giftSway 1s ease-in-out infinite alternate; }
+  @keyframes giftSway { from { transform: translateX(-8px) rotate(-4deg); } to { transform: translateX(8px) rotate(4deg); } }
+  .gift-emoji { font-size: 28px; display: block; }
+  .gift-tag { background: #ffd700; color: #000; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; display: inline-block; margin-top: 2px; }
+  #giftPopup { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 10001; align-items: center; justify-content: center; padding: 20px; }
+  #giftPopup.show { display: flex; }
+  .popup-card { background: #12192d; border: 2px solid #ffd700; border-radius: 16px; padding: 24px; max-width: 340px; width: 100%; text-align: center; }
+  #bottom-gift-bar { position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(90deg, #991b1b, #dc2626, #991b1b); border-top: 2px solid #ffd700; color: white; padding: 9px 10px; font-size: 12px; font-weight: 800; z-index: 10000; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  #bottom-gift-bar .gift-icon { font-size: 18px; animation: giftBounce 1s ease-in-out infinite alternate; display: inline-block; }
+  @keyframes giftBounce { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-4px) rotate(8deg); } }
+  #bottom-gift-bar .close-bar { background: rgba(0,0,0,0.35); border: none; color: white; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; padding: 0; line-height: 1; margin-left: 4px; flex-shrink: 0; }
+  .festive-banner { background: linear-gradient(90deg, #b91c1c, #15803d, #b91c1c); background-size: 200% 100%; animation: bannerShift 6s ease infinite; color: #fff; padding: 8px 12px; font-size: 13px; font-weight: 700; }
+  @keyframes bannerShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  nav { background: #0c0e18; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 215, 0, 0.2); }
+  .logo { font-weight: 900; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+  .logo-wrap { position: relative; display: inline-block; }
+  .santa-hat { position: absolute; top: -12px; left: -6px; font-size: 20px; transform: rotate(-18deg); }
+  .lights { display: flex; justify-content: space-around; padding: 0 10px; height: 18px; background: #090b12; overflow: hidden; }
+  .bulb { width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%; margin-top: 2px; animation: twinkle 1.6s infinite alternate; }
+  .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; }
   .bulb:nth-child(4n+2) { background: #ffd700; box-shadow: 0 0 10px #ffd700; animation-delay: 0.4s; }
   .bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 0.8s; }
   .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.2s; }
-  @keyframes twinkle {
-    0% { opacity: 0.45; transform: scale(0.92); }
-    100% { opacity: 1; transform: scale(1.08); }
-  }
-
-  .box {
-    padding: 30px 15px;
-    max-width: 700px;
-    margin: auto;
-    position: relative;
-    z-index: 2;
-  }
-
-  .hero-badge {
-    display: inline-block;
-    background: rgba(255, 215, 0, 0.12);
-    border: 1px solid rgba(255, 215, 0, 0.45);
-    color: #ffd700;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
-
-  h1 {
-    background: linear-gradient(90deg, #ffffff, #ffd700, #ffffff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .card {
-    background: #121521;
-    padding: 18px;
-    border-radius: 12px;
-    margin: 12px 0;
-    text-align: left;
-    border: 1px solid rgba(255, 215, 0, 0.18);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-  .card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 215, 0, 0.45);
-  }
-
-  input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    margin: 6px 0 12px;
-    border-radius: 8px;
-    border: 1px solid #2b324d;
-    background: #1e2336;
-    color: white;
-    font-size: 15px;
-  }
-  input[type="checkbox"] {
-    width: auto;
-    margin-right: 8px;
-    accent-color: #22c55e;
-  }
-
-  button {
-    padding: 13px 20px;
-    border: none;
-    border-radius: 10px;
-    font-weight: 800;
-    cursor: pointer;
-  }
+  @keyframes twinkle { 0% { opacity: 0.45; transform: scale(0.92); } 100% { opacity: 1; transform: scale(1.08); } }
+  .box { padding: 30px 15px; max-width: 700px; margin: auto; position: relative; z-index: 2; }
+  .hero-badge { display: inline-block; background: rgba(255, 215, 0, 0.12); border: 1px solid rgba(255, 215, 0, 0.45); color: #ffd700; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+  h1 { background: linear-gradient(90deg, #ffffff, #ffd700, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .card { background: #121521; padding: 18px; border-radius: 12px; margin: 12px 0; text-align: left; border: 1px solid rgba(255, 215, 0, 0.18); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); }
+  input, select, textarea { width: 100%; padding: 12px; margin: 6px 0 12px; border-radius: 8px; border: 1px solid #2b324d; background: #1e2336; color: white; font-size: 15px; }
+  input[type="checkbox"] { width: auto; margin-right: 8px; accent-color: #22c55e; }
+  button { padding: 13px 20px; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; }
   .green { background: #25D366; color: white; width: 100%; font-size: 17px; }
-  .purple {
-    background: linear-gradient(90deg, #ef4444, #6366f1);
-    color: white;
-    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.35);
-  }
+  .purple { background: linear-gradient(90deg, #ef4444, #6366f1); color: white; }
   .price { color: #56FFB1; font-weight: 800; }
+  .snow-toggle { position: fixed; bottom: 60px; right: 15px; z-index: 10000; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 8px 12px; border-radius: 99px; font-size: 12px; }
+  .santa-trip { position: fixed; top: 130px; right: 10px; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,215,0,0.5); color: #ffd700; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 99px; z-index: 9998; }
 </style>
 </head>
 <body>
 
 <canvas id="festive-canvas"></canvas>
+<button class="snow-toggle" id="snowBtn" onclick="toggleSnow()">❄️ Snow: ON</button>
 
-<div class="festive-banner">
-  🎄 Merry Christmas &amp; Happy New Year 2027! ✨ Festive Designs &amp; Sale Posters Ready in 24H 🎆
-</div>
+<div id="real-santa"><img src="santa.png" onerror="this.src='santa.jpg'" alt=""></div>
+<div class="santa-trip">🎅 Trip: <span id="tripCount">1</span> / 50 &nbsp;|&nbsp; 🎁 Next Gift in <span id="nextGift">50</span> Trips</div>
+
+<div id="bottom-gift-bar"><span class="gift-icon">🎁</span><span>🎅 Santa යනකොට Gift එකක් වැටෙනවා - ඒක Click කරලා Discount දිනාගන්න!</span><button class="close-bar" onclick="document.getElementById('bottom-gift-bar').style.display='none';document.body.style.paddingBottom='0'">✕</button></div>
+
+<div id="giftPopup"><div class="popup-card"><div style="font-size:50px">🎁</div><h2 id="giftTitle">You Got a Gift!</h2><p id="giftText">10% OFF</p><p style="background:#ffd700;color:#000;padding:10px;border-radius:8px;font-weight:900" id="giftCode">XMAS10</p><button class="green" onclick="document.getElementById('giftPopup').classList.remove('show');document.getElementById('order').scrollIntoView({behavior:'smooth'})">Claim Offer →</button><br><br><button onclick="document.getElementById('giftPopup').classList.remove('show')" style="background:#334155;color:white">Close</button></div></div>
+
+<div class="festive-banner">🎄 Merry Christmas &amp; Happy New Year 2027! ✨ Santa යන වට 50කට 1 Gift එකක්! 🎁</div>
 
 <nav>
-  <div class="logo">
-    <span class="logo-wrap">
-      <span class="santa-hat">🎅</span>
-      <img src="logo.jpg" style="width:40px;height:40px;object-fit:cover;border-radius:50%;vertical-align:middle">
-    </span>
-    RENDERFLOW ✨
-  </div>
+  <div class="logo"><span class="logo-wrap"><span class="santa-hat">🎅</span><img src="logo.jpg" onerror="this.style.display='none'" style="width:40px;height:40px;object-fit:cover;border-radius:50%;vertical-align:middle"></span> RENDERFLOW ✨</div>
   <a href="https://wa.me/94775979930" target="_blank"><button class="green" style="width:auto;padding:8px 14px">WhatsApp 💬</button></a>
 </nav>
 
-<!-- Christmas Fairy Lights -->
-<div class="lights" aria-hidden="true">
-  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-</div>
+<div class="lights"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
 
 <div class="box">
   <div class="hero-badge">🎁 Season's Greetings • 2026 / 2027</div>
   <h1>Your Idea.<br>We Render It Beautifully.</h1>
   <p>Logo, Poster, Social Post, Business Card - හැමදේම Professional විදිහට. 🎄</p>
   <p>⭐ 100k Clients | ⚡ 24H Delivery | 💰 From Rs.500</p>
-  <a href="https://wa.me/94715375553?text=Hi%20RENDERFLOW%2C%20I%20would%20like%20to%20order%20a%20design!" target="_blank"><button class="purple">Order Now → 💬</button></a>
+  <a href="#order"><button class="purple">Order Now → 💬</button></a>
 </div>
 
 <div class="box">
@@ -212,39 +86,23 @@
   <div class="card">📱 <b>Social Media Post</b> - Page Grow කරන්න<br><span class="price">From Rs.500</span></div>
   <div class="card">💼 <b>Business Card</b> - Print Ready<br><span class="price">From Rs.1,000</span></div>
   <div class="card">🖼️ <b>Banner / Thumbnail</b> - YouTube, FB Cover<br><span class="price">From Rs.700</span></div>
+  <div class="card">🎄 <b>Christmas Poster</b> - Christmas / New Year Greeting<br><span class="price">From Rs.600</span></div>
   <div class="card">📦 <b>Packaging</b> - Product Label<br><span class="price">From Rs.2,500</span></div>
 </div>
 
-<div class="box">
-  <div class="card" style="text-align:center">
-    <img src="./css.jpg" style="width:100%;border-radius:10px">
-    <h3>My Design ✨</h3>
-    <p>Design by RENDERFLOW</p>
-  </div>
-</div>
+<div class="box"><div class="card" style="text-align:center"><img src="./css.jpg" onerror="this.parentElement.style.display='none'" style="width:100%;border-radius:10px"><h3>My Design ✨</h3><p>Design by RENDERFLOW</p></div></div>
 
 <div class="box">
   <h2>🖼️ Our Work</h2>
-  <div class="card" style="text-align:center">
-    <img src="design1.jpg" style="width:100%;border-radius:10px">
-    <h3>My Design 1</h3>
-  </div>
-  <div class="card" style="text-align:center">
-    <img src="PASTE KARANA LINK EKA METHANA" style="width:100%;border-radius:10px">
-    <h3>Tech Logo</h3>
-    <p>Modern Logo for IT Company</p>
-  </div>
-  <div class="card" style="text-align:center">
-    <img src="PASTE KARANA LINK EKA METHANA" style="width:100%;border-radius:10px">
-    <h3>Shop Poster</h3>
-    <p>New Year Sale Poster 🎆</p>
-  </div>
+  <div class="card" style="text-align:center"><img src="design1.jpg" onerror="this.parentElement.style.display='none'" style="width:100%;border-radius:10px"><h3>My Design 1</h3></div>
+  <div class="card" style="text-align:center"><h3>Tech Logo</h3><p>Modern Logo for IT Company</p></div>
+  <div class="card" style="text-align:center"><h3>Shop Poster</h3><p>New Year Sale Poster 🎆</p></div>
 </div>
 
 <div class="box">
   <h2>🎁 Pricing</h2>
   <div class="card">✅ <b>Single Design - Rs.800</b><br>1 Design + 2 Revisions + 24H Delivery</div>
-  <div class="card">⭐ <b>Business Pack - Rs.2,500</b> (Most Popular)<br>Logo + Poster + 3 Posts + All Files</div>
+  <div class="card">⭐ <b>Business Pack - <s>Rs.2,500</s> Rs.1,999</b> (Most Popular)<br>Logo + Poster + 3 Posts + All Files</div>
   <div class="card">🔥 <b>Monthly Plan - Rs.8,000/mo</b><br>15 Social Posts + Priority Support</div>
 </div>
 
@@ -259,23 +117,19 @@
       <label><input type="checkbox" name="service[]" value="Logo Design"> Logo Design</label><br>
       <label><input type="checkbox" name="service[]" value="Poster / Flyer"> Poster / Flyer</label><br>
       <label><input type="checkbox" name="service[]" value="Business Card"> Business Card</label><br>
-      <label><input type="checkbox" name="service[]" value="Social Media Post"> Social Media Post</label><br><br>
-      <label>Budget</label>
-      <select id="budget">
-        <option>Below Rs.1000</option>
-        <option>Rs.1000 - Rs.3000</option>
-        <option>Rs.3000 - Rs.5000</option>
-        <option>Above Rs.5000</option>
-      </select>
+      <label><input type="checkbox" name="service[]" value="Social Media Post"> Social Media Post</label><br>
+      <label><input type="checkbox" name="service[]" value="Christmas Poster"> 🎄 Christmas Poster</label><br><br>
+      <label>Budget</label><select id="budget"><option>Below Rs.1000</option><option>Rs.1000 - Rs.3000</option><option>Rs.3000 - Rs.5000</option><option>Above Rs.5000</option></select>
       <label>Needed Date *</label><input type="date" id="deadline" required>
-      <label>Details</label><textarea id="details" placeholder="Shop name? Colours? Style?"></textarea>
+      <label>Details</label><textarea id="details" placeholder="Shop name? Colours? Style? + Gift Code එකත් මෙතන දාන්න..."></textarea>
       <button type="submit" class="green">SUBMIT - Send on WhatsApp → 💬</button>
     </form>
   </div>
 </div>
 
-<p style="color:#94a3b8;font-size:13px;padding:20px">🎄 RENDERFLOW © 2026 - 2027 | Wishing You a Happy New Year! ✨ | WhatsApp: 071 53 75 553</p>
-
+<p style="color:#94a3b8;font-size:13px;padding:20px">🎄 RENDERFLOW © 2026 - 2027 | Wishing You a Happy New Year! ✨ | WhatsApp: 071 53 75 553
+<p style="color:#94a3b8;font-size:13px;padding:10px"> DESIGN BY SASANKA </p>
+    
 <script>
 document.getElementById('briefForm').addEventListener('submit', function(e){
   e.preventDefault();
@@ -290,54 +144,75 @@ document.getElementById('briefForm').addEventListener('submit', function(e){
   var msg = "*NEW ORDER - RENDERFLOW*%0A%0A*Name:* " + name + "%0A*Phone:* " + phone + "%0A*Business:* " + business + "%0A%0A*Designs:* " + s.join(", ") + "%0A*Budget:* " + budget + "%0A*Date:* " + deadline + "%0A%0A*Details:* " + details;
   window.open("https://wa.me/94715375553?text=" + msg, '_blank');
 });
-
-// Snowfall + New Year Gold Sparkles Animation
 (function() {
   var canvas = document.getElementById('festive-canvas');
   var ctx = canvas.getContext('2d');
-  var width, height, particles = [];
-
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  var count = 55;
-  for (var i = 0; i < count; i++) {
-    particles.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 3 + 1.5,
-      speedY: Math.random() * 1.1 + 0.4,
-      speedX: Math.random() * 0.6 - 0.3,
-      gold: Math.random() < 0.25,
-      alpha: Math.random() * 0.6 + 0.35
-    });
-  }
-
+  var width, height, flakes = [];
+  var snowOn = true; var wind = 0;
+  function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+  var symbols = ['❄', '❅', '❆', '✻', '✼', '*'];
+  for (var i = 0; i < 120; i++) { flakes.push({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 4 + 1, speedY: Math.random() * 1.2 + 0.5, sway: Math.random() * 2, swaySpeed: Math.random() * 0.02 + 0.005, angle: Math.random() * Math.PI * 2, rotate: (Math.random() - 0.5) * 0.02, gold: Math.random() < 0.15, alpha: Math.random() * 0.6 + 0.4, isSymbol: Math.random() < 0.25, symbol: symbols[Math.floor(Math.random() * symbols.length)] }); }
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    for (var i = 0; i < particles.length; i++) {
-      var p = particles[i];
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.gold
-        ? 'rgba(255, 215, 0, ' + p.alpha + ')'
-        : 'rgba(255, 255, 255, ' + p.alpha + ')';
-      ctx.fill();
-
-      p.y += p.speedY;
-      p.x += p.speedX;
-      if (p.y > height) { p.y = -5; p.x = Math.random() * width; }
-      if (p.x > width) { p.x = 0; }
-      if (p.x < 0) { p.x = width; }
+    if (snowOn) {
+      wind = Math.sin(Date.now() / 3000) * 0.8;
+      for (var i = 0; i < flakes.length; i++) {
+        var p = flakes[i]; p.angle += p.swaySpeed; p.x += Math.sin(p.angle) * 0.7 + wind; p.y += p.speedY;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle * p.rotate * 10);
+        if (p.isSymbol) { ctx.font = (p.r * 4) + 'px Arial'; ctx.globalAlpha = p.alpha; ctx.fillStyle = p.gold ? 'rgba(255,215,0,1)' : 'rgba(255,255,255,1)'; ctx.fillText(p.symbol, 0, 0); }
+        else { ctx.globalAlpha = p.alpha; ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI * 2); ctx.fillStyle = p.gold ? 'rgba(255,215,0,0.9)' : 'rgba(255,255,255,0.95)'; ctx.shadowColor = 'white'; ctx.shadowBlur = p.r * 2; ctx.fill(); }
+        ctx.restore();
+        if (p.y > height + 20) { p.y = -20; p.x = Math.random() * width; }
+        if (p.x > width + 20) { p.x = -20; }
+        if (p.x < -20) { p.x = width + 20; }
+      }
     }
     requestAnimationFrame(draw);
   }
   draw();
+  window.toggleSnow = function() { snowOn = !snowOn; document.getElementById('snowBtn').innerText = snowOn ? '❄️ Snow: ON' : '❄️ Snow: OFF'; };
 })();
+var gifts = [
+  {code:"XMAS10", text:"10% OFF - ඕනෑම Design එකකට", title:"🎁 10% OFF ලැබුනා!"},
+  {code:"XMASFREE", text:"FREE 1 Social Post - Business Pack එකත් එක්ක", title:"🎁 FREE Post එකක්!"},
+  {code:"XMAS200", text:"Rs.200 OFF - Single Design එකට", title:"🎁 Rs.200 OFF!"},
+  {code:"XMAS25", text:"25% OFF - Christmas Poster එකට", title:"🎁 25% OFF!"}
+];
+var giftIdx = 0;
+var tripCount = 1;
+function dropGift(){
+  var g = gifts[giftIdx % gifts.length]; giftIdx++;
+  var el = document.createElement('div'); el.className='falling-gift';
+  el.innerHTML = '<span style="font-size:20px">🪂</span><span class="gift-emoji">🎁</span><span class="gift-tag">CLICK ME!</span>';
+  el.style.left = (Math.random()*70+15) + 'vw';
+  document.body.appendChild(el);
+  var y = 130;
+  var fall = setInterval(function(){
+    y += 2.5; el.style.top = y + 'px';
+    if(y > window.innerHeight - 100){ clearInterval(fall); setTimeout(function(){ el.remove(); }, 4000); }
+  }, 20);
+  el.addEventListener('click', function(){
+    clearInterval(fall);
+    document.getElementById('giftTitle').innerText = g.title;
+    document.getElementById('giftText').innerText = g.text;
+    document.getElementById('giftCode').innerText = g.code;
+    document.getElementById('giftPopup').classList.add('show');
+    el.remove();
+  });
+}
+// 🎁 වට 50කට 1 Gift එකක්
+document.getElementById('real-santa').addEventListener('animationiteration', function(){
+  tripCount++;
+  document.getElementById('tripCount').innerText = tripCount;
+  if(tripCount % 50 === 0){
+    dropGift();
+    document.getElementById('nextGift').innerText = 50;
+  } else {
+    var remaining = 50 - (tripCount % 50);
+    document.getElementById('nextGift').innerText = remaining;
+  }
+});
 </script>
 </body>
 </html>
