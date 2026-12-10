@@ -48,6 +48,14 @@
   .price { color: #56FFB1; font-weight: 800; }
   .snow-toggle { position: fixed; bottom: 60px; right: 15px; z-index: 10000; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 8px 12px; border-radius: 99px; font-size: 12px; }
   .santa-trip { position: fixed; top: 130px; right: 10px; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,215,0,0.5); color: #ffd700; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 99px; z-index: 9998; }
+  /* 🎁 GIFT CODE BAR - අලුත් */
+  .gift-code-box { background: linear-gradient(135deg, #1a2a1a, #12192d); border: 2px dashed #ffd700; border-radius: 14px; padding: 18px; text-align: center; }
+  .gift-code-row { display: flex; gap: 8px; margin-top: 10px; }
+  .gift-code-row input { margin: 0; text-transform: uppercase; font-weight: 800; letter-spacing: 1px; text-align: center; }
+  .gift-code-row button { width: auto; white-space: nowrap; padding: 12px 18px; background: #ffd700; color: #000; }
+  #giftCodeMsg { margin-top: 10px; font-weight: 800; font-size: 14px; min-height: 20px; }
+  .gift-code-msg-ok { color: #56FFB1; }
+  .gift-code-msg-bad { color: #ff6b6b; }
 </style>
 </head>
 <body>
@@ -60,7 +68,7 @@
 
 <div id="bottom-gift-bar"><span class="gift-icon">🎁</span><span>🎅 Santa යනකොට Gift එකක් වැටෙනවා - ඒක Click කරලා Discount දිනාගන්න!</span><button class="close-bar" onclick="document.getElementById('bottom-gift-bar').style.display='none';document.body.style.paddingBottom='0'">✕</button></div>
 
-<div id="giftPopup"><div class="popup-card"><div style="font-size:50px">🎁</div><h2 id="giftTitle">You Got a Gift!</h2><p id="giftText">10% OFF</p><p style="background:#ffd700;color:#000;padding:10px;border-radius:8px;font-weight:900" id="giftCode">XMAS10</p><button class="green" onclick="document.getElementById('giftPopup').classList.remove('show');document.getElementById('order').scrollIntoView({behavior:'smooth'})">Claim Offer →</button><br><br><button onclick="document.getElementById('giftPopup').classList.remove('show')" style="background:#334155;color:white">Close</button></div></div>
+<div id="giftPopup"><div class="popup-card"><div style="font-size:50px">🎁</div><h2 id="giftTitle">You Got a Gift!</h2><p id="giftText">10% OFF</p><p style="background:#ffd700;color:#000;padding:10px;border-radius:8px;font-weight:900" id="giftCode">XMAS10</p><button class="green" onclick="applyGiftFromPopup()">Use This Code →</button><br><br><button onclick="document.getElementById('giftPopup').classList.remove('show')" style="background:#334155;color:white">Close</button></div></div>
 
 <div class="festive-banner">🎄 Merry Christmas &amp; Happy New Year 2027! ✨ Santa යන වට 50කට 1 Gift එකක්! 🎁</div>
 
@@ -93,9 +101,10 @@
 <div class="box"><div class="card" style="text-align:center"><img src="./css.jpg" onerror="this.parentElement.style.display='none'" style="width:100%;border-radius:10px"><h3>My Design ✨</h3><p>Design by RENDERFLOW</p></div></div>
 
 <div class="box">
-  
+  <h2>🖼️ Our Work</h2>
   <div class="card" style="text-align:center"><img src="design1.jpg" onerror="this.parentElement.style.display='none'" style="width:100%;border-radius:10px"><h3>My Design 1</h3></div>
-  
+  <div class="card" style="text-align:center"><h3>Tech Logo</h3><p>Modern Logo for IT Company</p></div>
+  <div class="card" style="text-align:center"><h3>Shop Poster</h3><p>New Year Sale Poster 🎆</p></div>
 </div>
 
 <div class="box">
@@ -103,6 +112,21 @@
   <div class="card">✅ <b>Single Design - Rs.800</b><br>1 Design + 2 Revisions + 24H Delivery</div>
   <div class="card">⭐ <b>Business Pack - <s>Rs.2,500</s> Rs.1,999</b> (Most Popular)<br>Logo + Poster + 3 Posts + All Files</div>
   <div class="card">🔥 <b>Monthly Plan - Rs.8,000/mo</b><br>15 Social Posts + Priority Support</div>
+</div>
+
+<!-- 🎁 GIFT CODE BAR -->
+<div class="box" id="giftCodeSection">
+  <div class="gift-code-box">
+    <div style="font-size:32px">🎁</div>
+    <h2 style="margin:6px 0">Gift Code එක දාන්න</h2>
+    <p style="margin:0;color:#cbd5e1;font-size:13px">Santa ගෙන් හම්බුන Code එක මෙතන ගහලා Discount එක ගන්න!</p>
+    <div class="gift-code-row">
+      <input id="giftCodeInput" placeholder="Ex: XMAS10" maxlength="12">
+      <button type="button" onclick="checkGiftCode()">Apply ✅</button>
+    </div>
+    <div id="giftCodeMsg"></div>
+    <p style="font-size:11px;color:#94a3b8;margin:8px 0 0">Codes: XMAS10 • XMAS200 • XMAS25 • XMASFREE</p>
+  </div>
 </div>
 
 <div class="box" id="order">
@@ -118,6 +142,7 @@
       <label><input type="checkbox" name="service[]" value="Business Card"> Business Card</label><br>
       <label><input type="checkbox" name="service[]" value="Social Media Post"> Social Media Post</label><br>
       <label><input type="checkbox" name="service[]" value="Christmas Poster"> 🎄 Christmas Poster</label><br><br>
+      <label>🎁 Gift Code (තිබේ නම්)</label><input id="giftCodeField" placeholder="Ex: XMAS10 - Gift එකෙන් හම්බුන Code එක">
       <label>Budget</label><select id="budget"><option>Below Rs.1000</option><option>Rs.1000 - Rs.3000</option><option>Rs.3000 - Rs.5000</option><option>Above Rs.5000</option></select>
       <label>Needed Date *</label><input type="date" id="deadline" required>
       <label>Details</label><textarea id="details" placeholder="Shop name? Colours? Style? + Gift Code එකත් මෙතන දාන්න..."></textarea>
@@ -126,9 +151,8 @@
   </div>
 </div>
 
-<p style="color:#94a3b8;font-size:13px;padding:20px">🎄 RENDERFLOW © 2026 - 2027 | Wishing You a Happy New Year! ✨ | WhatsApp: 071 53 75 553
-<p style="color:#94a3b8;font-size:13px;padding:10px"> DESIGN BY SASANKA </p>
-    
+<p style="color:#94a3b8;font-size:13px;padding:20px">🎄 RENDERFLOW © 2026 - 2027 | Wishing You a Happy New Year! ✨ | WhatsApp: 071 53 75 553</p>
+
 <script>
 document.getElementById('briefForm').addEventListener('submit', function(e){
   e.preventDefault();
@@ -138,9 +162,10 @@ document.getElementById('briefForm').addEventListener('submit', function(e){
   var budget = document.getElementById('budget').value;
   var deadline = document.getElementById('deadline').value;
   var details = document.getElementById('details').value || "-";
+  var giftCodeField = document.getElementById('giftCodeField').value || "-";
   var s = [...document.querySelectorAll('input[name="service[]"]')].filter(b => b.checked).map(b => b.value);
   if (s.length == 0) { alert('Please select one design!'); return; }
-  var msg = "*NEW ORDER - RENDERFLOW*%0A%0A*Name:* " + name + "%0A*Phone:* " + phone + "%0A*Business:* " + business + "%0A%0A*Designs:* " + s.join(", ") + "%0A*Budget:* " + budget + "%0A*Date:* " + deadline + "%0A%0A*Details:* " + details;
+  var msg = "*NEW ORDER - RENDERFLOW*%0A%0A*Name:* " + name + "%0A*Phone:* " + phone + "%0A*Business:* " + business + "%0A%0A*Designs:* " + s.join(", ") + "%0A*Budget:* " + budget + "%0A*Date:* " + deadline + "%0A*Gift Code:* " + giftCodeField + "%0A%0A*Details:* " + details;
   window.open("https://wa.me/94715375553?text=" + msg, '_blank');
 });
 (function() {
@@ -178,6 +203,31 @@ var gifts = [
   {code:"XMAS200", text:"Rs.200 OFF - Single Design එකට", title:"🎁 Rs.200 OFF!"},
   {code:"XMAS25", text:"25% OFF - Christmas Poster එකට", title:"🎁 25% OFF!"}
 ];
+// 🎁 GIFT CODE CHECK
+function checkGiftCode(){
+  var input = document.getElementById('giftCodeInput');
+  var msg = document.getElementById('giftCodeMsg');
+  var code = input.value.trim().toUpperCase();
+  if(!code){ msg.className='gift-code-msg-bad'; msg.innerText='⚠️ මුලින් Code එක ගහන්න!'; return; }
+  var found = gifts.find(function(g){ return g.code === code; });
+  if(found){
+    msg.className='gift-code-msg-ok';
+    msg.innerText='✅ හරි! ' + found.title + ' - ' + found.text;
+    document.getElementById('giftCodeField').value = code;
+    document.getElementById('giftCodeInput').style.border = '2px solid #22c55e';
+  } else {
+    msg.className='gift-code-msg-bad';
+    msg.innerText='❌ වැරදි Code එකක්! Santa ගෙන් හම්බුන Code එක ආයෙත් බලන්න.';
+    document.getElementById('giftCodeInput').style.border = '2px solid #ff6b6b';
+  }
+}
+function applyGiftFromPopup(){
+  var code = document.getElementById('giftCode').innerText;
+  document.getElementById('giftPopup').classList.remove('show');
+  document.getElementById('giftCodeInput').value = code;
+  document.getElementById('giftCodeSection').scrollIntoView({behavior:'smooth'});
+  setTimeout(checkGiftCode, 600);
+}
 var giftIdx = 0;
 var tripCount = 1;
 function dropGift(){
@@ -200,7 +250,6 @@ function dropGift(){
     el.remove();
   });
 }
-// 🎁 වට 50කට 1 Gift එකක්
 document.getElementById('real-santa').addEventListener('animationiteration', function(){
   tripCount++;
   document.getElementById('tripCount').innerText = tripCount;
