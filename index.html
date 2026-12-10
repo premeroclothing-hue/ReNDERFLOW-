@@ -3,125 +3,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RENDERFLOW - Admin</title>
+<title>RENDERFLOW - Christmas & New Year Special</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:sans-serif;background:#0b0e1a;color:white}
-  .topbar{background:#12152b;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffd70055;position:sticky;top:0;z-index:10}
-  .topbar b{font-size:19px} .topbar b span{color:#ffd700}
-  .wrap{max-width:900px;margin:auto;padding:16px}
-  .stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin:14px 0}
-  .stat{background:linear-gradient(135deg,#1a2340,#12192d);border:1px solid #ffffff22;border-radius:14px;padding:14px;text-align:center}
-  .stat b{font-size:26px;color:#ffd700;display:block}
-  .stat span{font-size:11px;color:#94a3b8}
-  .tabs{display:flex;gap:8px;margin:12px 0}
-  .tabs button{flex:1;padding:12px;border:none;border-radius:99px;background:#1e2336;color:white;font-weight:800;cursor:pointer}
-  .tabs button.active{background:#ffd700;color:#000}
-  input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2b324d;background:#1e2336;color:white;font-size:15px;margin:6px 0}
-  .btn{padding:12px 18px;border:none;border-radius:10px;font-weight:800;cursor:pointer}
-  .green{background:#25D366;color:white;width:100%}
-  .gold{background:#ffd700;color:#000}
-  .card{background:#141a2e;border:1px solid #ffffff15;border-radius:14px;padding:14px;margin:10px 0;display:flex;gap:12px;align-items:flex-start}
-  .card img{width:48px;height:48px;border-radius:50%;object-fit:cover}
-  .avatar{width:48px;height:48px;border-radius:50%;background:#ffd700;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0}
-  .card small{color:#94a3b8;line-height:1.6}
-  .badge{font-size:11px;padding:3px 8px;border-radius:99px;font-weight:800}
-  .badge-g{background:#4285F4;color:white} .badge-p{background:#22c55e;color:white}
-  .wa{background:#25D366;color:white;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}
-  .call{background:#6366f1;color:white;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:800}
-  #loginBox{max-width:380px;margin:80px auto;text-align:center;background:#12192d;padding:26px;border-radius:18px;border:2px solid #ffd700}
-  .search-row{display:flex;gap:8px} .search-row input{flex:1}
-  .design-by{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.3);padding:12px;border-radius:99px;margin:24px auto 10px;max-width:340px}
-  .design-by img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #ffd700}
-  .design-by b{color:#ffd700;font-size:14px;display:block;text-align:left}
-  .design-by span{font-size:11px;color:#94a3b8;display:block;text-align:left}
-  .status{font-size:11px;padding:4px 10px;border-radius:99px;font-weight:800;display:inline-block}
+    * { box-sizing: border-box; }
+  body { background: radial-gradient(circle at top, #151b33 0%, #090b12 60%); color: white; font-family: sans-serif; margin: 0; padding: 0; text-align: center; overflow-x: hidden; padding-bottom: 52px; }
+  #festive-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+  #real-santa { position: fixed; top: 62px; left: -140px; width: 120px; max-width: 32vw; z-index: 9998; pointer-events: none; animation: santaFly 16s linear infinite; }
+  #real-santa img { width: 100%; display: block; mix-blend-mode: screen; filter: drop-shadow(0 0 10px rgba(255,215,0,0.5)); animation: santaBob 0.9s ease-in-out infinite alternate; }
+  @keyframes santaFly { 0% { left: -140px; opacity: 0; top: 80px; } 5% { opacity: 1; } 50% { top: 55px; } 95% { opacity: 1; } 100% { left: 110vw; opacity: 0; top: 80px; } }
+  @keyframes santaBob { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(-5px) rotate(1deg); } }
+  .falling-gift { position: fixed; top: 130px; z-index: 9996; text-align: center; cursor: pointer; animation: giftSway 1s ease-in-out infinite alternate; }
+  @keyframes giftSway { from { transform: translateX(-8px) rotate(-4deg); } to { transform: translateX(8px) rotate(4deg); } }
+  .gift-emoji { font-size: 28px; display: block; }
+  .gift-tag { background: #ffd700; color: #000; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; display: inline-block; margin-top: 2px; }
+  #giftPopup, #loginModal, #adminModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10001; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
+  #giftPopup.show, #loginModal.show, #adminModal.show { display: flex; }
+  .popup-card { background: #12192d; border: 2px solid #ffd700; border-radius: 16px; padding: 24px; max-width: 340px; width: 100%; text-align: center; }
+  #bottom-gift-bar { position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(90deg, #991b1b, #dc2626, #991b1b); border-top: 2px solid #ffd700; color: white; padding: 9px 10px; font-size: 12px; font-weight: 800; z-index: 10000; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  #bottom-gift-bar .gift-icon { font-size: 18px; animation: giftBounce 1s ease-in-out infinite alternate; display: inline-block; }
+  @keyframes giftBounce { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-4px) rotate(8deg); } }
+  #bottom-gift-bar .close-bar { background: rgba(0,0,0,0.35); border: none; color: white; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; padding: 0; line-height: 1; margin-left: 4px; flex-shrink: 0; }
+  .festive-banner { background: linear-gradient(90deg, #b91c1c, #15803d, #b91c1c); background-size: 200% 100%; animation: bannerShift 6s ease infinite; color: #fff; padding: 8px 12px; font-size: 13px; font-weight: 700; }
+  @keyframes bannerShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  nav { background: #0c0e18; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 215, 0, 0.2); }
+  .logo { font-weight: 900; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+  .logo-wrap { position: relative; display: inline-block; }
+  .santa-hat { position: absolute; top: -12px; left: -6px; font-size: 20px; transform: rotate(-18deg); }
+  .lights { display: flex; justify-content: space-around; padding: 0 10px; height: 18px; background: #090b12; overflow: hidden; }
+  .bulb { width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%; margin-top: 2px; animation: twinkle 1.6s infinite alternate; }
+  .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; }
+  .bulb:nth-child(4n+2) { background: #ffd700; box-shadow: 0 0 10px #ffd700; animation-delay: 0.4s; }
+  .bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 0.8s; }
+  .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.2s; }
+  @keyframes twinkle { 0% { opacity: 0.45; transform: scale(0.92); } 100% { opacity: 1; transform: scale(1.08); } }
+  .box { padding: 30px 15px; max-width: 700px; margin: auto; position: relative; z-index: 2; }
+  .hero-badge { display: inline-block; background: rgba(255, 215, 0, 0.12); border: 1px solid rgba(255, 215, 0, 0.45); color: #ffd700; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+  h1 { background: linear-gradient(90deg, #ffffff, #ffd700, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .card { background: #121521; padding: 18px; border-radius: 12px; margin: 12px 0; text-align: left; border: 1px solid rgba(255, 215, 0, 0.18); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); }
+  input, select, textarea { width: 100%; padding: 12px; margin: 6px 0 12px; border-radius: 8px; border: 1px solid #2b324d; background: #1e2336; color: white; font-size: 15px; }
+  input[type="checkbox"] { width: auto; margin-right: 8px; accent-color: #22c55e; }
+  button { padding: 13px 20px; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; }
+  .green { background: #25D366; color: white; width: 100%; font-size: 17px; }
+  .purple { background: linear-gradient(90deg, #ef4444, #6366f1); color: white; }
+  .price { color: #56FFB1; font-weight: 800; }
+  .snow-toggle { position: fixed; bottom: 60px; right: 15px; z-index: 10000; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 8px 12px; border-radius: 99px; font-size: 12px; }
+  .santa-trip { position: fixed; top: 130px; right: 10px; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,215,0,0.5); color: #ffd700; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 99px; z-index: 9998; }
+  .gift-code-box { background: linear-gradient(135deg, #1a2a1a, #12192d); border: 2px dashed #ffd700; border-radius: 14px; padding: 18px; text-align: center; }
+  .gift-code-row { display: flex; gap: 8px; margin-top: 10px; }
+  .gift-code-row input { margin: 0; text-transform: uppercase; font-weight: 800; letter-spacing: 1px; text-align: center; }
+  .gift-code-row button { width: auto; white-space: nowrap; padding: 12px 18px; background: #ffd700; color: #000; }
+  #giftCodeMsg { margin-top: 10px; font-weight: 800; font-size: 14px; min-height: 20px; }
+  .gift-code-msg-ok { color: #56FFB1; }
+  .gift-code-msg-bad { color: #ff6b6b; }
+  .nav-btns { display: flex; gap: 6px; align-items: center; }
+  .login-btn { background: #ffd700; color: #000; padding: 8px 14px; font-size: 13px; animation: loginPulse 2s infinite; }
+  @keyframes loginPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.5); } 50% { box-shadow: 0 0 0 6px rgba(255,215,0,0); } }
+  .user-chip { background: rgba(255,215,0,0.15); border: 1px solid #ffd700; color: #ffd700; padding: 7px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display:flex; align-items:center; gap:5px; animation: chipPop 0.5s ease; }
+  @keyframes chipPop { 0% { transform: scale(0.5); opacity: 0; } 70% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+  .user-chip img { width: 22px; height: 22px; border-radius: 50%; }
+  .my-orders { background: rgba(86,255,177,0.1); border: 1px solid rgba(86,255,177,0.4); border-radius: 10px; padding: 12px; margin-top: 12px; text-align: left; font-size: 13px; }
+  #loginModal.show .login-card { animation: loginDrop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  @keyframes loginDrop { 0% { transform: translateY(-60px) scale(0.85); opacity: 0; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+  .login-card { background: linear-gradient(160deg, #1a2340, #12192d); position: relative; border-radius: 20px; padding: 24px; max-width: 380px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.6); overflow: hidden; border: 2px solid #ffd700; }
+  .login-avatar { width: 70px; height: 70px; background: linear-gradient(135deg, #ffd700, #ff6b6b); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 10px; animation: avatarFloat 2.5s ease-in-out infinite; box-shadow: 0 0 25px rgba(255,215,0,0.5); }
+  @keyframes avatarFloat { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+  .login-tabs { display: flex; gap: 8px; margin-bottom: 12px; background: #0c0e18; padding: 4px; border-radius: 99px; }
+  .login-tabs button { flex: 1; background: transparent; color: #94a3b8; border-radius: 99px; padding: 10px; }
+  .login-tabs button.active { background: linear-gradient(90deg, #ffd700, #ffb800); color: #000; }
+  .login-input:focus { border-color: #ffd700 !important; box-shadow: 0 0 0 3px rgba(255,215,0,0.2); outline: none; }
+  .login-msg { font-size: 13px; font-weight: 700; min-height: 18px; margin-top: 6px; }
+  .divider { display: flex; align-items: center; gap: 10px; color: #94a3b8; font-size: 12px; margin: 12px 0; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #334155; }
+  #loginSuccess { display: none; font-size: 50px; }
+  .admin-card { background: #0f1426; border: 2px solid #ffd700; border-radius: 16px; padding: 20px; max-width: 520px; width: 100%; text-align: left; max-height: 90vh; overflow-y: auto; }
+  .admin-stat { display: flex; gap: 8px; }
+  .admin-stat div { flex: 1; background: #1e2336; border-radius: 10px; padding: 12px; text-align: center; }
+  .admin-stat b { font-size: 22px; display: block; color: #ffd700; }
+  .admin-stat span { font-size: 11px; color: #94a3b8; }
+  .cust-row { background: #1e2336; border-radius: 10px; padding: 10px; margin: 8px 0; display: flex; gap: 10px; align-items: center; }
+  .cust-row img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #334155; }
+  .cust-row small { color: #94a3b8; }
+  .admin-tabs { display: flex; gap: 8px; margin: 12px 0; }
+  .admin-tabs button { flex: 1; background: #1e2336; color: white; padding: 10px; }
+  .admin-tabs button.active { background: #ffd700; color: #000; }
+  .design-by { display: flex; align-items: center; justify-content: center; gap: 10px; background: rgba(255,215,0,0.08); border: 1px solid rgba(255,215,0,0.3); padding: 12px; border-radius: 99px; margin: 20px auto; max-width: 320px; }
+  .design-by img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd700; }
+  .design-by b { color: #ffd700; font-size: 14px; display: block; text-align: left; }
+  .design-by span { font-size: 11px; color: #94a3b8; display: block; text-align: left; }
+  .design-by-float { position: fixed; bottom: 60px; left: 12px; z-index: 9997; background: rgba(0,0,0,0.7); border: 1px solid #ffd700; padding: 6px 10px 6px 6px; border-radius: 99px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; }
+  .design-by-float img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+  .order-status{font-size:11px;padding:4px 10px;border-radius:99px;font-weight:800;display:inline-block}
   .st-Pending{background:#f59e0b;color:#000} .st-Accepted{background:#3b82f6;color:white} .st-Working{background:#a855f7;color:white} .st-Done{background:#22c55e;color:white} .st-Rejected{background:#ef4444;color:white}
-  .ord-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-  .ord-btns button{padding:7px 10px;border:none;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer}
-  .status-filter{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
-  .status-filter button{padding:8px 12px;border:none;border-radius:99px;background:#1e2336;color:white;font-size:12px;font-weight:800;cursor:pointer}
-  .status-filter button.active{background:#ffd700;color:#000}
-  #orderModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:100;align-items:center;justify-content:center;padding:16px}
-  #orderModal.show{display:flex}
-  .modal-card{background:#12192d;border:2px solid #ffd700;border-radius:16px;padding:20px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto}
-  .detail-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:14px}
-  .detail-row b{color:#ffd700;text-align:right;flex:1}
-  .detail-row span{color:#cbd5e1;flex:1;text-align:left}
-  .detail-box{background:#1e2336;border-radius:10px;padding:12px;margin:10px 0;font-size:13px;line-height:1.6;text-align:left;white-space:pre-wrap;word-break:break-word}
+  .status-msg{font-size:12px;color:#94a3b8;margin-top:4px}
+  /* 💻 DESKTOP */
+  @media (min-width: 900px){
+    .box{ max-width: 1100px; padding: 40px 30px; }
+    nav{ padding: 16px 40px; }
+    .logo{ font-size: 24px; }
+    h1{ font-size: 52px; line-height: 1.1; }
+    .box p{ font-size: 17px; }
+    .grid-3{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .grid-3 .card{ margin: 0; }
+    .grid-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-2 .card{ margin: 0; }
+    .form-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    .form-grid .full{ grid-column: span 2; }
+    .login-card{ max-width: 420px; }
+    .admin-card{ max-width: 650px; }
+    #giftPopup .popup-card{ max-width: 420px; }
+    .design-by{ max-width: 380px; }
+    .santa-trip{ right: 30px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>
 
-<div id="loginBox">
-  <div style="font-size:50px">👑</div>
-  <h2>RENDERFLOW <span style="color:#ffd700">Admin</span></h2>
-  <p style="color:#94a3b8;font-size:13px">Owner Only - Customers ලට මේ Page එක පේන්නේ නෑ</p>
-  <input id="adminPass" type="password" placeholder="Admin Password">
-  <button class="btn green" onclick="checkAdmin()">Login to Dashboard →</button>
-  <p id="loginMsg" style="color:#ff6b6b;font-size:13px"></p>
-  <p style="font-size:11px;color:#94a3b8">Default Password: <b style="color:#ffd700">admin123</b></p>
-  <p style="font-size:12px;margin-top:10px"><a href="#" onclick="showChangePass();return false;" style="color:#ffd700">🔑 Password එක මාරු කරන්න</a></p>
-  <div id="changePassBox" style="display:none;border:1px dashed #ffd700;padding:12px;border-radius:10px;margin-top:10px;text-align:left">
-    <p style="margin:0 0 8px;font-size:13px;text-align:center">🔑 Admin Password මාරු කරන්න</p>
-    <input id="oldPass" type="password" placeholder="පරණ Password එක">
-    <input id="newPass" type="password" placeholder="අලුත් Password එක">
-    <input id="newPass2" type="password" placeholder="අලුත් Password එක ආයෙ ගහන්න">
-    <button class="btn green" onclick="changeAdminPassword()">Password මාරු කරන්න ✅</button>
-    <p id="changePassMsg" style="font-size:13px;text-align:center"></p>
-  </div>
-</div>
+<canvas id="festive-canvas"></canvas>
+<button class="snow-toggle" id="snowBtn" onclick="toggleSnow()">❄️ Snow: ON</button>
+<div id="real-santa"><img src="santa.png" onerror="this.src='santa.jpg'" alt=""></div>
+<div class="santa-trip">🎅 Trip: <span id="tripCount">1</span> / 50 &nbsp;|&nbsp; 🎁 Next Gift in <span id="nextGift">50</span> Trips</div>
+<div id="bottom-gift-bar"><span class="gift-icon">🎁</span><span>🎅 Santa යනකොට Gift එකක් වැටෙනවා - ඒක Click කරලා Discount දිනාගන්න!</span><button class="close-bar" onclick="document.getElementById('bottom-gift-bar').style.display='none';document.body.style.paddingBottom='0'">✕</button></div>
 
-<div id="dash" style="display:none">
-  <div class="topbar"><b>RENDERFLOW <span>ADMIN</span></b><button onclick="location.reload()" style="background:#334155;color:white" class="btn">Logout</button></div>
-  <div class="wrap">
-    <h2 style="margin:8px 0">👋 ආයුබෝවන් Sasanka!</h2>
-    <p style="color:#94a3b8;margin:0;font-size:13px" id="todayText"></p>
-    <div class="stats">
-      <div class="stat"><b id="statCust">0</b><span>👥 Customers</span></div>
-      <div class="stat"><b id="statOrd">0</b><span>📦 Total Orders</span></div>
-      <div class="stat"><b id="statPending">0</b><span>⏳ Pending</span></div>
-      <div class="stat"><b id="statDone">0</b><span>✅ Done</span></div>
-    </div>
-    <div class="search-row">
-      <input id="searchInput" placeholder="🔍 Customer Name / Phone / Design / Details හොයන්න..." oninput="renderAdmin()">
-      <button class="btn gold" onclick="loadData()">🔄 Refresh</button>
-    </div>
-    <div class="tabs">
-      <button id="tabCust" class="active" onclick="showTab('cust')">👥 Customers</button>
-      <button id="tabOrd" onclick="showTab('ord')">📦 Orders</button>
-    </div>
-    <div id="orderFilter" class="status-filter" style="display:none">
-      <button id="fAll" class="active" onclick="setOrderFilter('All')">All</button>
-      <button id="fPending" onclick="setOrderFilter('Pending')">⏳ Pending</button>
-      <button id="fAccepted" onclick="setOrderFilter('Accepted')">✅ Accepted</button>
-      <button id="fWorking" onclick="setOrderFilter('Working')">🎨 Working</button>
-      <button id="fDone" onclick="setOrderFilter('Done')">🏁 Done</button>
-      <button id="fRejected" onclick="setOrderFilter('Rejected')">❌ Rejected</button>
-    </div>
-    <button class="btn" style="background:#22c55e;color:white;width:100%" onclick="exportCSV()">⬇️ Customers List Download (CSV)</button>
-    <button class="btn" style="background:#ff4444;color:white;width:100%;margin-top:8px" onclick="resetAdminData()">🗑️ Reset All - Customers + Orders Delete කරන්න</button>
-    <div id="list"></div>
-    <p id="empty" style="text-align:center;color:#94a3b8"></p>
-    <div class="design-by">
-      <img src="logo.jpg" onerror="this.src='https://via.placeholder.com/42'">
-      <div><b>Designed by RENDERFLOW ✨</b><span>Crafted with ❤️ in Sri Lanka</span></div>
-    </div>
+<div id="adminModal"><div class="admin-card">
+  <h2 style="margin:0;text-align:center">👑 Admin Dashboard</h2>
+  <p style="text-align:center;color:#94a3b8;font-size:12px">RENDERFLOW - Customers & Orders</p>
+  <div id="adminLoginBox" style="text-align:center">
+    <input id="adminPass" type="password" placeholder="Admin Password" style="text-align:center">
+    <button class="green" onclick="checkAdmin()">Unlock Dashboard 🔓</button>
+    <p id="adminLoginMsg" style="font-size:13px;color:#ff6b6b"></p>
+    <p style="font-size:11px;color:#94a3b8">Default Password: <b style="color:#ffd700">admin123</b></p>
   </div>
-</div>
-
-<!-- 📋 ORDER DETAILS POPUP -->
-<div id="orderModal"><div class="modal-card">
-  <div style="text-align:center;font-size:40px">📋</div>
-  <h2 style="text-align:center;margin:6px 0" id="modalTitle">Order Details</h2>
-  <p style="text-align:center"><span id="modalStatus"></span></p>
-  <div id="modalBody"></div>
-  <div id="modalBtns" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"></div>
-  <button onclick="document.getElementById('orderModal').classList.remove('show')" style="background:#334155;color:white;width:100%;margin-top:10px" class="btn">Close ✕</button>
+  <div id="adminContent" style="display:none">
+    <div class="admin-stat"><div><b id="statCustomers">0</b><span>Customers</span></div><div><b id="statOrders">0</b><span>Orders</span></div><div><b id="statGoogle">0</b><span>Phone Logins</span></div></div>
+    <div class="admin-tabs"><button id="tabCust" class="active" onclick="showAdminTab('cust')">👥 Customers</button><button id="tabOrd" onclick="showAdminTab('ord')">📦 Orders</button></div>
+    <button onclick="loadAdminData()" style="background:#334155;color:white;width:100%;padding:10px">🔄 Refresh</button>
+    <div id="adminList"></div>
+    <p id="adminEmpty" style="text-align:center;color:#94a3b8;font-size:13px"></p>
+  </div>
+  <button onclick="document.getElementById('adminModal').classList.remove('show')" style="background:#334155;color:white;margin-top:12px;width:100%">Close ✕</button>
 </div></div>
+
+<div id="loginModal"><div class="login-card">
+  <div class="login-avatar">📱</div><div id="loginSuccess">🎉</div>
+  <h2 id="loginTitle" style="margin:6px 0">Welcome Back! 👋</h2>
+  <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px">Phone Number එකෙන් Login වෙන්න! (අනිවාර්ය නෑ)</p>
+  <div class="login-tabs"><button id="tabLogin" class="active" onclick="switchTab('login')">Login</button><button id="tabSignup" onclick="switchTab('signup')">Sign Up</button></div>
+  <div id="loginFormBox" style="text-align:left">
+    <label>WhatsApp Number *</label><input id="loginPhone" class="login-input" placeholder="07XXXXXXXX">
+    <label>Password *</label><input id="loginPass" class="login-input" type="password" placeholder="Password">
+    <div id="signupExtra" style="display:none"><label>Full Name *</label><input id="signupName" class="login-input" placeholder="Ex: Sasanka"><label>Business Name</label><input id="signupBusiness" class="login-input" placeholder="Ex: Sasanka Designs"></div>
+    <button class="green" onclick="doAuth()" id="authBtn">Login → 🚀</button>
+    <div class="login-msg" id="loginMsg"></div>
+    <p style="font-size:11px;color:#94a3b8;text-align:center">🔒 පළවෙනි පාර නම් Sign Up Tab එකෙන් Account එකක් හදන්න<br>Login නැතුවත් Order දාන්න පුළුවන් ✅</p>
+  </div>
+  <button onclick="document.getElementById('loginModal').classList.remove('show')" style="background:#334155;color:white;margin-top:8px">Close ✕</button>
+</div></div>
+
+<div id="giftPopup"><div class="popup-card"><div style="font-size:50px">🎁</div><h2 id="giftTitle">You Got a Gift!</h2><p id="giftText">10% OFF</p><p style="background:#ffd700;color:#000;padding:10px;border-radius:8px;font-weight:900" id="giftCode">XMAS10</p><button class="green" onclick="applyGiftFromPopup()">Use This Code →</button><br><br><button onclick="document.getElementById('giftPopup').classList.remove('show')" style="background:#334155;color:white">Close</button></div></div>
+
+<div class="festive-banner">🎄 Merry Christmas &amp; Happy New Year 2027! ✨ Santa යන වට 50කට 1 Gift එකක්! 🎁</div>
+
+<nav>
+  <div class="logo"><span class="logo-wrap"><span class="santa-hat">🎅</span><img src="logo.jpg" onerror="this.style.display='none'" style="width:40px;height:40px;object-fit:cover;border-radius:50%;vertical-align:middle"></span> RENDERFLOW ✨</div>
+  <div class="nav-btns">
+    <span id="userChip" class="user-chip" style="display:none"></span>
+    <button id="loginBtn" class="login-btn" onclick="document.getElementById('loginModal').classList.add('show')">👤 Login</button>
+    <button id="logoutBtn" class="login-btn" style="display:none;background:#ff6b6b;color:white;animation:none" onclick="doLogout()">Logout</button>
+    <a href="https://wa.me/94775979930" target="_blank"><button class="green" style="width:auto;padding:8px 14px">WhatsApp 💬</button></a>
+  </div>
+</nav>
+
+<div class="lights"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
+
+<div class="box">
+  <div class="hero-badge">🎁 Season's Greetings • 2026 / 2027</div>
+  <h1>Your Idea.<br>We Render It Beautifully.</h1>
+  <p>Logo, Poster, Social Post, Business Card - හැමදේම Professional විදිහට. 🎄</p>
+  <p>⭐ 100k Clients | ⚡ 24H Delivery | 💰 From Rs.500</p>
+  <div id="welcomeBox" style="display:none;background:rgba(255,215,0,0.12);border:1px solid #ffd700;padding:12px;border-radius:10px;font-weight:800">👋 ආයුබෝවන්, <span id="welcomeName"></span>! Login වෙලා ඉන්නවා ❤️</div><br>
+  <a href="#order"><button class="purple">Order Now → 💬</button></a>
+</div>
+
+<div class="box"><h2>🎄 What We Do</h2>
+  <div class="grid-3">
+    <div class="card">🎯 <b>Logo Design</b><br><span class="price">From Rs.1,500</span></div>
+    <div class="card">📢 <b>Poster / Flyer</b><br><span class="price">From Rs.800</span></div>
+    <div class="card">📱 <b>Social Media Post</b><br><span class="price">From Rs.500</span></div>
+    <div class="card">💼 <b>Business Card</b><br><span class="price">From Rs.1,000</span></div>
+    <div class="card">🎄 <b>Christmas Poster</b><br><span class="price">From Rs.600</span></div>
+    <div class="card">✨ <b>Custom Design</b><br><span class="price">Ask Us!</span></div>
+  </div>
+</div>
+
+<div class="box"><h2>🎁 Pricing</h2>
+  <div class="grid-3">
+    <div class="card">✅ <b>Single Design - Rs.800</b><br>1 Design + 2 Revisions + 24H Delivery</div>
+    <div class="card">⭐ <b>Business Pack - <s>Rs.2,500</s> Rs.1,999</b> (Most Popular)</div>
+    <div class="card">🔥 <b>Monthly Plan - Rs.8,000/mo</b></div>
+  </div>
+</div>
+
+<div class="box" id="giftCodeSection"><div class="gift-code-box">
+  <div style="font-size:32px">🎁</div><h2 style="margin:6px 0">Gift Code එක දාන්න</h2>
+  <div class="gift-code-row"><input id="giftCodeInput" placeholder="Ex: XMAS10" maxlength="12"><button type="button" onclick="checkGiftCode()">Apply ✅</button></div>
+  <div id="giftCodeMsg"></div><p style="font-size:11px;color:#94a3b8">Codes: XMAS10 • XMAS200 • XMAS25 • XMASFREE</p>
+</div></div>
+
+<div class="box" id="order">
+  <h2>🎅 Order Your Design</h2>
+  <p style="background:rgba(86,255,177,0.1);border:1px solid rgba(86,255,177,0.4);padding:10px;border-radius:8px;font-size:13px">✅ Login නැතුවත් Order දාන්න පුළුවන්! Login වුනොත් Status එක Auto පේනවා.</p>
+  <div class="card"><form id="briefForm">
+    <div class="form-grid">
+      <div><label>Full Name *</label><input id="name" placeholder="Ex: Sasanka" required></div>
+      <div><label>WhatsApp Number *</label><input id="phone" placeholder="07XXXXXXXX" required></div>
+      <div><label>Business Name</label><input id="business" placeholder="Ex: Sasanka Designs"></div>
+      <div><label>Budget</label><select id="budget"><option>Below Rs.1000</option><option>Rs.1000 - Rs.3000</option><option>Rs.3000 - Rs.5000</option><option>Above Rs.5000</option></select></div>
+      <div class="full"><label>Design එක තෝරන්න *</label><br>
+      <label><input type="checkbox" name="service[]" value="Logo Design"> Logo Design</label><br>
+      <label><input type="checkbox" name="service[]" value="Poster / Flyer"> Poster / Flyer</label><br>
+      <label><input type="checkbox" name="service[]" value="Business Card"> Business Card</label><br>
+      <label><input type="checkbox" name="service[]" value="Social Media Post"> Social Media Post</label><br>
+      <label><input type="checkbox" name="service[]" value="Christmas Poster"> 🎄 Christmas Poster</label><br></div>
+      <div><label>🎁 Gift Code</label><input id="giftCodeField" placeholder="Ex: XMAS10"></div>
+      <div><label>Needed Date *</label><input type="date" id="deadline" required></div>
+      <div class="full"><label>Details</label><textarea id="details" placeholder="Shop name? Colours? Style?"></textarea></div>
+      <div class="full"><button type="submit" class="green">SUBMIT - Send on WhatsApp → 💬</button></div>
+    </div>
+  </form>
+  <div id="myOrdersBox" class="my-orders" style="display:none"><b>📦 My Orders:</b><div id="myOrdersList"></div></div>
+  <div style="background:rgba(255,215,0,0.08);border:1px dashed #ffd700;border-radius:10px;padding:12px;margin-top:12px">
+    <b>🔍 Login නැතුව Order Status බලන්න</b>
+    <p style="font-size:12px;color:#94a3b8;margin:4px 0">Order එක දැම්ම Phone Number එක ගහන්න</p>
+    <input id="trackPhone" placeholder="07XXXXXXXX" style="margin:0">
+    <button onclick="trackOrderByPhone()" style="background:#ffd700;color:#000;width:100%;margin-top:8px">Track My Order 🔍</button>
+    <div id="trackResult"></div>
+  </div>
+  </div>
+</div>
+
+<p style="color:#94a3b8;font-size:13px;padding:20px">🎄 RENDERFLOW © 2026 - 2027 | WhatsApp: 071 53 75 553<br><span style="color:#334155;cursor:pointer;font-size:11px" onclick="document.getElementById('adminModal').classList.add('show')">👑 Admin</span></p>
 
 <script>
 const firebaseConfig = {
@@ -136,113 +258,152 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-var customers=[], orders=[], tab='cust', orderFilter='All';
-document.getElementById('todayText').innerText = new Date().toLocaleDateString('en-LK',{weekday:'long', year:'numeric', month:'long', day:'numeric'});
+function saveCustomerToDB(u){
+  if(!u) return;
+  var id = (u.email || u.phone || "user").replace(/[^a-zA-Z0-9]/g,"_");
+  db.collection("customers").doc(id).set({
+    name: u.name || "", phone: u.phone || "", email: u.email || "", business: u.business || "", photo: "", google: false, lastLogin: new Date().toLocaleString()
+  }, {merge:true}).catch(function(e){ console.log(e); });
+}
+function showLoginSuccess(){ var s=document.getElementById('loginSuccess'); s.style.display='block'; setTimeout(function(){ document.getElementById('loginModal').classList.remove('show'); s.style.display='none'; }, 900); }
 
-function getAdminPass(){ return localStorage.getItem('rf_admin_pass') || 'admin123'; }
-function showChangePass(){ var box=document.getElementById('changePassBox'); box.style.display = box.style.display==='none' ? 'block' : 'none'; }
-function changeAdminPassword(){
-  var oldP=document.getElementById('oldPass').value; var newP=document.getElementById('newPass').value; var newP2=document.getElementById('newPass2').value; var msg=document.getElementById('changePassMsg');
-  if(oldP!==getAdminPass()){ msg.style.color='#ff6b6b'; msg.innerText='❌ පරණ Password එක වැරදියි!'; return; }
-  if(newP.length<4){ msg.style.color='#ff6b6b'; msg.innerText='⚠️ අලුත් Password එක අඩුම අකුරු 4ක්!'; return; }
-  if(newP!==newP2){ msg.style.color='#ff6b6b'; msg.innerText='❌ අලුත් Password 2 සමාන නෑ!'; return; }
-  localStorage.setItem('rf_admin_pass', newP); msg.style.color='#56FFB1'; msg.innerText='✅ Password එක මාරු වුනා!';
-  document.getElementById('oldPass').value=''; document.getElementById('newPass').value=''; document.getElementById('newPass2').value='';
-}
-function checkAdmin(){
-  if(document.getElementById('adminPass').value===getAdminPass()){ document.getElementById('loginBox').style.display='none'; document.getElementById('dash').style.display='block'; loadData(); }
-  else { document.getElementById('loginMsg').innerText='❌ Password එක වැරදියි!'; }
-}
-function showTab(t){ tab=t; document.getElementById('tabCust').classList.toggle('active', t==='cust'); document.getElementById('tabOrd').classList.toggle('active', t==='ord'); document.getElementById('orderFilter').style.display = t==='ord' ? 'flex' : 'none'; renderAdmin(); }
-function setOrderFilter(f){ orderFilter=f; ['All','Pending','Accepted','Working','Done','Rejected'].forEach(function(x){ document.getElementById('f'+x).classList.toggle('active', x===f); }); renderAdmin(); }
-
-function loadData(){
-  document.getElementById('empty').innerText='Loading...';
-  db.collection("customers").get().then(function(s){ customers=[]; s.forEach(function(d){ customers.push(d.data()); }); return db.collection("orders").orderBy("createdAt","desc").limit(100).get(); }).then(function(s){
-    orders=[]; s.forEach(function(d){ var o=d.data(); o._id=d.id; if(!o.status) o.status='Pending'; orders.push(o); });
-    document.getElementById('empty').innerText=''; renderAdmin();
-  }).catch(function(e){ document.getElementById('empty').innerText='⚠️ Firestore ON කරලා නෑ!'; });
-}
-function updateOrderStatus(id, newStatus){
-  db.collection("orders").doc(id).update({ status: newStatus }).then(function(){
-    var o = orders.find(function(x){ return x._id===id; }); if(o) o.status=newStatus;
-    renderAdmin();
-    if(document.getElementById('orderModal').classList.contains('show')) viewOrderDetails(id);
-  }).catch(function(e){ alert("❌ Error: "+e.message); });
-}
-function deleteOrder(id){
-  if(!confirm("මේ Order එක Delete කරන්නද?")) return;
-  db.collection("orders").doc(id).delete().then(function(){ orders = orders.filter(function(x){ return x._id!==id; }); document.getElementById('orderModal').classList.remove('show'); renderAdmin(); });
-}
-
-// 🔍 ORDER DETAILS විස්තරාත්මකව පෙන්නන Function එක
-function viewOrderDetails(id){
-  var o = orders.find(function(x){ return x._id===id; }); if(!o) return;
-  var st = o.status||'Pending';
-  document.getElementById('modalTitle').innerText = '📦 ' + (o.designs||'Order');
-  document.getElementById('modalStatus').innerHTML = '<span class="status st-'+st+'">'+st+'</span>';
-  document.getElementById('modalBody').innerHTML =
-    '<div class="detail-row"><span>🆔 Order ID</span><b>'+o._id+'</b></div>' +
-    '<div class="detail-row"><span>👤 Customer Name</span><b>'+(o.name||'-')+'</b></div>' +
-    '<div class="detail-row"><span>📱 Phone</span><b>'+(o.phone||'-')+'</b></div>' +
-    '<div class="detail-row"><span>🏢 Business</span><b>'+(o.business||'-')+'</b></div>' +
-    '<div class="detail-row"><span>🎨 Designs</span><b>'+(o.designs||'-')+'</b></div>' +
-    '<div class="detail-row"><span>💰 Budget</span><b>'+(o.budget||'-')+'</b></div>' +
-    '<div class="detail-row"><span>📅 Needed Date</span><b>'+(o.date||'-')+'</b></div>' +
-    '<div class="detail-row"><span>🎁 Gift Code</span><b>'+(o.code||'-')+'</b></div>' +
-    '<div class="detail-row"><span>🕒 Ordered Time</span><b>'+(o.created||'')+'</b></div>' +
-    '<div style="margin-top:12px"><b>📝 Customer Details / Note:</b><div class="detail-box">'+(o.details||'No details')+'</div></div>' +
-    '<div style="margin-top:8px"><b>💬 Customerට යවන්න Msg:</b><div class="detail-box" id="copyMsg">Hi '+(o.name||'')+'! 👋 Your Order ('+(o.designs||'')+') is now: '+st+' - RENDERFLOW ✨</div></div>';
-  document.getElementById('modalBtns').innerHTML =
-    '<button style="background:#3b82f6;color:white;flex:1" onclick="updateOrderStatus(\''+o._id+'\',\'Accepted\')">✅ Accept</button>' +
-    '<button style="background:#a855f7;color:white;flex:1" onclick="updateOrderStatus(\''+o._id+'\',\'Working\')">🎨 Working</button>' +
-    '<button style="background:#22c55e;color:white;flex:1" onclick="updateOrderStatus(\''+o._id+'\',\'Done\')">🏁 Done</button>' +
-    '<a class="wa" style="flex:1;text-align:center" href="https://wa.me/94'+(o.phone||'').replace(/^0/,'')+'?text='+encodeURIComponent('Hi '+(o.name||'')+'! Your Order ('+(o.designs||'')+') is now: '+st+' - RENDERFLOW ✨')+'" target="_blank">WhatsApp 💬</a>' +
-    '<a class="call" style="flex:1;text-align:center" href="tel:'+(o.phone||'')+'">Call 📞</a>' +
-    '<button style="background:#ef4444;color:white;flex:1" onclick="deleteOrder(\''+o._id+'\')">🗑️ Delete</button>';
-  document.getElementById('orderModal').classList.add('show');
-}
-
-function renderAdmin(){
-  var q=document.getElementById('searchInput').value.toLowerCase();
-  document.getElementById('statCust').innerText=customers.length;
-  document.getElementById('statOrd').innerText=orders.length;
-  document.getElementById('statPending').innerText=orders.filter(function(o){ return (o.status||'Pending')==='Pending'; }).length;
-  document.getElementById('statDone').innerText=orders.filter(function(o){ return o.status==='Done'; }).length;
-  var list=document.getElementById('list');
-  if(tab==='cust'){
-    var f=customers.filter(function(c){ return ((c.name||'')+' '+(c.phone||'')+' '+(c.email||'')).toLowerCase().includes(q); });
-    if(f.length===0){ list.innerHTML='<p style="text-align:center;color:#94a3b8">Customers ලා නෑ</p>'; return; }
-    list.innerHTML=f.map(function(c){ var pc=(c.phone||'').replace(/^0/,''); return '<div class="card">'+(c.photo?'<img src="'+c.photo+'">':'<div class="avatar">'+(c.name||'?')[0]+'</div>')+'<div style="flex:1"><b>'+(c.name||'-')+'</b> <span class="badge '+(c.google?'badge-g':'badge-p')+'">'+(c.google?'Google':'Phone')+'</span><br><small>📱 '+(c.phone||'No Phone')+'<br>✉️ '+(c.email||'No Email')+'<br>🏢 '+(c.business||'-')+'<br>🕒 '+(c.lastLogin||'')+'</small></div><div style="display:flex;flex-direction:column;gap:6px"><a class="wa" href="https://wa.me/94'+pc+'" target="_blank">WhatsApp 💬</a><a class="call" href="tel:'+(c.phone||'')+'">Call 📞</a></div></div>'; }).join('');
+var authMode='login';
+function switchTab(m){ authMode=m; document.getElementById('tabLogin').classList.toggle('active', m==='login'); document.getElementById('tabSignup').classList.toggle('active', m==='signup'); document.getElementById('signupExtra').style.display = m==='signup' ? 'block' : 'none'; document.getElementById('authBtn').innerText = m==='signup' ? 'Sign Up → 🚀' : 'Login → 🚀'; document.getElementById('loginTitle').innerText = m==='signup' ? 'Create Account ✨' : 'Welcome Back! 👋'; document.getElementById('loginMsg').innerText=''; }
+function getUsers(){ try{ return JSON.parse(localStorage.getItem('rf_users')||'{}'); }catch(e){ return {}; } }
+function saveUsers(u){ localStorage.setItem('rf_users', JSON.stringify(u)); }
+function getCurrentUser(){ try{ return JSON.parse(localStorage.getItem('rf_current')||'null'); }catch(e){ return null; } }
+function doAuth(){
+  var phone=document.getElementById('loginPhone').value.trim(); var pass=document.getElementById('loginPass').value; var m=document.getElementById('loginMsg');
+  if(phone.length<9){ m.style.color='#ff6b6b'; m.innerText='⚠️ Phone Number එක හරියට ගහන්න!'; return; }
+  if(pass.length<4){ m.style.color='#ff6b6b'; m.innerText='⚠️ Password එක අඩුම අකුරු 4ක්!'; return; }
+  var users=getUsers();
+  if(authMode==='signup'){
+    var name=document.getElementById('signupName').value.trim(); if(!name){ m.style.color='#ff6b6b'; m.innerText='⚠️ Name එක ගහන්න!'; return; }
+    if(users[phone]){ m.style.color='#ff6b6b'; m.innerText='❌ Account එකක් තියෙනවා! Login වෙන්න.'; switchTab('login'); return; }
+    var business=document.getElementById('signupBusiness').value.trim();
+    users[phone]={name:name, phone:phone, pass:pass, business:business}; saveUsers(users); loginSuccess(users[phone]);
   } else {
-    var f2=orders.filter(function(o){ var ok = orderFilter==='All' || (o.status||'Pending')===orderFilter; return ok && ((o.name||'')+' '+(o.phone||'')+' '+(o.designs||'')+' '+(o.details||'')+' '+(o.business||'')).toLowerCase().includes(q); });
-    if(f2.length===0){ list.innerHTML='<p style="text-align:center;color:#94a3b8">Orders නෑ - '+orderFilter+'</p>'; return; }
-    list.innerHTML=f2.map(function(o){
-      var st = o.status||'Pending';
-      var shortDetails = (o.details||'').length > 60 ? (o.details||'').substring(0,60)+'...' : (o.details||'No details');
-      return '<div class="card" style="cursor:pointer" onclick="viewOrderDetails(\''+o._id+'\')"><div class="avatar" style="background:#22c55e">📦</div><div style="flex:1"><b>'+(o.designs||'-')+'</b> <span class="status st-'+st+'">'+st+'</span><br><small>👤 '+(o.name||'-')+' | 📱 '+(o.phone||'-')+'<br>🏢 '+(o.business||'-')+' | 💰 '+(o.budget||'-')+' | 📅 '+(o.date||'-')+' | 🎁 '+(o.code||'-')+'<br>📝 '+shortDetails+'<br>🕒 '+(o.created||'')+'</small><div class="ord-btns" onclick="event.stopPropagation()">'+
-      '<button style="background:#ffd700;color:#000" onclick="viewOrderDetails(\''+o._id+'\')">👁️ View Details</button>'+
-      '<button style="background:#3b82f6;color:white" onclick="updateOrderStatus(\''+o._id+'\',\'Accepted\')">✅ Accept</button>'+
-      '<button style="background:#a855f7;color:white" onclick="updateOrderStatus(\''+o._id+'\',\'Working\')">🎨 Working</button>'+
-      '<button style="background:#22c55e;color:white" onclick="updateOrderStatus(\''+o._id+'\',\'Done\')">🏁 Done</button>'+
-      '<button style="background:#ef4444;color:white" onclick="updateOrderStatus(\''+o._id+'\',\'Rejected\')">❌ Reject</button>'+
-      '</div></div></div>';
-    }).join('');
+    var u=users[phone]; if(!u){ m.style.color='#ff6b6b'; m.innerText='❌ Account එකක් නෑ! Sign Up වෙන්න.'; return; }
+    if(u.pass!==pass){ m.style.color='#ff6b6b'; m.innerText='❌ Password එක වැරදියි!'; return; }
+    loginSuccess(u);
+  }
+}
+function loginSuccess(u){ localStorage.setItem('rf_current', JSON.stringify(u)); saveCustomerToDB(u); showLoginSuccess(); updateLoginUI(); fillOrderForm(u); }
+function doLogout(){ localStorage.removeItem('rf_current'); updateLoginUI(); document.getElementById('name').value=''; document.getElementById('phone').value=''; document.getElementById('business').value=''; }
+function updateLoginUI(){
+  var u=getCurrentUser(); var chip=document.getElementById('userChip');
+  if(u){ chip.style.display='inline-flex'; chip.innerHTML='👋 '+u.name; document.getElementById('loginBtn').style.display='none'; document.getElementById('logoutBtn').style.display='inline-block'; document.getElementById('welcomeBox').style.display='block'; document.getElementById('welcomeName').innerText=u.name; showMyOrders(); }
+  else { chip.style.display='none'; document.getElementById('loginBtn').style.display='inline-block'; document.getElementById('logoutBtn').style.display='none'; document.getElementById('welcomeBox').style.display='none'; document.getElementById('myOrdersBox').style.display='none'; }
+}
+function fillOrderForm(u){ if(!u) return; document.getElementById('name').value=u.name||''; if(u.phone) document.getElementById('phone').value=u.phone; if(u.business) document.getElementById('business').value=u.business; }
+function showMyOrders(){
+  var u=getCurrentUser(); if(!u) return;
+  var box=document.getElementById('myOrdersBox'); box.style.display='block';
+  document.getElementById('myOrdersList').innerHTML='Loading... ⏳';
+  db.collection("orders").where("phone","==",u.phone).get().then(function(snap){
+    if(snap.empty){ document.getElementById('myOrdersList').innerHTML='<p style="color:#94a3b8">තවම Orders නෑ. පළවෙනි Order එක දාන්න! ✨</p>'; return; }
+    var docs=[]; snap.forEach(function(doc){ docs.push(doc.data()); });
+    docs.sort(function(a,b){ return (b.createdAt||'').localeCompare(a.createdAt||''); });
+    var html='';
+    docs.slice(0,10).forEach(function(o){
+      var st=o.status||'Pending'; var msg='';
+      if(st==='Pending') msg='⏳ ඔයාගේ Order එක අපි බැලුවේ නෑ තාම, ටිකක් ඉන්න!';
+      if(st==='Accepted') msg='✅ Order එක බාරගත්තා! අපි වැඩේ පටන් ගන්නවා!';
+      if(st==='Working') msg='🎨 ඔයාගේ Design එක දැන් හදමින් ඉන්නවා!';
+      if(st==='Done') msg='🏁 Design එක ඉවරයි! WhatsApp එක බලන්න! 🎉';
+      if(st==='Rejected') msg='❌ සමාවෙන්න, මේ Order එක බාරගන්න බැරි වුනා. WhatsApp Msg එකක් දාන්න!';
+      html+='<div style="border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px;margin:8px 0;text-align:left"><b>📦 '+(o.designs||'-')+'</b> <span class="order-status st-'+st+'">'+st+'</span><br><small>📅 '+(o.date||'-')+' | 💰 '+(o.budget||'-')+' | 🎁 '+(o.code||'-')+'</small><br><div class="status-msg">'+msg+'</div></div>';
+    });
+    document.getElementById('myOrdersList').innerHTML=html+'<button onclick="showMyOrders()" style="background:#334155;color:white;padding:8px 14px;margin-top:6px;font-size:12px;width:auto">🔄 Status Refresh කරන්න</button>';
+  }).catch(function(e){ document.getElementById('myOrdersList').innerHTML='⚠️ Load වුනේ නෑ - '+e.message; });
+}
+function trackOrderByPhone(){
+  var phone=document.getElementById('trackPhone').value.trim();
+  var box=document.getElementById('trackResult');
+  if(phone.length<9){ box.innerHTML='<p style="color:#ff6b6b">⚠️ Number එක හරියට ගහන්න!</p>'; return; }
+  box.innerHTML='Searching... ⏳';
+  db.collection("orders").where("phone","==",phone).get().then(function(snap){
+    if(snap.empty){ box.innerHTML='<p style="color:#ff6b6b">❌ මේ Number එකෙන් Orders නෑ!</p>'; return; }
+    var docs=[]; snap.forEach(function(doc){ docs.push(doc.data()); });
+    docs.sort(function(a,b){ return (b.createdAt||'').localeCompare(a.createdAt||''); });
+    var html='';
+    docs.slice(0,5).forEach(function(o){
+      var st=o.status||'Pending'; var msg='';
+      if(st==='Pending') msg='⏳ අපි බැලුවේ නෑ තාම';
+      if(st==='Accepted') msg='✅ බාරගත්තා!';
+      if(st==='Working') msg='🎨 හදමින් ඉන්නවා!';
+      if(st==='Done') msg='🏁 ඉවරයි! WhatsApp බලන්න! 🎉';
+      if(st==='Rejected') msg='❌ බාරගන්න බැරි වුනා';
+      html+='<div style="border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px;margin:8px 0;text-align:left"><b>📦 '+(o.designs||'-')+'</b> <span class="order-status st-'+st+'">'+st+'</span><br><small>📅 '+(o.date||'-')+' | 💰 '+(o.budget||'-')+'</small><br><span style="font-size:12px;color:#94a3b8">'+msg+'</span></div>';
+    });
+    box.innerHTML=html;
+  }).catch(function(e){ box.innerHTML='⚠️ Error: '+e.message; });
+}
+updateLoginUI(); var cu=getCurrentUser(); if(cu) fillOrderForm(cu);
+
+var adminTab='cust'; var adminCustomers=[]; var adminOrders=[];
+function checkAdmin(){
+  var p=document.getElementById('adminPass').value;
+  if(p==='admin123'){ document.getElementById('adminLoginBox').style.display='none'; document.getElementById('adminContent').style.display='block'; loadAdminData(); }
+  else { document.getElementById('adminLoginMsg').innerText='❌ Password එක වැරදියි!'; }
+}
+function showAdminTab(t){ adminTab=t; document.getElementById('tabCust').classList.toggle('active', t==='cust'); document.getElementById('tabOrd').classList.toggle('active', t==='ord'); renderAdmin(); }
+function loadAdminData(){
+  document.getElementById('adminEmpty').innerText='Loading...';
+  db.collection("customers").get().then(function(snap){ adminCustomers=[]; snap.forEach(function(d){ adminCustomers.push(d.data()); }); return db.collection("orders").get(); }).then(function(snap){ adminOrders=[]; snap.forEach(function(d){ var oo=d.data(); oo._id=d.id; if(!oo.status) oo.status='Pending'; adminOrders.push(oo); }); adminOrders.sort(function(a,b){ return (b.createdAt||'').localeCompare(a.createdAt||''); }); document.getElementById('adminEmpty').innerText=''; renderAdmin(); }).catch(function(e){ document.getElementById('adminEmpty').innerText='⚠️ Firestore Error: '+e.message; });
+}
+function renderAdmin(){
+  document.getElementById('statCustomers').innerText=adminCustomers.length;
+  document.getElementById('statOrders').innerText=adminOrders.length;
+  document.getElementById('statGoogle').innerText=adminCustomers.filter(function(c){ return !c.google; }).length;
+  var list=document.getElementById('adminList');
+  if(adminTab==='cust'){
+    if(adminCustomers.length===0){ list.innerHTML='<p style="text-align:center;color:#94a3b8">තවම Customers ලා නෑ</p>'; return; }
+    list.innerHTML=adminCustomers.map(function(c){ return '<div class="cust-row"><div style="width:40px;height:40px;border-radius:50%;background:#ffd700;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900">'+(c.name||'?')[0]+'</div><div style="flex:1"><b>'+(c.name||'-')+'</b><br><small>📱 '+(c.phone||'No Phone')+' | ✉️ '+(c.email||'No Email')+'<br>🏢 '+(c.business||'-')+' | 📱 Phone | '+ (c.lastLogin||'') +'</small></div><a href="https://wa.me/94'+(c.phone||'').replace(/^0/,'')+'" target="_blank" style="background:#25D366;color:white;padding:6px 10px;border-radius:8px;text-decoration:none;font-size:12px">WhatsApp</a></div>'; }).join('');
+  } else {
+    if(adminOrders.length===0){ list.innerHTML='<p style="text-align:center;color:#94a3b8">තවම Orders නෑ</p>'; return; }
+    list.innerHTML=adminOrders.map(function(o){ var st=o.status||'Pending'; return '<div class="cust-row"><div style="flex:1"><b>📦 '+(o.designs||'-')+'</b> <span class="order-status st-'+st+'">'+st+'</span><br><small>👤 '+(o.name||'-')+' | 📱 '+(o.phone||'-')+'<br>💰 '+(o.budget||'-')+' | 📅 '+(o.date||'-')+' | 🎁 '+(o.code||'-')+'<br>📝 '+(o.details||'')+'</small></div></div>'; }).join('');
   }
 }
 
-function exportCSV(){
-  var rows=[['Name','Phone','Email','Business','Type','LastLogin']];
-  customers.forEach(function(c){ rows.push([c.name||'', c.phone||'', c.email||'', c.business||'', c.google?'Google':'Phone', c.lastLogin||'']); });
-  var csv=rows.map(function(r){ return r.map(function(x){ return '"'+String(x).replace(/"/g,'""')+'"'; }).join(','); }).join('\n');
-  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='renderflow-customers.csv'; a.click();
-}
-function resetAdminData(){
-  var c1=confirm("⚠️ ඇත්තටම ඔක්කොම Delete කරන්නද?\n\nCustomers + Orders ඔක්කොම නැති වෙයි!"); if(!c1) return;
-  var pass=prompt("Confirm කරන්න Admin Password එක ගහන්න:"); if(pass!==getAdminPass()){ alert("❌ Password එක වැරදියි!"); return; }
-  document.getElementById('empty').innerText='Deleting... ⏳';
-  db.collection("customers").get().then(function(snap){ var b=db.batch(); snap.forEach(function(d){ b.delete(d.ref); }); return b.commit(); }).then(function(){ return db.collection("orders").get(); }).then(function(snap){ var b2=db.batch(); snap.forEach(function(d){ b2.delete(d.ref); }); return b2.commit(); }).then(function(){ alert("✅ Reset වුනා!"); customers=[]; orders=[]; renderAdmin(); document.getElementById('empty').innerText=''; }).catch(function(e){ alert("❌ Error: "+e.message); });
-}
+document.getElementById('briefForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name=document.getElementById('name').value; var phone=document.getElementById('phone').value; var business=document.getElementById('business').value||"-"; var budget=document.getElementById('budget').value; var deadline=document.getElementById('deadline').value; var details=document.getElementById('details').value||"-"; var giftCodeField=document.getElementById('giftCodeField').value||"-";
+  var s=[...document.querySelectorAll('input[name="service[]"]')].filter(b=>b.checked).map(b=>b.value);
+  if(s.length==0){ alert('Please select one design!'); return; }
+  var cu2=getCurrentUser();
+  db.collection("orders").add({ name:name, phone:phone, business:business, designs:s.join(", "), budget:budget, date:deadline, code:giftCodeField, details:details, status:"Pending", createdAt: new Date().toISOString(), created: new Date().toLocaleString() }).catch(function(e){ console.log(e); });
+  if(cu2){ var key='rf_orders_'+(cu2.phone||cu2.email||'google'); var arr=[]; try{ arr=JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){} arr.push({designs:s.join(', '), date:deadline, code:giftCodeField}); localStorage.setItem(key, JSON.stringify(arr)); }
+  document.getElementById('trackPhone').value = phone;
+  setTimeout(function(){ showMyOrders(); trackOrderByPhone(); }, 800);
+  var msg="*NEW ORDER - RENDERFLOW*%0A%0A*Name:* "+name+"%0A*Phone:* "+phone+"%0A*Business:* "+business+"%0A%0A*Designs:* "+s.join(", ")+"%0A*Budget:* "+budget+"%0A*Date:* "+deadline+"%0A*Gift Code:* "+giftCodeField+"%0A%0A*Details:* "+details;
+  window.open("https://wa.me/94715375553?text="+msg, '_blank');
+});
+(function() {
+  var canvas=document.getElementById('festive-canvas'); var ctx=canvas.getContext('2d'); var width,height,flakes=[]; var snowOn=true; var wind=0;
+  function resize(){ width=canvas.width=window.innerWidth; height=canvas.height=window.innerHeight; } window.addEventListener('resize',resize); resize();
+  var symbols=['❄','❅','❆','✻','✼','*'];
+  for(var i=0;i<120;i++){ flakes.push({x:Math.random()*width,y:Math.random()*height,r:Math.random()*4+1,speedY:Math.random()*1.2+0.5,sway:Math.random()*2,swaySpeed:Math.random()*0.02+0.005,angle:Math.random()*Math.PI*2,rotate:(Math.random()-0.5)*0.02,gold:Math.random()<0.15,alpha:Math.random()*0.6+0.4,isSymbol:Math.random()<0.25,symbol:symbols[Math.floor(Math.random()*symbols.length)]}); }
+  function draw(){ ctx.clearRect(0,0,width,height); if(snowOn){ wind=Math.sin(Date.now()/3000)*0.8; for(var i=0;i<flakes.length;i++){ var p=flakes[i]; p.angle+=p.swaySpeed; p.x+=Math.sin(p.angle)*0.7+wind; p.y+=p.speedY; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle*p.rotate*10); if(p.isSymbol){ ctx.font=(p.r*4)+'px Arial'; ctx.globalAlpha=p.alpha; ctx.fillStyle=p.gold?'rgba(255,215,0,1)':'rgba(255,255,255,1)'; ctx.fillText(p.symbol,0,0); } else { ctx.globalAlpha=p.alpha; ctx.beginPath(); ctx.arc(0,0,p.r,0,Math.PI*2); ctx.fillStyle=p.gold?'rgba(255,215,0,0.9)':'rgba(255,255,255,0.95)'; ctx.shadowColor='white'; ctx.shadowBlur=p.r*2; ctx.fill(); } ctx.restore(); if(p.y>height+20){ p.y=-20; p.x=Math.random()*width; } if(p.x>width+20){ p.x=-20; } if(p.x<-20){ p.x=width+20; } } } requestAnimationFrame(draw); } draw();
+  window.toggleSnow=function(){ snowOn=!snowOn; document.getElementById('snowBtn').innerText=snowOn?'❄️ Snow: ON':'❄️ Snow: OFF'; };
+})();
+var gifts=[{code:"XMAS10",text:"10% OFF",title:"🎁 10% OFF ලැබුනා!"},{code:"XMASFREE",text:"FREE 1 Social Post",title:"🎁 FREE Post එකක්!"},{code:"XMAS200",text:"Rs.200 OFF",title:"🎁 Rs.200 OFF!"},{code:"XMAS25",text:"25% OFF - Christmas Poster",title:"🎁 25% OFF!"}];
+function checkGiftCode(){ var input=document.getElementById('giftCodeInput'); var msg=document.getElementById('giftCodeMsg'); var code=input.value.trim().toUpperCase(); if(!code){ msg.className='gift-code-msg-bad'; msg.innerText='⚠️ මුලින් Code එක ගහන්න!'; return; } var found=gifts.find(function(g){ return g.code===code; }); if(found){ msg.className='gift-code-msg-ok'; msg.innerText='✅ හරි! '+found.title; document.getElementById('giftCodeField').value=code; } else { msg.className='gift-code-msg-bad'; msg.innerText='❌ වැරදි Code එකක්!'; } }
+function applyGiftFromPopup(){ var code=document.getElementById('giftCode').innerText; document.getElementById('giftPopup').classList.remove('show'); document.getElementById('giftCodeInput').value=code; document.getElementById('giftCodeSection').scrollIntoView({behavior:'smooth'}); setTimeout(checkGiftCode,600); }
+var giftIdx=0; var tripCount=1;
+function dropGift(){ var g=gifts[giftIdx%gifts.length]; giftIdx++; var el=document.createElement('div'); el.className='falling-gift'; el.innerHTML='<span style="font-size:20px">🪂</span><span class="gift-emoji">🎁</span><span class="gift-tag">CLICK ME!</span>'; el.style.left=(Math.random()*70+15)+'vw'; document.body.appendChild(el); var y=130; var fall=setInterval(function(){ y+=2.5; el.style.top=y+'px'; if(y>window.innerHeight-100){ clearInterval(fall); setTimeout(function(){ el.remove(); },4000); } },20); el.addEventListener('click',function(){ clearInterval(fall); document.getElementById('giftTitle').innerText=g.title; document.getElementById('giftText').innerText=g.text; document.getElementById('giftCode').innerText=g.code; document.getElementById('giftPopup').classList.add('show'); el.remove(); }); }
+document.getElementById('real-santa').addEventListener('animationiteration',function(){ tripCount++; document.getElementById('tripCount').innerText=tripCount; if(tripCount%50===0){ dropGift(); document.getElementById('nextGift').innerText=50; } else { document.getElementById('nextGift').innerText=50-(tripCount%50); } });
 </script>
+    <!-- ✨ DESIGN BY LOGO -->
+<div class="design-by">
+  <img src="logo.jpg" onerror="this.src='https://via.placeholder.com/42'">
+  <div><b>DESIGN BY SASANKA</b><span>Crafted with in Sri Lanka</span></div>
+</div>
+
+<!-- Floating Badge - හැම තැනම පේන එක -->
+<div class="design-by-float">
+  <img src="logo.jpg" onerror="this.style.display='none'">
+  <span> <span style="color:#ffd700">RENDERFLOW</span></span>
+</div>
 </body>
-   </html>
+ </html>
