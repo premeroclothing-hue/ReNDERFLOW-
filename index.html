@@ -82,7 +82,6 @@
   .divider { display: flex; align-items: center; gap: 10px; color: #94a3b8; font-size: 12px; margin: 12px 0; }
   .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #334155; }
   #loginSuccess { display: none; font-size: 50px; }
-  /* 👑 ADMIN */
   .admin-card { background: #0f1426; border: 2px solid #ffd700; border-radius: 16px; padding: 20px; max-width: 520px; width: 100%; text-align: left; max-height: 90vh; overflow-y: auto; }
   .admin-stat { display: flex; gap: 8px; }
   .admin-stat div { flex: 1; background: #1e2336; border-radius: 10px; padding: 12px; text-align: center; }
@@ -104,7 +103,6 @@
 <div class="santa-trip">🎅 Trip: <span id="tripCount">1</span> / 50 &nbsp;|&nbsp; 🎁 Next Gift in <span id="nextGift">50</span> Trips</div>
 <div id="bottom-gift-bar"><span class="gift-icon">🎁</span><span>🎅 Santa යනකොට Gift එකක් වැටෙනවා - ඒක Click කරලා Discount දිනාගන්න!</span><button class="close-bar" onclick="document.getElementById('bottom-gift-bar').style.display='none';document.body.style.paddingBottom='0'">✕</button></div>
 
-<!-- 👑 ADMIN MODAL -->
 <div id="adminModal"><div class="admin-card">
   <h2 style="margin:0;text-align:center">👑 Admin Dashboard</h2>
   <p style="text-align:center;color:#94a3b8;font-size:12px">RENDERFLOW - Customers & Orders</p>
@@ -124,7 +122,6 @@
   <button onclick="document.getElementById('adminModal').classList.remove('show')" style="background:#334155;color:white;margin-top:12px;width:100%">Close ✕</button>
 </div></div>
 
-<!-- LOGIN MODAL -->
 <div id="loginModal"><div class="login-card">
   <div class="login-avatar">👤</div><div id="loginSuccess">🎉</div>
   <h2 id="loginTitle" style="margin:6px 0">Welcome Back! 👋</h2>
@@ -234,14 +231,24 @@ function saveCustomerToDB(u){
   }, {merge:true}).catch(function(e){ console.log(e); });
 }
 function showLoginSuccess(){ var s=document.getElementById('loginSuccess'); s.style.display='block'; setTimeout(function(){ document.getElementById('loginModal').classList.remove('show'); s.style.display='none'; }, 900); }
+
+// ✅ FIXED - Redirect Login (Phone එකේ Popup Block වෙන්නේ නෑ)
 function loginWithGoogle(){
-  auth.signInWithPopup(googleProvider).then(function(result){
+  auth.signInWithRedirect(googleProvider);
+}
+auth.getRedirectResult().then(function(result){
+  if(result && result.user){
     var user = result.user;
     var u = { name: user.displayName || "Customer", phone: "", business: "", email: user.email || "", photo: user.photoURL || "", google: true };
     localStorage.setItem('rf_current', JSON.stringify(u));
-    saveCustomerToDB(u); showLoginSuccess(); updateLoginUI(); fillOrderForm(u);
-  }).catch(function(err){ var m=document.getElementById('loginMsg'); m.style.color='#ff6b6b'; m.innerText='❌ '+err.message; });
-}
+    saveCustomerToDB(u);
+    showLoginSuccess(); updateLoginUI(); fillOrderForm(u);
+  }
+}).catch(function(err){
+  var m=document.getElementById('loginMsg');
+  if(m){ m.style.color='#ff6b6b'; m.innerText='❌ '+err.message; }
+});
+
 auth.onAuthStateChanged(function(user){
   if(user){
     var u = { name: user.displayName || "Customer", phone: "", business: "", email: user.email || "", photo: user.photoURL || "", google: true };
@@ -316,7 +323,6 @@ document.getElementById('briefForm').addEventListener('submit', function(e){
   var s=[...document.querySelectorAll('input[name="service[]"]')].filter(b=>b.checked).map(b=>b.value);
   if(s.length==0){ alert('Please select one design!'); return; }
   var cu2=getCurrentUser();
-  // Order එක Firestore එකට Save කරනවා
   db.collection("orders").add({ name:name, phone:phone, business:business, designs:s.join(", "), budget:budget, date:deadline, code:giftCodeField, details:details, createdAt: new Date().toISOString(), created: new Date().toLocaleString() }).catch(function(e){ console.log(e); });
   if(cu2){ var key='rf_orders_'+(cu2.phone||cu2.email||'google'); var arr=[]; try{ arr=JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){} arr.push({designs:s.join(', '), date:deadline, code:giftCodeField}); localStorage.setItem(key, JSON.stringify(arr)); showMyOrders(); }
   var msg="*NEW ORDER - RENDERFLOW*%0A%0A*Name:* "+name+"%0A*Phone:* "+phone+"%0A*Business:* "+business+"%0A%0A*Designs:* "+s.join(", ")+"%0A*Budget:* "+budget+"%0A*Date:* "+deadline+"%0A*Gift Code:* "+giftCodeField+"%0A%0A*Details:* "+details;
