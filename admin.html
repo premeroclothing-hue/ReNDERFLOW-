@@ -34,6 +34,10 @@
   .call{background:#6366f1;color:white;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:800}
   #loginBox{max-width:380px;margin:80px auto;text-align:center;background:#12192d;padding:26px;border-radius:18px;border:2px solid #ffd700}
   .search-row{display:flex;gap:8px} .search-row input{flex:1}
+  .design-by{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.3);padding:12px;border-radius:99px;margin:24px auto 10px;max-width:340px}
+  .design-by img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #ffd700}
+  .design-by b{color:#ffd700;font-size:14px;display:block;text-align:left}
+  .design-by span{font-size:11px;color:#94a3b8;display:block;text-align:left}
 </style>
 </head>
 <body>
@@ -41,11 +45,20 @@
 <div id="loginBox">
   <div style="font-size:50px">👑</div>
   <h2>RENDERFLOW <span style="color:#ffd700">Admin</span></h2>
-  <p style="color:#94a3b8;font-size:13px">Owner Only - Customers ලට මේ Page එක පේන්නේ නෑ</p>
+  <p style="color:#94a3b8;font-size:13px">Owner Only </p>
   <input id="adminPass" type="password" placeholder="Admin Password">
   <button class="btn green" onclick="checkAdmin()">Login to Dashboard →</button>
   <p id="loginMsg" style="color:#ff6b6b;font-size:13px"></p>
-  <p style="font-size:11px;color:#94a3b8">Password: <b style="color:#ffd700">admin123</b></p>
+  <p style="font-size:11px;color:#94a3b8">Default Password: <b style="color:#ffd700">admin123</b></p>
+  <p style="font-size:12px;margin-top:10px"><a href="#" onclick="showChangePass();return false;" style="color:#ffd700">🔑 Password එක මාරු කරන්න</a></p>
+  <div id="changePassBox" style="display:none;border:1px dashed #ffd700;padding:12px;border-radius:10px;margin-top:10px;text-align:left">
+    <p style="margin:0 0 8px;font-size:13px;text-align:center">🔑 Admin Password මාරු කරන්න</p>
+    <input id="oldPass" type="password" placeholder="පරණ Password එක">
+    <input id="newPass" type="password" placeholder="අලුත් Password එක">
+    <input id="newPass2" type="password" placeholder="අලුත් Password එක ආයෙ ගහන්න">
+    <button class="btn green" onclick="changeAdminPassword()">Password මාරු කරන්න ✅</button>
+    <p id="changePassMsg" style="font-size:13px;text-align:center"></p>
+  </div>
 </div>
 
 <div id="dash" style="display:none">
@@ -71,9 +84,15 @@
     </div>
 
     <button class="btn" style="background:#22c55e;color:white;width:100%" onclick="exportCSV()">⬇️ Customers List Download (CSV)</button>
+    <button class="btn" style="background:#ff4444;color:white;width:100%;margin-top:8px" onclick="resetAdminData()">🗑️ Reset All - Customers + Orders Delete කරන්න</button>
 
     <div id="list"></div>
     <p id="empty" style="text-align:center;color:#94a3b8"></p>
+
+    <div class="design-by">
+      <img src="logo.jpg" onerror="this.src='https://via.placeholder.com/42'">
+      <div><b>Designed by sasanka ✨</b><span>Crafted with in Sri Lanka</span></div>
+    </div>
   </div>
 </div>
 
@@ -93,8 +112,29 @@ const db = firebase.firestore();
 var customers=[], orders=[], tab='cust';
 document.getElementById('todayText').innerText = new Date().toLocaleDateString('en-LK',{weekday:'long', year:'numeric', month:'long', day:'numeric'});
 
+// 🔑 Password - Default admin123, මාරු කරාම Phone එකේ Save වෙනවා
+function getAdminPass(){
+  return localStorage.getItem('rf_admin_pass') || 'admin123';
+}
+function showChangePass(){
+  var box = document.getElementById('changePassBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+function changeAdminPassword(){
+  var oldP = document.getElementById('oldPass').value;
+  var newP = document.getElementById('newPass').value;
+  var newP2 = document.getElementById('newPass2').value;
+  var msg = document.getElementById('changePassMsg');
+  if(oldP !== getAdminPass()){ msg.style.color='#ff6b6b'; msg.innerText='❌ පරණ Password එක වැරදියි!'; return; }
+  if(newP.length < 4){ msg.style.color='#ff6b6b'; msg.innerText='⚠️ අලුත් Password එක අඩුම අකුරු 4ක් වෙන්න ඕනේ!'; return; }
+  if(newP !== newP2){ msg.style.color='#ff6b6b'; msg.innerText='❌ අලුත් Password 2 සමාන නෑ!'; return; }
+  localStorage.setItem('rf_admin_pass', newP);
+  msg.style.color='#56FFB1'; msg.innerText='✅ Password එක මාරු වුනා! දැන් අලුත් Password එකෙන් Login වෙන්න!';
+  document.getElementById('oldPass').value=''; document.getElementById('newPass').value=''; document.getElementById('newPass2').value='';
+}
+
 function checkAdmin(){
-  if(document.getElementById('adminPass').value === 'admin123'){
+  if(document.getElementById('adminPass').value === getAdminPass()){
     document.getElementById('loginBox').style.display='none';
     document.getElementById('dash').style.display='block';
     loadData();
@@ -143,6 +183,28 @@ function exportCSV(){
   customers.forEach(function(c){ rows.push([c.name||'', c.phone||'', c.email||'', c.business||'', c.google?'Google':'Phone', c.lastLogin||'']); });
   var csv = rows.map(function(r){ return r.map(function(x){ return '"'+String(x).replace(/"/g,'""')+'"'; }).join(','); }).join('\n');
   var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='renderflow-customers.csv'; a.click();
+}
+
+// 🗑️ RESET - ඔක්කොම Delete කරනවා
+function resetAdminData(){
+  var confirm1 = confirm("⚠️ ඇත්තටම ඔක්කොම Delete කරන්නද?\n\nCustomers + Orders ඔක්කොම නැති වෙයි! ආයෙ ගන්න බෑ!");
+  if(!confirm1) return;
+  var pass = prompt("Confirm කරන්න Admin Password එක ගහන්න:");
+  if(pass !== getAdminPass()){ alert("❌ Password එක වැරදියි! Reset වුනේ නෑ!"); return; }
+  document.getElementById('empty').innerText = 'Deleting... ⏳';
+  db.collection("customers").get().then(function(snap){
+    var batch = db.batch();
+    snap.forEach(function(doc){ batch.delete(doc.ref); });
+    return batch.commit();
+  }).then(function(){ return db.collection("orders").get(); }).then(function(snap){
+    var batch2 = db.batch();
+    snap.forEach(function(doc){ batch2.delete(doc.ref); });
+    return batch2.commit();
+  }).then(function(){
+    alert("✅ ඔක්කොම Delete වෙලා! Admin එක Reset වුනා!");
+    customers = []; orders = []; renderAdmin();
+    document.getElementById('empty').innerText = '';
+  }).catch(function(e){ alert("❌ Error: " + e.message); });
 }
 </script>
 </body>
