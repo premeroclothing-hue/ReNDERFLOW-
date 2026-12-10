@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RENDERFLOW - Christmas & New Year Special</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
     * { box-sizing: border-box; }
@@ -70,10 +69,6 @@
   .login-card { background: linear-gradient(160deg, #1a2340, #12192d); position: relative; border-radius: 20px; padding: 24px; max-width: 380px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.6); overflow: hidden; border: 2px solid #ffd700; }
   .login-avatar { width: 70px; height: 70px; background: linear-gradient(135deg, #ffd700, #ff6b6b); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 10px; animation: avatarFloat 2.5s ease-in-out infinite; box-shadow: 0 0 25px rgba(255,215,0,0.5); }
   @keyframes avatarFloat { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
-  .google-btn { background: white; color: #000; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; position: relative; overflow: hidden; }
-  .google-btn::after { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,215,0,0.5), transparent); animation: shine 2.5s infinite; }
-  @keyframes shine { 0% { left: -100%; } 60%,100% { left: 150%; } }
-  .google-g { width: 22px; height: 22px; background: conic-gradient(from 0deg, #4285F4, #34A853, #FBBC05, #EA4335, #4285F4); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; color: white; font-size: 14px; }
   .login-tabs { display: flex; gap: 8px; margin-bottom: 12px; background: #0c0e18; padding: 4px; border-radius: 99px; }
   .login-tabs button { flex: 1; background: transparent; color: #94a3b8; border-radius: 99px; padding: 10px; }
   .login-tabs button.active { background: linear-gradient(90deg, #ffd700, #ffb800); color: #000; }
@@ -93,6 +88,12 @@
   .admin-tabs { display: flex; gap: 8px; margin: 12px 0; }
   .admin-tabs button { flex: 1; background: #1e2336; color: white; padding: 10px; }
   .admin-tabs button.active { background: #ffd700; color: #000; }
+    .design-by { display: flex; align-items: center; justify-content: center; gap: 10px; background: rgba(255,215,0,0.08); border: 1px solid rgba(255,215,0,0.3); padding: 12px; border-radius: 99px; margin: 20px auto; max-width: 320px; }
+.design-by img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd700; }
+.design-by b { color: #ffd700; font-size: 14px; display: block; text-align: left; }
+.design-by span { font-size: 11px; color: #94a3b8; display: block; text-align: left; }
+.design-by-float { position: fixed; bottom: 60px; left: 12px; z-index: 9997; background: rgba(0,0,0,0.7); border: 1px solid #ffd700; padding: 6px 10px 6px 6px; border-radius: 99px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; }
+.design-by-float img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
 </style>
 </head>
 <body>
@@ -110,10 +111,10 @@
     <input id="adminPass" type="password" placeholder="Admin Password" style="text-align:center">
     <button class="green" onclick="checkAdmin()">Unlock Dashboard 🔓</button>
     <p id="adminLoginMsg" style="font-size:13px;color:#ff6b6b"></p>
-    <p style="font-size:11px;color:#94a3b8">Default Password: <b style="color:#ffd700">admin123</b> - පස්සේ මේක වෙනස් කරන්න!</p>
+    <p style="font-size:11px;color:#94a3b8">Default Password: <b style="color:#ffd700">admin123</b></p>
   </div>
   <div id="adminContent" style="display:none">
-    <div class="admin-stat"><div><b id="statCustomers">0</b><span>Customers</span></div><div><b id="statOrders">0</b><span>Orders</span></div><div><b id="statGoogle">0</b><span>Google Logins</span></div></div>
+    <div class="admin-stat"><div><b id="statCustomers">0</b><span>Customers</span></div><div><b id="statOrders">0</b><span>Orders</span></div><div><b id="statGoogle">0</b><span>Phone Logins</span></div></div>
     <div class="admin-tabs"><button id="tabCust" class="active" onclick="showAdminTab('cust')">👥 Customers</button><button id="tabOrd" onclick="showAdminTab('ord')">📦 Orders</button></div>
     <button onclick="loadAdminData()" style="background:#334155;color:white;width:100%;padding:10px">🔄 Refresh</button>
     <div id="adminList"></div>
@@ -123,11 +124,9 @@
 </div></div>
 
 <div id="loginModal"><div class="login-card">
-  <div class="login-avatar">👤</div><div id="loginSuccess">🎉</div>
+  <div class="login-avatar">📱</div><div id="loginSuccess">🎉</div>
   <h2 id="loginTitle" style="margin:6px 0">Welcome Back! 👋</h2>
-  <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px">Login වෙලා Order එක ඉක්මනට දාන්න!</p>
-  <button class="google-btn" onclick="loginWithGoogle()"><span class="google-g">G</span> Continue with Google</button>
-  <div class="divider">OR LOGIN WITH PHONE</div>
+  <p style="font-size:13px;color:#cbd5e1;margin:0 0 12px">Phone Number එකෙන් Login වෙන්න!</p>
   <div class="login-tabs"><button id="tabLogin" class="active" onclick="switchTab('login')">Login</button><button id="tabSignup" onclick="switchTab('signup')">Sign Up</button></div>
   <div id="loginFormBox" style="text-align:left">
     <label>WhatsApp Number *</label><input id="loginPhone" class="login-input" placeholder="07XXXXXXXX">
@@ -135,6 +134,7 @@
     <div id="signupExtra" style="display:none"><label>Full Name *</label><input id="signupName" class="login-input" placeholder="Ex: Sasanka"><label>Business Name</label><input id="signupBusiness" class="login-input" placeholder="Ex: Sasanka Designs"></div>
     <button class="green" onclick="doAuth()" id="authBtn">Login → 🚀</button>
     <div class="login-msg" id="loginMsg"></div>
+    <p style="font-size:11px;color:#94a3b8;text-align:center">🔒 පළවෙනි පාර නම් Sign Up Tab එකෙන් Account එකක් හදන්න</p>
   </div>
   <button onclick="document.getElementById('loginModal').classList.remove('show')" style="background:#334155;color:white;margin-top:8px">Close ✕</button>
 </div></div>
@@ -218,44 +218,17 @@ const firebaseConfig = {
   measurementId: "G-2T4D4GF47N"
 };
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
 const db = firebase.firestore();
-const googleProvider = new firebase.auth.GoogleAuthProvider();
 
-// --- SAVE CUSTOMER TO FIRESTORE ---
 function saveCustomerToDB(u){
   if(!u) return;
   var id = (u.email || u.phone || "user").replace(/[^a-zA-Z0-9]/g,"_");
   db.collection("customers").doc(id).set({
-    name: u.name || "", phone: u.phone || "", email: u.email || "", business: u.business || "", photo: u.photo || "", google: !!u.google, lastLogin: new Date().toLocaleString()
+    name: u.name || "", phone: u.phone || "", email: u.email || "", business: u.business || "", photo: "", google: false, lastLogin: new Date().toLocaleString()
   }, {merge:true}).catch(function(e){ console.log(e); });
 }
 function showLoginSuccess(){ var s=document.getElementById('loginSuccess'); s.style.display='block'; setTimeout(function(){ document.getElementById('loginModal').classList.remove('show'); s.style.display='none'; }, 900); }
 
-// ✅ FIXED - Redirect Login (Phone එකේ Popup Block වෙන්නේ නෑ)
-function loginWithGoogle(){
-  auth.signInWithRedirect(googleProvider);
-}
-auth.getRedirectResult().then(function(result){
-  if(result && result.user){
-    var user = result.user;
-    var u = { name: user.displayName || "Customer", phone: "", business: "", email: user.email || "", photo: user.photoURL || "", google: true };
-    localStorage.setItem('rf_current', JSON.stringify(u));
-    saveCustomerToDB(u);
-    showLoginSuccess(); updateLoginUI(); fillOrderForm(u);
-  }
-}).catch(function(err){
-  var m=document.getElementById('loginMsg');
-  if(m){ m.style.color='#ff6b6b'; m.innerText='❌ '+err.message; }
-});
-
-auth.onAuthStateChanged(function(user){
-  if(user){
-    var u = { name: user.displayName || "Customer", phone: "", business: "", email: user.email || "", photo: user.photoURL || "", google: true };
-    try{ var old = JSON.parse(localStorage.getItem('rf_current')||'null'); if(old && old.phone) u.phone = old.phone; if(old && old.business) u.business = old.business; }catch(e){}
-    localStorage.setItem('rf_current', JSON.stringify(u)); saveCustomerToDB(u); updateLoginUI(); fillOrderForm(u);
-  }
-});
 var authMode='login';
 function switchTab(m){ authMode=m; document.getElementById('tabLogin').classList.toggle('active', m==='login'); document.getElementById('tabSignup').classList.toggle('active', m==='signup'); document.getElementById('signupExtra').style.display = m==='signup' ? 'block' : 'none'; document.getElementById('authBtn').innerText = m==='signup' ? 'Sign Up → 🚀' : 'Login → 🚀'; document.getElementById('loginTitle').innerText = m==='signup' ? 'Create Account ✨' : 'Welcome Back! 👋'; document.getElementById('loginMsg').innerText=''; }
 function getUsers(){ try{ return JSON.parse(localStorage.getItem('rf_users')||'{}'); }catch(e){ return {}; } }
@@ -278,10 +251,10 @@ function doAuth(){
   }
 }
 function loginSuccess(u){ localStorage.setItem('rf_current', JSON.stringify(u)); saveCustomerToDB(u); showLoginSuccess(); updateLoginUI(); fillOrderForm(u); }
-function doLogout(){ try{ auth.signOut(); }catch(e){} localStorage.removeItem('rf_current'); updateLoginUI(); document.getElementById('name').value=''; document.getElementById('phone').value=''; document.getElementById('business').value=''; }
+function doLogout(){ localStorage.removeItem('rf_current'); updateLoginUI(); document.getElementById('name').value=''; document.getElementById('phone').value=''; document.getElementById('business').value=''; }
 function updateLoginUI(){
   var u=getCurrentUser(); var chip=document.getElementById('userChip');
-  if(u){ chip.style.display='inline-flex'; chip.innerHTML=(u.photo?'<img src="'+u.photo+'">':'👋 ')+u.name; document.getElementById('loginBtn').style.display='none'; document.getElementById('logoutBtn').style.display='inline-block'; document.getElementById('welcomeBox').style.display='block'; document.getElementById('welcomeName').innerText=u.name; document.getElementById('loginHint').style.display='none'; showMyOrders(); }
+  if(u){ chip.style.display='inline-flex'; chip.innerHTML='👋 '+u.name; document.getElementById('loginBtn').style.display='none'; document.getElementById('logoutBtn').style.display='inline-block'; document.getElementById('welcomeBox').style.display='block'; document.getElementById('welcomeName').innerText=u.name; document.getElementById('loginHint').style.display='none'; showMyOrders(); }
   else { chip.style.display='none'; document.getElementById('loginBtn').style.display='inline-block'; document.getElementById('logoutBtn').style.display='none'; document.getElementById('welcomeBox').style.display='none'; document.getElementById('loginHint').style.display='block'; document.getElementById('myOrdersBox').style.display='none'; }
 }
 function fillOrderForm(u){ if(!u) return; document.getElementById('name').value=u.name||''; if(u.phone) document.getElementById('phone').value=u.phone; if(u.business) document.getElementById('business').value=u.business; }
@@ -291,7 +264,6 @@ function showMyOrders(){
 }
 updateLoginUI(); var cu=getCurrentUser(); if(cu) fillOrderForm(cu);
 
-// --- 👑 ADMIN ---
 var adminTab='cust'; var adminCustomers=[]; var adminOrders=[];
 function checkAdmin(){
   var p=document.getElementById('adminPass').value;
@@ -301,16 +273,16 @@ function checkAdmin(){
 function showAdminTab(t){ adminTab=t; document.getElementById('tabCust').classList.toggle('active', t==='cust'); document.getElementById('tabOrd').classList.toggle('active', t==='ord'); renderAdmin(); }
 function loadAdminData(){
   document.getElementById('adminEmpty').innerText='Loading...';
-  db.collection("customers").get().then(function(snap){ adminCustomers=[]; snap.forEach(function(d){ adminCustomers.push(d.data()); }); return db.collection("orders").orderBy("createdAt","desc").limit(50).get(); }).then(function(snap){ adminOrders=[]; snap.forEach(function(d){ adminOrders.push(d.data()); }); document.getElementById('adminEmpty').innerText=''; renderAdmin(); }).catch(function(e){ document.getElementById('adminEmpty').innerText='⚠️ Firestore ON කරලා නෑ! Firebase → Build → Firestore Database → Create database කරන්න. Error: '+e.message; });
+  db.collection("customers").get().then(function(snap){ adminCustomers=[]; snap.forEach(function(d){ adminCustomers.push(d.data()); }); return db.collection("orders").orderBy("createdAt","desc").limit(50).get(); }).then(function(snap){ adminOrders=[]; snap.forEach(function(d){ adminOrders.push(d.data()); }); document.getElementById('adminEmpty').innerText=''; renderAdmin(); }).catch(function(e){ document.getElementById('adminEmpty').innerText='⚠️ Firestore Error: '+e.message; });
 }
 function renderAdmin(){
   document.getElementById('statCustomers').innerText=adminCustomers.length;
   document.getElementById('statOrders').innerText=adminOrders.length;
-  document.getElementById('statGoogle').innerText=adminCustomers.filter(function(c){ return c.google; }).length;
+  document.getElementById('statGoogle').innerText=adminCustomers.filter(function(c){ return !c.google; }).length;
   var list=document.getElementById('adminList');
   if(adminTab==='cust'){
     if(adminCustomers.length===0){ list.innerHTML='<p style="text-align:center;color:#94a3b8">තවම Customers ලා නෑ</p>'; return; }
-    list.innerHTML=adminCustomers.map(function(c){ return '<div class="cust-row">'+(c.photo?'<img src="'+c.photo+'">':'<div style="width:40px;height:40px;border-radius:50%;background:#ffd700;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900">'+(c.name||'?')[0]+'</div>')+'<div style="flex:1"><b>'+(c.name||'-')+'</b><br><small>📱 '+(c.phone||'No Phone')+' | ✉️ '+(c.email||'No Email')+'<br>🏢 '+(c.business||'-')+' | '+(c.google?'🔵 Google':'📱 Phone')+' | '+ (c.lastLogin||'') +'</small></div><a href="https://wa.me/94'+(c.phone||'').replace(/^0/,'')+'" target="_blank" style="background:#25D366;color:white;padding:6px 10px;border-radius:8px;text-decoration:none;font-size:12px">WhatsApp</a></div>'; }).join('');
+    list.innerHTML=adminCustomers.map(function(c){ return '<div class="cust-row"><div style="width:40px;height:40px;border-radius:50%;background:#ffd700;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900">'+(c.name||'?')[0]+'</div><div style="flex:1"><b>'+(c.name||'-')+'</b><br><small>📱 '+(c.phone||'No Phone')+' | ✉️ '+(c.email||'No Email')+'<br>🏢 '+(c.business||'-')+' | 📱 Phone | '+ (c.lastLogin||'') +'</small></div><a href="https://wa.me/94'+(c.phone||'').replace(/^0/,'')+'" target="_blank" style="background:#25D366;color:white;padding:6px 10px;border-radius:8px;text-decoration:none;font-size:12px">WhatsApp</a></div>'; }).join('');
   } else {
     if(adminOrders.length===0){ list.innerHTML='<p style="text-align:center;color:#94a3b8">තවම Orders නෑ</p>'; return; }
     list.innerHTML=adminOrders.map(function(o){ return '<div class="cust-row"><div style="flex:1"><b>📦 '+(o.designs||'-')+'</b><br><small>👤 '+(o.name||'-')+' | 📱 '+(o.phone||'-')+'<br>💰 '+(o.budget||'-')+' | 📅 '+(o.date||'-')+' | 🎁 '+(o.code||'-')+'<br>📝 '+(o.details||'')+'</small></div></div>'; }).join('');
@@ -343,5 +315,16 @@ var giftIdx=0; var tripCount=1;
 function dropGift(){ var g=gifts[giftIdx%gifts.length]; giftIdx++; var el=document.createElement('div'); el.className='falling-gift'; el.innerHTML='<span style="font-size:20px">🪂</span><span class="gift-emoji">🎁</span><span class="gift-tag">CLICK ME!</span>'; el.style.left=(Math.random()*70+15)+'vw'; document.body.appendChild(el); var y=130; var fall=setInterval(function(){ y+=2.5; el.style.top=y+'px'; if(y>window.innerHeight-100){ clearInterval(fall); setTimeout(function(){ el.remove(); },4000); } },20); el.addEventListener('click',function(){ clearInterval(fall); document.getElementById('giftTitle').innerText=g.title; document.getElementById('giftText').innerText=g.text; document.getElementById('giftCode').innerText=g.code; document.getElementById('giftPopup').classList.add('show'); el.remove(); }); }
 document.getElementById('real-santa').addEventListener('animationiteration',function(){ tripCount++; document.getElementById('tripCount').innerText=tripCount; if(tripCount%50===0){ dropGift(); document.getElementById('nextGift').innerText=50; } else { document.getElementById('nextGift').innerText=50-(tripCount%50); } });
 </script>
+    <!-- ✨ DESIGN BY LOGO -->
+<div class="design-by">
+  <img src="logo.jpg" onerror="this.src='https://via.placeholder.com/42'">
+  <div><b>DESIGN BY SASANKA</b><span>Crafted with in Sri Lanka</span></div>
+</div>
+
+<!-- Floating Badge - හැම තැනම පේන එක -->
+<div class="design-by-float">
+  <img src="logo.jpg" onerror="this.style.display='none'">
+  <span> <span style="color:#ffd700">RENDERFLOW</span></span>
+</div>
 </body>
 </html>
