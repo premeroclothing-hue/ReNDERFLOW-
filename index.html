@@ -21,13 +21,11 @@ body::before{content:'';position:fixed;inset:0;background:var(--overlay);z-index
 @keyframes f1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,40px) scale(1.18)}}
 @keyframes f2{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-40px,-30px) scale(0.95)}}
 #snowCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
-.snow-btn{position:fixed;bottom:20px;right:16px;z-index:10000;background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;transition:0.25s;animation:floatY 3s ease-in-out infinite}
-.snow-btn:hover{transform:scale(1.08)}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.sound-btn{position:fixed;bottom:58px;right:16px;z-index:10000;background:linear-gradient(135deg,#16a34a,#1ed760);color:#fff;padding:9px 15px;border-radius:99px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,0.4);box-shadow:0 8px 20px rgba(22,163,74,0.4);transition:0.25s;animation:floatY 3s ease-in-out infinite}
-.sound-btn:hover{transform:scale(1.08)}
+.snow-btn{position:fixed;bottom:20px;right:16px;z-index:10001;background:#fff;color:#111;padding:9px 14px;border-radius:99px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid #ccc;box-shadow:0 8px 20px rgba(0,0,0,0.25)}
+body.dark .snow-btn{background:#1e293b;color:#fff;border-color:#444}
+.sound-btn{position:fixed;bottom:58px;right:16px;z-index:10001;background:linear-gradient(135deg,#16a34a,#1ed760);color:#fff;padding:9px 15px;border-radius:99px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,0.4);box-shadow:0 8px 20px rgba(22,163,74,0.4)}
 .sound-btn.off{background:linear-gradient(135deg,#c8102e,#ef4444);box-shadow:0 8px 20px rgba(200,16,46,0.4)}
-.sound-hint{position:fixed;bottom:96px;right:16px;z-index:10000;background:rgba(0,0,0,0.75);color:#fff;padding:7px 12px;border-radius:99px;font-size:11px;font-weight:700;animation:fadeUp 0.5s ease;backdrop-filter:blur(8px)}
+.sound-hint{position:fixed;bottom:96px;right:16px;z-index:10001;background:rgba(0,0,0,0.8);color:#fff;padding:7px 12px;border-radius:99px;font-size:11px;font-weight:700}
 .sound-hint.hide{display:none}
 .lights{display:flex;justify-content:space-around;padding:0 10px;height:22px;overflow:hidden;background:rgba(0,0,0,0.08)}
 .bulb{width:11px;height:15px;border-radius:50% 50% 50% 50% / 35% 35% 65% 65%;margin-top:3px;animation:twinkle 1.6s infinite alternate;position:relative}
@@ -66,10 +64,10 @@ header{background:var(--header);backdrop-filter:blur(20px) saturate(160%);border
 .btn-wa{background:linear-gradient(135deg,#25D366,#16a34a);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,0.3)}
 .btn-outline{border:1px solid var(--border);color:var(--text);background:var(--card);backdrop-filter:blur(12px)}
 .header-btns{display:flex;gap:8px;flex-wrap:nowrap;align-items:center}.header-btns .btn{padding:9px 14px;font-size:13px}
-.theme-btn{width:44px;height:30px;border-radius:99px;border:1px solid var(--border);background:var(--card);cursor:pointer;position:relative;flex-shrink:0;transition:0.25s}
-.theme-btn:hover{transform:scale(1.12) rotate(10deg)}
-.theme-knob{width:24px;height:24px;background:var(--text);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;position:absolute;left:3px;top:2px;transition:0.25s}
-body.dark .theme-knob{left:15px;background:#ffd700}
+.theme-btn{width:52px;height:32px;border-radius:99px;border:2px solid var(--border);background:var(--card);cursor:pointer;position:relative;flex-shrink:0;transition:0.25s;z-index:10}
+.theme-btn:active{transform:scale(0.9)}
+.theme-knob{width:24px;height:24px;background:#111;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;position:absolute;left:3px;top:2px;transition:0.25s}
+body.dark .theme-knob{left:22px;background:#ffd700;color:#000}
 .hero{padding:90px 0;text-align:center}
 .hero-box{background:var(--card);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--border);border-radius:20px;padding:50px 20px;box-shadow:0 10px 40px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.6);position:relative;overflow:hidden;animation:fadeUp 0.7s ease}
 @keyframes fadeUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
@@ -126,19 +124,18 @@ footer{background:rgba(17,24,39,0.65);backdrop-filter:blur(16px);color:#d1d5db;p
 </style>
 </head>
 <body>
-<!-- SOUND - loop NAA, eka parak witharai -->
 <audio id="xmasAudio" src="sound.mp3" preload="auto"></audio>
 <div class="liquid"><div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div></div>
 <canvas id="snowCanvas"></canvas>
-<button class="snow-btn" id="snowBtn" onclick="toggleSnow()">Snow: ON</button>
-<button class="sound-btn" id="soundBtn" onclick="toggleXmasSound()">🔔 Sound: ON</button>
-<div class="sound-hint" id="soundHint">Christmas Sound Playing 🔔</div>
+<button class="snow-btn" id="snowBtn" type="button">❄️ Snow: ON</button>
+<button class="sound-btn" id="soundBtn" type="button">🔔 Sound: ON</button>
+<div class="sound-hint" id="soundHint">Tap anywhere for Christmas Sound 🔔</div>
 <div class="xmas-banner" id="bannerText"><b>Merry Christmas and Happy New Year 2027!</b></div>
 <div class="lights"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
 <header><div class="container header-inner">
 <a href="index.html" class="logo"><span class="santa-hat"><span class="hat-top"></span><span class="hat-brim"></span><span class="hat-ball"></span></span>RENDERFLOW <span>•</span></a>
 <ul class="nav-links"><li><a href="#services">Services</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#gift">Gift Code</a></li><li><a href="#contact">Contact</a></li></ul>
-<div class="header-btns"><button class="theme-btn" onclick="toggleTheme()"><span class="theme-knob" id="themeKnob">◐</span></button><a id="waHeader" href="https://wa.me/94775979930" target="_blank" class="btn btn-wa">WhatsApp</a><a href="project.html" class="btn btn-primary">Get Started</a></div>
+<div class="header-btns"><button class="theme-btn" id="themeBtn" type="button"><span class="theme-knob" id="themeKnob">☀️</span></button><a id="waHeader" href="https://wa.me/94775979930" target="_blank" class="btn btn-wa">WhatsApp</a><a href="project.html" class="btn btn-primary">Get Started</a></div>
 </div></header>
 <section class="hero"><div class="container"><div class="hero-box">
 <div class="hero-badge">Season's Greetings • 2026 / 2027</div>
@@ -149,16 +146,140 @@ footer{background:rgba(17,24,39,0.65);backdrop-filter:blur(16px);color:#d1d5db;p
 </div></div></section>
 <section id="services"><div class="container"><div class="section-header"><h2>What We Do</h2></div><div class="grid-3" id="designGrid"></div></div></section>
 <section id="pricing"><div class="container"><div class="section-header"><h2>Pricing</h2></div><div class="grid-3" id="pricingGrid"></div></div></section>
-<section id="gift"><div class="container"><div class="gift-box"><h2>Gift Code</h2><p style="color:var(--muted);font-size:14px">Christmas gift code එක දාන්න</p><div class="gift-row"><input id="giftInput" placeholder="Ex: XMAS10" maxlength="12"><button onclick="checkGift()">Apply</button></div><div id="giftMsg"></div><p style="font-size:12px;color:var(--muted)" id="giftListText">Codes: XMAS10 • XMAS200 • XMAS25 • XMASFREE</p></div></div></section>
+<section id="gift"><div class="container"><div class="gift-box"><h2>Gift Code</h2><p style="color:var(--muted);font-size:14px">Christmas gift code එක දාන්න</p><div class="gift-row"><input id="giftInput" placeholder="Ex: XMAS10" maxlength="12"><button id="giftBtn" type="button">Apply</button></div><div id="giftMsg"></div><p style="font-size:12px;color:var(--muted)" id="giftListText">Codes: XMAS10 • XMAS200 • XMAS25 • XMASFREE</p></div></div></section>
 <div class="cta-section" id="contact"><h2>Ready to Start Your Project?</h2><p>Click below and fill the form.</p><br><a href="project.html" class="btn btn-primary">Get Started Now</a><br><br><p style="font-size:14px">Or WhatsApp us: <b id="waText" style="color:#fff">071 53 75 553 / 077 59 79 930</b></p></div><br><br>
 <div class="design-by"><img src="logo.jpg" onerror="this.src='https://via.placeholder.com/42'"><div><b>DESIGN BY SASANKA</b><span>Crafted with care in Sri Lanka</span></div></div>
 <footer><div class="container"><div class="footer-bottom">© 2026 - 2027 RENDERFLOW. All rights reserved.<br>WhatsApp: <span id="waFooter"><a href="https://wa.me/94715375553">071 53 75 553</a> | <a href="https://wa.me/94775979930">077 59 79 930</a></span><br><a href="project.html">Start Project</a> | <a href="admin.html">Admin</a></div></div></footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-function applyTheme(){var t=localStorage.getItem('rf_theme')||'light'; if(t==='dark') document.body.classList.add('dark'); else document.body.classList.remove('dark'); document.getElementById('themeKnob').innerText=t==='dark'?'●':'◐';}
-function toggleTheme(){var c=document.body.classList.contains('dark')?'dark':'light'; localStorage.setItem('rf_theme',c==='dark'?'light':'dark'); applyTheme();}
-applyTheme();
-var giftData={XMAS10:"10% OFF - Success!",XMASFREE:"FREE 1 Social Post - Success!",XMAS200:"Rs.200 OFF - Success!",XMAS25:"25% OFF on Christmas Poster - Success!"};
-function checkGift(){var code=document.getElementById('giftInput').value.trim().toUpperCase(); var msg=document.getElementById('giftMsg'); if(!code){msg.className='gift-bad';msg.innerText='Please enter a code first!';return;} if(giftData[code]){msg.className='gift-ok';msg.innerText=giftData[code];} else {msg.className='gift-bad';msg.innerText='Wrong code!';}}
-function defaultSite(){return{hero1:"Your Idea.",hero2:"We Render It Beautifully.",banner:"Merry Christmas and Happy New Year 2027! | Christmas Offer - Up to 25% OFF | Use Code: XMAS10",wa1:"94715375553",wa2:"94775979930",gifts:"XMAS10, XMAS200, XMAS25, XMASFREE",designs:[{id:'d1',name:'Logo Design',price:'From Rs.1,500',desc:'Clean, professional, memorable logos for your brand.',badge:'',order:1},{id:'d2',name:'Poster / Flyer',price:'From Rs.800',desc:'Eye-catching posters that sell your product.',badge:'',order:2},{id:'d3',name:'Social Media Post',price:'From Rs.500',desc:'Daily posts, stories and ads for Facebook / Instagram.',badge:'',order:3},{id:'d4',name:'Business Card',price
+// ============ 1. THEME - FIXED ============
+(function(){
+  var btn=document.getElementById('themeBtn');
+  var knob=document.getElementById('themeKnob');
+  function applyTheme(){
+    var saved='light';
+    try{ saved=localStorage.getItem('rf_theme')||'light'; }catch(e){}
+    if(saved==='dark'){ document.body.classList.add('dark'); knob.innerText='🌙'; }
+    else { document.body.classList.remove('dark'); knob.innerText='☀️'; }
+  }
+  applyTheme();
+  btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var isDark=document.body.classList.contains('dark');
+    try{ localStorage.setItem('rf_theme', isDark?'light':'dark'); }catch(e){}
+    applyTheme();
+    console.log('Theme changed to: '+(isDark?'light':'dark'));
+  });
+})();
+// ============ 2. GIFT ============
+(function(){
+  var giftData={XMAS10:"10% OFF - Success!",XMASFREE:"FREE 1 Social Post - Success!",XMAS200:"Rs.200 OFF - Success!",XMAS25:"25% OFF on Christmas Poster - Success!"};
+  window._giftData=giftData;
+  document.getElementById('giftBtn').addEventListener('click', function(){
+    var code=document.getElementById('giftInput').value.trim().toUpperCase();
+    var msg=document.getElementById('giftMsg');
+    if(!code){msg.className='gift-bad';msg.innerText='Please enter a code first!';return;}
+    if(giftData[code]){msg.className='gift-ok';msg.innerText=giftData[code];}
+    else {msg.className='gift-bad';msg.innerText='Wrong code!';}
+  });
+})();
+// ============ 3. SITE DATA ============
+function defaultSite(){return{hero1:"Your Idea.",hero2:"We Render It Beautifully.",banner:"Merry Christmas and Happy New Year 2027! | Christmas Offer - Up to 25% OFF | Use Code: XMAS10",wa1:"94715375553",wa2:"94775979930",gifts:"XMAS10, XMAS200, XMAS25, XMASFREE",designs:[{id:'d1',name:'Logo Design',price:'From Rs.1,500',desc:'Clean, professional, memorable logos for your brand.',badge:'',order:1},{id:'d2',name:'Poster / Flyer',price:'From Rs.800',desc:'Eye-catching posters that sell your product.',badge:'',order:2},{id:'d3',name:'Social Media Post',price:'From Rs.500',desc:'Daily posts, stories and ads for Facebook / Instagram.',badge:'',order:3},{id:'d4',name:'Business Card',price:'From Rs.1,000',desc:'Premium business cards that make you look pro.',badge:'',order:4},{id:'d5',name:'Christmas Poster',price:'From Rs.600',desc:'Festive posters for Christmas and New Year season.',badge:'CHRISTMAS SPECIAL',order:5},{id:'d6',name:'Custom Design',price:'Anything you imagine - just tell us!',badge:'',order:6}],pricing:[{id:'p1',name:'Single Design',price:'Rs.800',old:'',desc:'1 Design + 2 Revisions + 24H Delivery',order:1},{id:'p2',name:'Business Pack',price:'Rs.1,999',old:'Rs.2,500',desc:'Most Popular - Logo + Poster + Social Post',order:2},{id:'p3',name:'Monthly Plan',price:'Rs.8,000/mo',old:'',desc:'Unlimited designs for your business',order:3}]};}
+function renderSite(s){
+  try{
+    document.getElementById('hero1').innerText=s.hero1; document.getElementById('hero2').innerText=s.hero2;
+    document.getElementById('bannerText').innerHTML='<b>'+s.banner+'</b>';
+    document.getElementById('waHeader').href='https://wa.me/'+s.wa2;
+    var wa1Fmt='0'+s.wa1.substring(2); var wa2Fmt='0'+s.wa2.substring(2);
+    document.getElementById('waText').innerText=wa1Fmt+' / '+wa2Fmt;
+    document.getElementById('waFooter').innerHTML='<a href="https://wa.me/'+s.wa1+'">'+wa1Fmt+'</a> | <a href="https://wa.me/'+s.wa2+'">'+wa2Fmt+'</a>';
+    var ds=[].concat(s.designs||[]).sort(function(a,b){return (a.order||0)-(b.order||0);});
+    document.getElementById('designGrid').innerHTML=ds.map(function(d){ return '<div class="card '+(d.badge?'xmas':'')+'"><h3>'+d.name+'</h3><p>'+d.desc+'</p><span class="price">'+d.price+'</span></div>'; }).join('');
+    var ps=[].concat(s.pricing||[]).sort(function(a,b){return (a.order||0)-(b.order||0);});
+    document.getElementById('pricingGrid').innerHTML=ps.map(function(p){ return '<div class="card"><h3>'+p.name+' - '+(p.old?'<s>'+p.old+'</s> ':'')+p.price+'</h3><p>'+p.desc+'</p></div>'; }).join('');
+    var gl=(s.gifts||'').split(',').map(function(x){return x.trim();}).filter(Boolean);
+    if(gl.length){ document.getElementById('giftListText').innerText='Codes: '+gl.join(' • '); }
+  }catch(e){ console.log('render error',e); }
+}
+(function(){
+  var local=null; try{ local=JSON.parse(localStorage.getItem('rf_site_data')||'null'); }catch(e){}
+  if(local) renderSite(local); else renderSite(defaultSite());
+  try{
+    var cfg={apiKey:"AIzaSyCvWm00k4DJedp6BF7CMrq-bEike94Y0w",authDomain:"renderflow-c9879.firebaseapp.com",projectId:"renderflow-c9879",storageBucket:"renderflow-c9879.firebasestorage.app",messagingSenderId:"904377594976",appId:"1:904377594976:web:8221ce407fcd78c565bf05"};
+    if(!firebase.apps.length) firebase.initializeApp(cfg);
+    var db=firebase.firestore();
+    db.collection('site').doc('main').onSnapshot(function(d){ if(d.exists){ var s=d.data(); try{ localStorage.setItem('rf_site_data', JSON.stringify(s)); }catch(e){} renderSite(s); } });
+  }catch(e){ console.log('Firebase error - using local data',e); }
+})();
+// ============ 4. SNOW - FIXED ============
+(function(){
+  var canvas=document.getElementById('snowCanvas');
+  var ctx=canvas.getContext('2d');
+  var btn=document.getElementById('snowBtn');
+  var W=0,H=0,flakes=[],snowOn=true;
+  function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+  for(var i=0;i<120;i++){ flakes.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*3+1,s:Math.random()*1.2+0.5,a:Math.random()*6.28,sp:0.02,gold:Math.random()<0.12,alpha:0.7}); }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    if(snowOn){
+      for(var i=0;i<flakes.length;i++){
+        var p=flakes[i]; p.a+=p.sp; p.x+=Math.sin(p.a)*0.6; p.y+=p.s;
+        ctx.globalAlpha=p.alpha; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29);
+        ctx.fillStyle=p.gold?'#ffd700':'#ffffff'; ctx.shadowColor='#ffffff'; ctx.shadowBlur=4; ctx.fill();
+        if(p.y>H+10){p.y=-10;p.x=Math.random()*W;}
+        if(p.x>W+10){p.x=-10;} if(p.x<-10){p.x=W+10;}
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+  btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    snowOn=!snowOn;
+    btn.innerText=snowOn?'❄️ Snow: ON':'❄️ Snow: OFF';
+    console.log('Snow:',snowOn);
+  });
+})();
+// ============ 5. SOUND - FIXED ============
+(function(){
+  var audio=document.getElementById('xmasAudio');
+  var btn=document.getElementById('soundBtn');
+  var hint=document.getElementById('soundHint');
+  var xmasOn=true;
+  var soundPlayed=false;
+  function updateBtn(){
+    if(xmasOn){ btn.innerText='🔔 Sound: ON'; btn.classList.remove('off'); }
+    else { btn.innerText='🔔 Sound: OFF'; btn.classList.add('off'); }
+  }
+  function tryPlay(){
+    if(!xmasOn || soundPlayed) return;
+    audio.volume=0.6;
+    var p=audio.play();
+    if(p){ p.then(function(){ soundPlayed=true; hint.innerText='Christmas Sound Playing 🔔'; setTimeout(function(){hint.classList.add('hide');},3000); }).catch(function(){ hint.innerText='Tap anywhere for Christmas Sound 🔔'; }); }
+  }
+  btn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    xmasOn=!xmasOn; updateBtn();
+    if(xmasOn){
+      if(soundPlayed){ soundPlayed=false; audio.currentTime=0; tryPlay(); }
+      else { tryPlay(); }
+    } else {
+      try{ audio.pause(); audio.currentTime=0; }catch(err){}
+      hint.classList.add('hide');
+    }
+    console.log('Sound:',xmasOn);
+  });
+  audio.addEventListener('ended', function(){ btn.innerText='🔔 Sound: Play Again'; });
+  audio.addEventListener('error', function(){ console.log('sound.mp3 NOT FOUND - upload it'); });
+  window.addEventListener('load', function(){ setTimeout(tryPlay, 600); });
+  function firstTouch(){ tryPlay(); document.removeEventListener('pointerdown', firstTouch); document.removeEventListener('touchstart', firstTouch); }
+  document.addEventListener('pointerdown', firstTouch);
+  document.addEventListener('touchstart', firstTouch);
+  updateBtn();
+  setTimeout(function(){ hint.classList.add('hide'); }, 6000);
+})();
+</script>
+</body>
+</html>
