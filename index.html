@@ -3,234 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RENDERFLOW - Christmas Special | Your Idea. We Render It Beautifully.</title>
+<title>RENDERFLOW - Your Idea. We Render It Beautifully.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-:root{
-  --bg:#f3f4f6; --text:#111827; --muted:#4b5563;
-  --card:rgba(255,255,255,0.45); --card-border:rgba(255,255,255,0.65);
-  --header:rgba(255,255,255,0.45); --overlay:rgba(255,255,255,0.25);
-  --green:#007a3d; --gold:#ffd700; --red:#c8102e; --cta-bg:rgba(17,24,39,0.55);
-}
-body.dark{
-  --bg:#0f172a; --text:#f8fafc; --muted:#cbd5e1;
-  --card:rgba(30,41,59,0.45); --card-border:rgba(255,255,255,0.25);
-  --header:rgba(15,23,42,0.45); --overlay:rgba(15,23,42,0.35);
-  --green:#1ed760; --cta-bg:rgba(0,0,0,0.45);
-}
-body{color:var(--text);line-height:1.6;background:var(--bg) url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600') no-repeat center center fixed;background-size:cover;-webkit-font-smoothing:antialiased;transition:background 0.3s,color 0.3s;overflow-x:hidden}
-body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:var(--overlay);z-index:-1}
+:root{--bg:#f3f4f6;--text:#111827;--muted:#4b5563;--card:rgba(255,255,255,0.45);--border:rgba(255,255,255,0.65);--header:rgba(255,255,255,0.45);--overlay:rgba(255,255,255,0.25);--green:#007a3d;--gold:#ffd700;--red:#c8102e;--cta-bg:rgba(17,24,39,0.55)}
+body.dark{--bg:#0f172a;--text:#f8fafc;--muted:#cbd5e1;--card:rgba(30,41,59,0.45);--border:rgba(255,255,255,0.25);--header:rgba(15,23,42,0.45);--overlay:rgba(15,23,42,0.35);--green:#1ed760;--cta-bg:rgba(0,0,0,0.45)}
+body{color:var(--text);line-height:1.6;background:var(--bg) url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600') no-repeat center center fixed;background-size:cover;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:var(--overlay);z-index:-1}
+/* LIQUID */
+.liquid{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px)}
+.blob1{width:480px;height:480px;background:#1ed760;opacity:0.45;top:-120px;left:-100px;animation:f1 14s ease-in-out infinite}
+.blob2{width:400px;height:400px;background:#ffd700;opacity:0.32;top:30%;right:-120px;animation:f2 17s ease-in-out infinite}
+.blob3{width:460px;height:460px;background:#2563eb;opacity:0.32;bottom:-140px;left:35%;animation:f1 19s ease-in-out infinite reverse}
+@keyframes f1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,40px) scale(1.18)}}
+@keyframes f2{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-40px,-30px) scale(0.95)}}
 #snowCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
-.snow-btn{position:fixed;bottom:20px;right:16px;z-index:10000;background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--card-border);color:var(--text);padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}
+.snow-btn{position:fixed;bottom:20px;right:16px;z-index:10000;background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;transition:0.25s;animation:floatY 3s ease-in-out infinite}
+.snow-btn:hover{transform:scale(1.08)}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* LIGHTS */
 .lights{display:flex;justify-content:space-around;padding:0 10px;height:22px;overflow:hidden;background:rgba(0,0,0,0.08)}
-body.dark .lights{background:rgba(0,0,0,0.3)}
 .bulb{width:11px;height:15px;border-radius:50% 50% 50% 50% / 35% 35% 65% 65%;margin-top:3px;animation:twinkle 1.6s infinite alternate;position:relative}
 .bulb::before{content:'';position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:6px;height:4px;background:#333;border-radius:2px}
-.bulb:nth-child(4n+1){background:#ff4d4d;box-shadow:0 0 10px #ff4d4d}
-.bulb:nth-child(4n+2){background:#ffd700;box-shadow:0 0 10px #ffd700;animation-delay:0.4s}
-.bulb:nth-child(4n+3){background:#22c55e;box-shadow:0 0 10px #22c55e;animation-delay:0.8s}
-.bulb:nth-child(4n+4){background:#38bdf8;box-shadow:0 0 10px #38bdf8;animation-delay:1.2s}
+.bulb:nth-child(4n+1){background:#ff4d4d;box-shadow:0 0 10px #ff4d4d}.bulb:nth-child(4n+2){background:#ffd700;box-shadow:0 0 10px #ffd700;animation-delay:0.4s}.bulb:nth-child(4n+3){background:#22c55e;box-shadow:0 0 10px #22c55e;animation-delay:0.8s}.bulb:nth-child(4n+4){background:#38bdf8;box-shadow:0 0 10px #38bdf8;animation-delay:1.2s}
 @keyframes twinkle{0%{opacity:0.45;transform:scale(0.92)}100%{opacity:1;transform:scale(1.08)}}
-.xmas-banner{background:linear-gradient(90deg,rgba(153,27,27,0.85),rgba(21,128,61,0.85),rgba(153,27,27,0.85));background-size:200% 100%;animation:bannerShift 6s ease infinite;backdrop-filter:blur(12px);color:#fff;text-align:center;padding:10px 14px;font-size:13px;font-weight:700;line-height:1.5}
+/* BANNER */
+.xmas-banner{background:linear-gradient(90deg,rgba(153,27,27,0.85),rgba(21,128,61,0.85),rgba(153,27,27,0.85));background-size:200% 100%;animation:bannerShift 6s ease infinite;color:#fff;text-align:center;padding:10px 14px;font-size:13px;font-weight:700}
 .xmas-banner b{color:#ffd700}
 @keyframes bannerShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .container{max-width:1200px;margin:0 auto;padding:0 20px}
-header{background:var(--header);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--card-border);position:sticky;top:0;z-index:1000;transition:background 0.3s}
+/* HEADER */
+header{background:var(--header);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;animation:dropIn 0.5s ease}
+@keyframes dropIn{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
 .header-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:10px 0;flex-wrap:wrap}
-.logo{font-size:1.35rem;font-weight:900;color:var(--text);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:6px;letter-spacing:-0.5px;position:relative;text-shadow:0 1px 0 rgba(255,255,255,0.6)}
-body.dark .logo{text-shadow:0 1px 0 rgba(0,0,0,0.4)}
+.logo{font-size:1.35rem;font-weight:900;color:var(--text);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:6px;position:relative;transition:0.25s}
+.logo:hover{transform:scale(1.04)}
 .logo span{color:var(--green)}
-.santa-hat{position:absolute;top:-14px;left:-4px;width:26px;height:20px;transform:rotate(-18deg);pointer-events:none}
+.santa-hat{position:absolute;top:-14px;left:-4px;width:26px;height:20px;transform:rotate(-18deg);animation:hatWiggle 2.5s ease-in-out infinite}
+@keyframes hatWiggle{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(-10deg)}}
 .santa-hat .hat-top{width:20px;height:16px;background:var(--red);border-radius:50% 50% 0 0;position:absolute;top:0;left:3px}
-.santa-hat .hat-brim{width:26px;height:7px;background:#fff;border-radius:99px;position:absolute;bottom:0;left:0;border:1px solid #ddd}
-.santa-hat .hat-ball{width:8px;height:8px;background:#fff;border-radius:50%;position:absolute;top:-3px;right:0;border:1px solid #ddd}
+.santa-hat .hat-brim{width:26px;height:7px;background:#fff;border-radius:99px;position:absolute;bottom:0;left:0}
+.santa-hat .hat-ball{width:8px;height:8px;background:#fff;border-radius:50%;position:absolute;top:-3px;right:0}
 .nav-links{display:flex;gap:28px;list-style:none}
-.nav-links a{text-decoration:none;color:var(--text);font-weight:600;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--text);font-weight:600;font-size:15px;position:relative;transition:0.25s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--green);transition:0.3s}
 .nav-links a:hover{color:var(--green)}
-.btn{display:inline-block;padding:10px 22px;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer;border:none;font-size:14px;white-space:nowrap}
-.btn-primary{background:rgba(37,99,235,0.9);color:#fff;backdrop-filter:blur(8px)}
-.btn-red{background:rgba(200,16,46,0.9);color:#fff}
-.btn-wa{background:rgba(22,163,74,0.9);color:#fff}
-.btn-outline{border:1px solid var(--card-border);color:var(--text);background:var(--card);backdrop-filter:blur(12px)}
-.header-btns{display:flex;gap:8px;flex-wrap:nowrap;align-items:center}
-.header-btns .btn{padding:9px 14px;font-size:13px}
-.theme-btn{width:44px;height:30px;border-radius:99px;border:1px solid var(--card-border);background:var(--card);backdrop-filter:blur(12px);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
-.theme-knob{width:24px;height:24px;background:var(--text);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;transition:0.25s;position:absolute;left:3px;top:2px}
+.nav-links a:hover::after{width:100%}
+/* ALL BUTTONS - ANIMATION */
+.btn{position:relative;overflow:hidden;display:inline-block;padding:10px 22px;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer;border:none;font-size:14px;white-space:nowrap;transition:transform 0.2s, box-shadow 0.2s, filter 0.2s;animation:btnIn 0.6s ease both}
+.btn:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.08);box-shadow:0 12px 24px rgba(0,0,0,0.2)}
+.btn:active{transform:scale(0.93)}
+.btn::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,0.55),transparent);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:130%}}
+@keyframes btnIn{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+.btn-primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,0.35)}
+.btn-red{background:linear-gradient(135deg,#ef4444,#c8102e);color:#fff;box-shadow:0 8px 20px rgba(200,16,46,0.35);animation:btnIn 0.6s ease both, pulseRed 2.5s infinite 0.5s}
+@keyframes pulseRed{0%,100%{box-shadow:0 8px 20px rgba(200,16,46,0.35)}50%{box-shadow:0 8px 20px rgba(200,16,46,0.6), 0 0 0 6px rgba(200,16,46,0.12)}}
+.btn-wa{background:linear-gradient(135deg,#25D366,#16a34a);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,0.3)}
+.btn-outline{border:1px solid var(--border);color:var(--text);background:var(--card);backdrop-filter:blur(12px)}
+.btn-gold{background:linear-gradient(135deg,#ffd700,#ffb800);color:#000}
+.header-btns{display:flex;gap:8px;flex-wrap:nowrap;align-items:center}.header-btns .btn{padding:9px 14px;font-size:13px}
+.theme-btn{width:44px;height:30px;border-radius:99px;border:1px solid var(--border);background:var(--card);cursor:pointer;position:relative;flex-shrink:0;transition:0.25s}
+.theme-btn:hover{transform:scale(1.12) rotate(10deg)}
+.theme-knob{width:24px;height:24px;background:var(--text);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;position:absolute;left:3px;top:2px;transition:0.25s}
 body.dark .theme-knob{left:15px;background:#ffd700}
+/* HERO */
 .hero{padding:90px 0;text-align:center}
-.hero-box{background:var(--card);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--card-border);border-radius:20px;padding:50px 20px;box-shadow:0 10px 40px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.6);transition:background 0.3s;position:relative;overflow:hidden}
-.hero-box::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#c8102e,#ffd700,#00994d,#ffd700,#c8102e)}
-.hero h1{font-size:3rem;font-weight:900;color:var(--text);max-width:800px;margin:0 auto 20px;line-height:1.15;letter-spacing:-1px;text-shadow:0 1px 0 rgba(255,255,255,0.5)}
-body.dark .hero h1{text-shadow:0 1px 0 rgba(0,0,0,0.4)}
+.hero-box{background:var(--card);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--border);border-radius:20px;padding:50px 20px;box-shadow:0 10px 40px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.6);position:relative;overflow:hidden;animation:fadeUp 0.7s ease}
+@keyframes fadeUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.hero-box::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#c8102e,#ffd700,#00994d,#ffd700,#c8102e);animation:rainbow 4s linear infinite;background-size:200% 100%}
+@keyframes rainbow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.hero h1{font-size:3rem;font-weight:900;color:var(--text);max-width:800px;margin:0 auto 20px;line-height:1.15;animation:fadeUp 0.7s ease 0.1s both}
 .hero h1 span{color:var(--green)}
-.hero p{font-size:1.15rem;color:var(--muted);max-width:620px;margin:0 auto 10px}
-.hero-stats{font-weight:800;color:var(--text);margin:14px 0 24px;font-size:15px}
-.hero-buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
-.hero-badge{display:inline-block;background:rgba(255,215,0,0.22);backdrop-filter:blur(8px);border:1px solid rgba(255,215,0,0.6);color:#92400e;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:800;margin-bottom:14px}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:620px;margin:0 auto 10px;animation:fadeUp 0.7s ease 0.2s both}
+.hero-stats{font-weight:800;color:var(--text);margin:14px 0 24px;animation:fadeUp 0.7s ease 0.3s both}
+.hero-buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;animation:fadeUp 0.7s ease 0.4s both}
+.hero-badge{display:inline-block;background:rgba(255,215,0,0.22);border:1px solid rgba(255,215,0,0.6);color:#92400e;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:800;margin-bottom:14px;animation:badgePulse 2s ease-in-out infinite}
+@keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 body.dark .hero-badge{color:#ffd700}
 section{padding:60px 0}
-.section-header{text-align:center;max-width:650px;margin:0 auto 40px;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:20px;border-radius:16px;border:1px solid var(--card-border);box-shadow:0 8px 30px rgba(0,0,0,0.08)}
-.section-header h2{font-size:2.2rem;color:var(--text);font-weight:900;letter-spacing:-0.5px}
+.section-header{text-align:center;max-width:650px;margin:0 auto 40px;background:var(--card);backdrop-filter:blur(18px);padding:20px;border-radius:16px;border:1px solid var(--border);animation:fadeUp 0.6s ease}
+.section-header h2{font-size:2.2rem;color:var(--text);font-weight:900}
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
-.card{background:var(--card);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--card-border);border-radius:16px;padding:30px;transition:background 0.3s;box-shadow:0 8px 30px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.5)}
-.card:hover{transform:translateY(-3px);background:rgba(255,255,255,0.6)}
+/* CARDS - ANIMATION */
+.card{background:var(--card);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--border);border-radius:16px;padding:30px;transition:transform 0.3s, box-shadow 0.3s, background 0.3s;animation:cardIn 0.6s ease both;position:relative;overflow:hidden}
+.card:nth-child(2){animation-delay:0.08s}.card:nth-child(3){animation-delay:0.16s}.card:nth-child(4){animation-delay:0.24s}.card:nth-child(5){animation-delay:0.32s}.card:nth-child(6){animation-delay:0.4s}
+@keyframes cardIn{from{transform:translateY(20px) scale(0.95);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 36px rgba(0,0,0,0.16);background:rgba(255,255,255,0.6)}
 body.dark .card:hover{background:rgba(30,41,59,0.6)}
+.card::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,0.35),transparent);transform:skewX(-20deg);transition:0.5s}
+.card:hover::after{left:130%}
 .card h3{margin-bottom:10px;font-size:18px;font-weight:800;color:var(--text)}
 .card p{color:var(--muted);font-size:15px}
-.price{color:var(--green);font-weight:800;display:block;margin-top:10px;font-size:15px}
-.card.xmas{border:2px solid rgba(200,16,46,0.7);position:relative}
-.card.xmas::after{content:'CHRISTMAS SPECIAL';position:absolute;top:-11px;right:14px;background:var(--red);color:#fff;font-size:10px;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:0.5px}
-.gift-box{background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:2px dashed var(--gold);border-radius:20px;padding:22px;text-align:center;max-width:640px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,0.1)}
+.price{color:var(--green);font-weight:800;display:block;margin-top:10px;transition:0.25s}
+.card:hover .price{transform:scale(1.05)}
+.card.xmas{border:2px solid rgba(200,16,46,0.7)}
+.card.xmas::before{content:'CHRISTMAS SPECIAL';position:absolute;top:12px;right:-32px;background:var(--red);color:#fff;font-size:10px;font-weight:900;padding:4px 36px;transform:rotate(35deg);z-index:2}
+.gift-box{background:var(--card);backdrop-filter:blur(20px);border:2px dashed var(--gold);border-radius:20px;padding:22px;text-align:center;max-width:640px;margin:0 auto;animation:fadeUp 0.6s ease, giftGlow 3s ease-in-out infinite}
+@keyframes giftGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,215,0,0.25)}50%{box-shadow:0 0 0 8px rgba(255,215,0,0.08)}}
 .gift-box h2{font-size:22px;font-weight:900;color:var(--text)}
 .gift-row{display:flex;gap:8px;margin-top:12px}
-.gift-row input{flex:1;padding:12px;border:1px solid var(--card-border);border-radius:10px;background:rgba(255,255,255,0.6);color:var(--text);font-weight:800;letter-spacing:1px;text-align:center;text-transform:uppercase;outline:none;backdrop-filter:blur(10px)}
+.gift-row input{flex:1;padding:12px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,0.6);color:var(--text);font-weight:800;letter-spacing:1px;text-align:center;text-transform:uppercase;outline:none;transition:0.25s}
+.gift-row input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,215,0,0.25);transform:scale(1.02)}
 body.dark .gift-row input{background:rgba(0,0,0,0.3)}
-.gift-row button{width:auto;white-space:nowrap;padding:12px 18px;background:#ffd700;color:#000;border:none;border-radius:10px;font-weight:900;cursor:pointer}
-#giftMsg{margin-top:10px;font-weight:800;font-size:14px;min-height:20px}
-.gift-ok{color:#16a34a}.gift-bad{color:#ef4444}
-.cta-section{background:var(--cta-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;text-align:center;padding:60px 20px;border-radius:20px;margin:0 20px;border:1px solid rgba(255,215,0,0.35)}
-.cta-section h2{font-size:28px;font-weight:900}
-.cta-section p{color:#e5e7eb}
-.design-by{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(255,215,0,0.18);backdrop-filter:blur(12px);border:1px solid rgba(255,215,0,0.5);padding:12px;border-radius:99px;margin:20px auto;max-width:340px}
-.design-by img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #ffd700}
-.design-by b{color:var(--text);font-size:14px;display:block;text-align:left;font-weight:800}
-.design-by span{font-size:11px;color:var(--muted);display:block;text-align:left}
+.gift-row button{width:auto;padding:12px 18px;background:linear-gradient(135deg,#ffd700,#ffb800);color:#000;border:none;border-radius:10px;font-weight:900;cursor:pointer;position:relative;overflow:hidden;transition:0.2s}
+.gift-row button:hover{transform:scale(1.05)}
+.gift-row button:active{transform:scale(0.94)}
+#giftMsg{margin-top:10px;font-weight:800;font-size:14px;min-height:20px;animation:fadeUp 0.3s ease}.gift-ok{color:#16a34a}.gift-bad{color:#ef4444}
+.cta-section{background:var(--cta-bg);backdrop-filter:blur(18px);color:#fff;text-align:center;padding:60px 20px;border-radius:20px;margin:0 20px;border:1px solid rgba(255,215,0,0.35);animation:fadeUp 0.6s ease}
+.cta-section h2{font-size:28px;font-weight:900}.cta-section p{color:#e5e7eb}
+.design-by{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(255,215,0,0.18);backdrop-filter:blur(12px);border:1px solid rgba(255,215,0,0.5);padding:12px;border-radius:99px;margin:20px auto;max-width:340px;transition:0.25s;animation:fadeUp 0.6s ease}
+.design-by:hover{transform:scale(1.03)}
+.design-by img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #ffd700;animation:spinSlow 8s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.design-by b{color:var(--text);font-size:14px;display:block;text-align:left}.design-by span{font-size:11px;color:var(--muted);display:block;text-align:left}
 footer{background:rgba(17,24,39,0.65);backdrop-filter:blur(16px);color:#d1d5db;padding:40px 0 20px}
 .footer-bottom{text-align:center;padding-top:20px;font-size:14px;line-height:1.9}
-.footer-bottom a{color:#ffd700;text-decoration:none;font-weight:700}
-@media(max-width:768px){
-  .nav-links{display:none}
-  .hero h1{font-size:2.2rem}
-  .header-inner{flex-wrap:nowrap;gap:8px}
-  .logo{font-size:1.12rem}
-  .header-btns{gap:6px}
-  .header-btns .btn{padding:8px 10px;font-size:12px}
-  .hero{padding:50px 0}
-  .hero-box{padding:32px 16px}
-  .hero-buttons .btn{padding:12px 18px;width:100%;text-align:center}
-  .section-header h2{font-size:1.7rem}
-  .grid-3{gap:16px}
-  .theme-btn{width:40px}
-  .gift-row{flex-direction:column}
-  .gift-row button{width:100%}
-}
+.footer-bottom a{color:#ffd700;text-decoration:none;font-weight:700;transition:0.25s}
+.footer-bottom a:hover{color:#fff}
+@media(max-width:768px){.nav-links{display:none}.hero h1{font-size:2.2rem}.header-inner{flex-wrap:nowrap;gap:8px}.logo{font-size:1.12rem}.header-btns .btn{padding:8px 10px;font-size:12px}.hero-box{padding:32px 16px}.hero-buttons .btn{width:100%;text-align:center}.gift-row{flex-direction:column}.gift-row button{width:100%}}
 </style>
 </head>
 <body>
+<div class="liquid"><div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div></div>
 <canvas id="snowCanvas"></canvas>
 <button class="snow-btn" id="snowBtn" onclick="toggleSnow()">Snow: ON</button>
-
-<div class="xmas-banner"><b>Merry Christmas and Happy New Year 2027!</b> &nbsp;|&nbsp; Christmas Offer - Up to 25% OFF &nbsp;|&nbsp; Use Code: <b>XMAS10</b></div>
+<div class="xmas-banner" id="bannerText"><b>Merry Christmas and Happy New Year 2027!</b></div>
 <div class="lights"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
-
 <header><div class="container header-inner">
 <a href="index.html" class="logo"><span class="santa-hat"><span class="hat-top"></span><span class="hat-brim"></span><span class="hat-ball"></span></span>RENDERFLOW <span>•</span></a>
-<ul class="nav-links">
-<li><a href="#services">Services</a></li>
-<li><a href="#pricing">Pricing</a></li>
-<li><a href="#gift">Gift Code</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-<div class="header-btns">
-<button class="theme-btn" onclick="toggleTheme()" title="Dark / White"><span class="theme-knob" id="themeKnob">◐</span></button>
-<a href="https://wa.me/94775979930" target="_blank" class="btn btn-wa">WhatsApp</a>
-<a href="project.html" class="btn btn-primary">Get Started</a>
-</div>
+<ul class="nav-links"><li><a href="#services">Services</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#gift">Gift Code</a></li><li><a href="#contact">Contact</a></li></ul>
+<div class="header-btns"><button class="theme-btn" onclick="toggleTheme()"><span class="theme-knob" id="themeKnob">◐</span></button><a id="waHeader" href="https://wa.me/94775979930" target="_blank" class="btn btn-wa">WhatsApp</a><a href="project.html" class="btn btn-primary">Get Started</a></div>
 </div></header>
-
 <section class="hero"><div class="container"><div class="hero-box">
 <div class="hero-badge">Season's Greetings • 2026 / 2027</div>
-<h1>Your Idea.<br><span>We Render It Beautifully.</span></h1>
+<h1><span id="hero1">Your Idea.</span><br><span id="hero2" style="color:var(--green)">We Render It Beautifully.</span></h1>
 <p>Logo, Poster, Social Post, Business Card - everything done professionally.</p>
 <p class="hero-stats">100k Clients &nbsp;|&nbsp; 24H Delivery &nbsp;|&nbsp; From Rs.500</p>
-<div class="hero-buttons">
-<a href="project.html" class="btn btn-red">Order Christmas Design</a>
-<a href="project.html" class="btn btn-primary">Start Your Project</a>
-<a href="#services" class="btn btn-outline">View Our Work</a>
-</div></div></div></section>
-
-<section id="services"><div class="container">
-<div class="section-header"><h2>What We Do</h2></div>
-<div class="grid-3">
-<div class="card"><h3>Logo Design</h3><p>Clean, professional, memorable logos for your brand.</p><span class="price">From Rs.1,500</span></div>
-<div class="card"><h3>Poster / Flyer</h3><p>Eye-catching posters that sell your product.</p><span class="price">From Rs.800</span></div>
-<div class="card"><h3>Social Media Post</h3><p>Daily posts, stories and ads for Facebook / Instagram.</p><span class="price">From Rs.500</span></div>
-<div class="card"><h3>Business Card</h3><p>Premium business cards that make you look pro.</p><span class="price">From Rs.1,000</span></div>
-<div class="card xmas"><h3>Christmas Poster</h3><p>Festive posters for Christmas and New Year season.</p><span class="price">From Rs.600</span></div>
-<div class="card"><h3>Custom Design</h3><p>Anything you imagine - just tell us!</p><span class="price">Ask Us!</span></div>
+<div class="hero-buttons"><a href="project.html" class="btn btn-red">Order Christmas Design</a><a href="project.html" class="btn btn-primary">Start Your Project</a><a href="#services" class="btn btn-outline">View Our Work</a></div>
 </div></div></section>
-
-<section id="pricing"><div class="container">
-<div class="section-header"><h2>Pricing</h2></div>
-<div class="grid-3">
-<div class="card"><h3>Single Design - Rs.800</h3><p>1 Design + 2 Revisions + 24H Delivery</p></div>
-<div class="card"><h3>Business Pack - <s>Rs.2,500</s> Rs.1,999</h3><p>Most Popular - Logo + Poster + Social Post</p></div>
-<div class="card"><h3>Monthly Plan - Rs.8,000/mo</h3><p>Unlimited designs for your business</p></div>
-</div></div></section>
-
-<section id="gift"><div class="container"><div class="gift-box">
-<h2>Gift Code</h2>
-<p style="color:var(--muted);font-size:14px">Christmas gift code එක දාන්න</p>
-<div class="gift-row"><input id="giftInput" placeholder="Ex: XMAS10" maxlength="12"><button onclick="checkGift()">Apply</button></div>
-<div id="giftMsg"></div>
-<p style="font-size:12px;color:var(--muted)">Codes: XMAS10 • XMAS200 • XMAS25 • XMASFREE</p>
-</div></div></section>
-
-<div class="cta-section" id="contact"><h2>Ready to Start Your Project?</h2><p>Click below and fill the form.</p><br><a href="project.html" class="btn btn-primary">Get Started Now</a><br><br><p style="font-size:14px;color:#e5e7eb">Or WhatsApp us: <b style="color:#fff">071 53 75 553 / 077 59 79 930</b></p></div>
-<br><br>
-
+<section id="services"><div class="container"><div class="section-header"><h2>What We Do</h2></div><div class="grid-3" id="designGrid"></div></div></section>
+<section id="pricing"><div class="container"><div class="section-header"><h2>Pricing</h2></div><div class="grid-3" id="pricingGrid"></div></div></section>
+<section id="gift"><div class="container"><div class="gift-box"><h2>Gift Code</h2><p style="color:var(--muted);font-size:14px">Christmas gift code එක දාන්න</p><div class="gift-row"><input id="giftInput" placeholder="Ex: XMAS10" maxlength="12"><button onclick="checkGift()">Apply</button></div><div id="giftMsg"></div><p style="font-size:12px;color:var(--muted)" id="giftListText">Codes: XMAS10 • XMAS200 • XMAS25 • XMASFREE</p></div></div></section>
+<div class="cta-section" id="contact"><h2>Ready to Start Your Project?</h2><p>Click below and fill the form.</p><br><a href="project.html" class="btn btn-primary">Get Started Now</a><br><br><p style="font-size:14px">Or WhatsApp us: <b id="waText" style="color:#fff">071 53 75 553 / 077 59 79 930</b></p></div><br><br>
 <div class="design-by"><img src="logo.jpg" onerror="this.src='https://via.placeholder.com/42'"><div><b>DESIGN BY SASANKA</b><span>Crafted with care in Sri Lanka</span></div></div>
-
-<footer><div class="container"><div class="footer-bottom">© 2026 - 2027 RENDERFLOW. All rights reserved.<br>WhatsApp: <a href="https://wa.me/94715375553">071 53 75 553</a> | <a href="https://wa.me/94775979930">077 59 79 930</a><br><a href="project.html">Start Project</a></div></div></footer>
-
+<footer><div class="container"><div class="footer-bottom">© 2026 - 2027 RENDERFLOW. All rights reserved.<br>WhatsApp: <span id="waFooter"><a href="https://wa.me/94715375553">071 53 75 553</a> | <a href="https://wa.me/94775979930">077 59 79 930</a></span><br><a href="project.html">Start Project</a> | <a href="admin.html">Admin</a></div></div></footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-function applyTheme(){
-  var t = localStorage.getItem('rf_theme') || 'light';
-  if(t === 'dark') document.body.classList.add('dark');
-  else document.body.classList.remove('dark');
-  document.getElementById('themeKnob').innerText = t === 'dark' ? '●' : '◐';
-}
-function toggleTheme(){
-  var cur = document.body.classList.contains('dark') ? 'dark' : 'light';
-  var next = cur === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('rf_theme', next);
-  applyTheme();
-}
+function applyTheme(){var t=localStorage.getItem('rf_theme')||'light'; if(t==='dark') document.body.classList.add('dark'); else document.body.classList.remove('dark'); document.getElementById('themeKnob').innerText=t==='dark'?'●':'◐';}
+function toggleTheme(){var c=document.body.classList.contains('dark')?'dark':'light'; localStorage.setItem('rf_theme',c==='dark'?'light':'dark'); applyTheme();}
 applyTheme();
-var gifts = [{code:"XMAS10",text:"10% OFF - Success!"},{code:"XMASFREE",text:"FREE 1 Social Post - Success!"},{code:"XMAS200",text:"Rs.200 OFF - Success!"},{code:"XMAS25",text:"25% OFF on Christmas Poster - Success!"}];
-function checkGift(){
-  var code = document.getElementById('giftInput').value.trim().toUpperCase();
-  var msg = document.getElementById('giftMsg');
-  if(!code){ msg.className='gift-bad'; msg.innerText='Please enter a code first!'; return; }
-  var f = gifts.find(function(g){ return g.code === code; });
-  if(f){ msg.className='gift-ok'; msg.innerText=f.text; }
-  else { msg.className='gift-bad'; msg.innerText='Wrong code!'; }
+var giftData={XMAS10:"10% OFF - Success!",XMASFREE:"FREE 1 Social Post - Success!",XMAS200:"Rs.200 OFF - Success!",XMAS25:"25% OFF on Christmas Poster - Success!"};
+function checkGift(){var code=document.getElementById('giftInput').value.trim().toUpperCase(); var msg=document.getElementById('giftMsg'); if(!code){msg.className='gift-bad';msg.innerText='Please enter a code first!';return;} if(giftData[code]){msg.className='gift-ok';msg.innerText=giftData[code];} else {msg.className='gift-bad';msg.innerText='Wrong code!';}}
+function defaultSite(){return{hero1:"Your Idea.",hero2:"We Render It Beautifully.",banner:"Merry Christmas and Happy New Year 2027! | Christmas Offer - Up to 25% OFF | Use Code: XMAS10",wa1:"94715375553",wa2:"94775979930",gifts:"XMAS10, XMAS200, XMAS25, XMASFREE",designs:[{id:'d1',name:'Logo Design',price:'From Rs.1,500',desc:'Clean, professional, memorable logos for your brand.',badge:'',order:1},{id:'d2',name:'Poster / Flyer',price:'From Rs.800',desc:'Eye-catching posters that sell your product.',badge:'',order:2},{id:'d3',name:'Social Media Post',price:'From Rs.500',desc:'Daily posts, stories and ads for Facebook / Instagram.',badge:'',order:3},{id:'d4',name:'Business Card',price:'From Rs.1,000',desc:'Premium business cards that make you look pro.',badge:'',order:4},{id:'d5',name:'Christmas Poster',price:'From Rs.600',desc:'Festive posters for Christmas and New Year season.',badge:'CHRISTMAS SPECIAL',order:5},{id:'d6',name:'Custom Design',price:'Ask Us!',desc:'Anything you imagine - just tell us!',badge:'',order:6}],pricing:[{id:'p1',name:'Single Design',price:'Rs.800',old:'',desc:'1 Design + 2 Revisions + 24H Delivery',order:1},{id:'p2',name:'Business Pack',price:'Rs.1,999',old:'Rs.2,500',desc:'Most Popular - Logo + Poster + Social Post',order:2},{id:'p3',name:'Monthly Plan',price:'Rs.8,000/mo',old:'',desc:'Unlimited designs for your business',order:3}]};}
+function renderSite(s){
+  document.getElementById('hero1').innerText=s.hero1; document.getElementById('hero2').innerText=s.hero2;
+  document.getElementById('bannerText').innerHTML='<b>'+s.banner+'</b>';
+  document.getElementById('waHeader').href='https://wa.me/'+s.wa2;
+  var wa1Fmt='0'+s.wa1.substring(2); var wa2Fmt='0'+s.wa2.substring(2);
+  document.getElementById('waText').innerText=wa1Fmt+' / '+wa2Fmt;
+  document.getElementById('waFooter').innerHTML='<a href="https://wa.me/'+s.wa1+'">'+wa1Fmt+'</a> | <a href="https://wa.me/'+s.wa2+'">'+wa2Fmt+'</a>';
+  var ds=[].concat(s.designs||[]).sort(function(a,b){return (a.order||0)-(b.order||0);});
+  document.getElementById('designGrid').innerHTML=ds.map(function(d){ return '<div class="card '+(d.badge?'xmas':'')+'"><h3>'+d.name+'</h3><p>'+d.desc+'</p><span class="price">'+d.price+'</span></div>'; }).join('');
+  var ps=[].concat(s.pricing||[]).sort(function(a,b){return (a.order||0)-(b.order||0);});
+  document.getElementById('pricingGrid').innerHTML=ps.map(function(p){ return '<div class="card"><h3>'+p.name+' - '+(p.old?'<s>'+p.old+'</s> ':'')+p.price+'</h3><p>'+p.desc+'</p></div>'; }).join('');
+  var gl=(s.gifts||'').split(',').map(function(x){return x.trim();}).filter(Boolean);
+  if(gl.length){ giftData={}; gl.forEach(function(c){ giftData[c]=c+' - Success!'; }); document.getElementById('giftListText').innerText='Codes: '+gl.join(' • '); }
 }
+function loadSite(){
+  var local=null; try{ local=JSON.parse(localStorage.getItem('rf_site_data')||'null'); }catch(e){}
+  if(local) renderSite(local); else renderSite(defaultSite());
+  try{
+    var cfg={apiKey:"AIzaSyCvWm00k4DJedp6BF7CMrq-bEike94Y0w",authDomain:"renderflow-c9879.firebaseapp.com",projectId:"renderflow-c9879",storageBucket:"renderflow-c9879.firebasestorage.app",messagingSenderId:"904377594976",appId:"1:904377594976:web:8221ce407fcd78c565bf05"};
+    firebase.initializeApp(cfg); var db=firebase.firestore();
+    db.collection('site').doc('main').onSnapshot(function(d){ if(d.exists){ var s=d.data(); localStorage.setItem('rf_site_data', JSON.stringify(s)); renderSite(s); } });
+  }catch(e){}
+}
+loadSite();
 (function(){
-  var canvas=document.getElementById('snowCanvas'); var ctx=canvas.getContext('2d');
-  var W,H,flakes=[]; var snowOn=true;
-  function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+  var canvas=document.getElementById('snowCanvas'); var ctx=canvas.getContext('2d'); var W,H,flakes=[]; var snowOn=true;
+  function resize(){W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight;}
   window.addEventListener('resize',resize); resize();
-  for(var i=0;i<110;i++){ flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,s:Math.random()*1.1+0.5,a:Math.random()*Math.PI*2,sp:Math.random()*0.02+0.005,gold:Math.random()<0.12,alpha:Math.random()*0.5+0.4}); }
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    if(snowOn){
-      for(var i=0;i<flakes.length;i++){
-        var p=flakes[i]; p.a+=p.sp; p.x+=Math.sin(p.a)*0.6; p.y+=p.s;
-        ctx.globalAlpha=p.alpha; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-        ctx.fillStyle=p.gold?'rgba(255,215,0,0.9)':'rgba(255,255,255,0.95)';
-        ctx.shadowColor='white'; ctx.shadowBlur=p.r*2; ctx.fill();
-        if(p.y>H+10){ p.y=-10; p.x=Math.random()*W; }
-        if(p.x>W+10){ p.x=-10; } if(p.x<-10){ p.x=W+10; }
-      }
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-  window.toggleSnow=function(){ snowOn=!snowOn; document.getElementById('snowBtn').innerText = snowOn ? 'Snow: ON' : 'Snow: OFF'; };
+  for(var i=0;i<110;i++){flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,s:Math.random()*1.1+0.5,a:Math.random()*Math.PI*2,sp:Math.random()*0.02+0.005,gold:Math.random()<0.12,alpha:Math.random()*0.5+0.4});}
+  function draw(){ctx.clearRect(0,0,W,H); if(snowOn){for(var i=0;i<flakes.length;i++){var p=flakes[i]; p.a+=p.sp; p.x+=Math.sin(p.a)*0.6; p.y+=p.s; ctx.globalAlpha=p.alpha; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=p.gold?'rgba(255,215,0,0.9)':'rgba(255,255,255,0.95)'; ctx.shadowColor='white'; ctx.shadowBlur=p.r*2; ctx.fill(); if(p.y>H+10){p.y=-10;p.x=Math.random()*W;} if(p.x>W+10){p.x=-10;} if(p.x<-10){p.x=W+10;}}} requestAnimationFrame(draw);}
+  draw(); window.toggleSnow=function(){snowOn=!snowOn; document.getElementById('snowBtn').innerText=snowOn?'Snow: ON':'Snow: OFF';};
 })();
 </script>
-</body></html>
+</body>
+</html>
