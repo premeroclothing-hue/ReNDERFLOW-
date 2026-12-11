@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start Your Project - RENDERFLOW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root{
+  --bg:#f3f4f6; --text:#111827; --muted:#6b7280; --card:rgba(255,255,255,0.88); --border:rgba(0,0,0,0.08);
+  --input:#fff; --green:#00994d; --gold:#ffd700; --overlay:rgba(255,255,255,0.72);
+}
+body.dark{
+  --bg:#0f172a; --text:#f8fafc; --muted:#cbd5e1; --card:rgba(30,41,59,0.92); --border:rgba(255,255,255,0.12);
+  --input:#1e293b; --green:#1ed760; --overlay:rgba(15,23,42,0.72);
+}
+body{background:var(--bg) url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600') no-repeat center center fixed;background-size:cover;padding:20px;color:var(--text);-webkit-font-smoothing:antialiased;transition:background 0.3s,color 0.3s}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:var(--overlay);z-index:-1}
+.topbar{max-width:550px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:18px;font-weight:900;letter-spacing:-0.5px;color:var(--text);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--green)}
+.theme-btn{width:44px;height:30px;border-radius:99px;border:1px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;position:relative;flex-shrink:0}
+.theme-knob{width:24px;height:24px;background:var(--text);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;position:absolute;left:3px;top:2px;transition:0.25s}
+body.dark .theme-knob{left:15px;background:#ffd700}
+.box{background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);max-width:550px;margin:0 auto;padding:30px;border-radius:18px;border:1px solid var(--border);box-shadow:0 10px 40px rgba(0,0,0,0.1);transition:background 0.3s}
+h2{text-align:center;margin-bottom:6px;font-size:24px;font-weight:900;letter-spacing:-0.5px}
+.sub{text-align:center;color:var(--muted);margin-bottom:20px;font-size:14px;line-height:1.6}
+.sub b{color:var(--text)}
+label{font-size:13px;font-weight:700;display:block;margin-top:8px;color:var(--text)}
+input,textarea,select{width:100%;padding:12px;margin:5px 0 12px 0;border:1px solid var(--border);border-radius:10px;background:var(--input);color:var(--text);font-size:15px;box-sizing:border-box;outline:none;transition:background 0.3s,color 0.3s}
+input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,153,77,0.15)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input[type="radio"],input[type="checkbox"]{width:auto !important;accent-color:var(--green)}
+select option{background:var(--input);color:var(--text)}
+button{background:#2563eb;color:white;border:none;padding:14px;width:100%;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer}
+button:active{transform:scale(0.98)}
+.wa-btn{background:#16a34a;margin-top:10px}
+.back{display:block;text-align:center;margin-top:15px;color:#2563eb;text-decoration:none;font-size:14px;font-weight:600}
+body.dark .back{color:#60a5fa}
+.design-by{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.4);padding:10px;border-radius:99px;margin:16px auto 0;max-width:340px}
+.design-by img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #ffd700}
+.design-by b{font-size:13px;display:block;text-align:left;font-weight:800}
+.design-by span{font-size:11px;color:var(--muted);display:block;text-align:left}
+.check-row{font-size:14px;line-height:2.1;color:var(--text)}
+.check-row label{font-weight:600;display:inline}
+.agree-row{font-size:14px;color:var(--text);line-height:1.6}
+.wa-num{text-align:center;margin-top:14px;font-size:14px;color:var(--muted)}
+.wa-num b{color:var(--text)}
+@media(max-width:600px){
+  body{padding:12px}
+  .box{padding:20px 16px}
+  h2{font-size:21px}
+  .logo{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+<a href="index.html" class="logo">RENDERFLOW <span>•</span></a>
+<button class="theme-btn" onclick="toggleTheme()" title="Dark / White"><span class="theme-knob" id="themeKnob">◐</span></button>
+</div>
+
+<div class="box">
+<h2>Start Your Project - RENDERFLOW</h2>
+<p class="sub">Fill this form, we will contact you soon.<br><b>100k Clients | 24H Delivery | From Rs.500</b></p>
+<form id="projectForm">
+<label>Your Name *</label><input type="text" id="fName" placeholder="Ex: Sasanka" required>
+<label>WhatsApp Number *</label><input type="tel" id="fPhone" placeholder="07XXXXXXXX" required>
+<label>Business Name</label><input type="text" id="fBusiness" placeholder="Ex: Sasanka Designs">
+<label>What do you need? *</label>
+<div class="check-row">
+<label><input type="checkbox" name="service" value="Logo Design"> Logo Design</label><br>
+<label><input type="checkbox" name="service" value="Poster / Flyer"> Poster / Flyer</label><br>
+<label><input type="checkbox" name="service" value="Business Card"> Business Card</label><br>
+<label><input type="checkbox" name="service" value="Social Media Post"> Social Media Post</label><br>
+<label><input type="checkbox" name="service" value="Christmas Poster"> Christmas Poster</label><br>
+<label><input type="checkbox" name="service" value="Custom Design"> Custom Design</label><br>
+</div>
+<label>Budget</label><select id="fBudget">
+<option>Below Rs.1000</option>
+<option>Rs.1000 - Rs.3000</option>
+<option>Rs.3000 - Rs.5000</option>
+<option>Above Rs.5000</option>
+</select>
+<label>Gift Code</label><input type="text" id="fCode" placeholder="Ex: XMAS10 - if you have one">
+<label>Needed Date *</label><input type="date" id="fDate" required>
+<label>Tell about your project</label><textarea id="fDetails" rows="4" placeholder="Ex: Shop name? Colours? Style?"></textarea>
+<div class="agree-row"><input type="checkbox" id="agree" required> I agree to be contacted</div><br>
+<button type="submit">SUBMIT PROJECT</button>
+</form>
+<button class="wa-btn" onclick="sendWhatsApp()">Send on WhatsApp</button>
+<div class="design-by"><img src="logo.jpg" onerror="this.src='https://via.placeholder.com/42'"><div><b>DESIGN BY SASANKA</b><span>Crafted with care in Sri Lanka</span></div></div>
+<p class="wa-num">WhatsApp: <b>071 53 75 553 / 077 59 79 930</b></p>
+<a href="index.html" class="back">Back to Home</a>
+</div>
+
+<script>
+function applyTheme(){
+  var t = localStorage.getItem('rf_theme') || 'light';
+  if(t === 'dark') document.body.classList.add('dark');
+  else document.body.classList.remove('dark');
+  document.getElementById('themeKnob').innerText = t === 'dark' ? '●' : '◐';
+}
+function toggleTheme(){
+  var cur = document.body.classList.contains('dark') ? 'dark' : 'light';
+  var next = cur === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('rf_theme', next);
+  applyTheme();
+}
+applyTheme();
+function getData(){
+  var name=document.getElementById('fName').value.trim();
+  var phone=document.getElementById('fPhone').value.trim();
+  var business=document.getElementById('fBusiness').value.trim()||"-";
+  var budget=document.getElementById('fBudget').value;
+  var code=document.getElementById('fCode').value.trim()||"-";
+  var date=document.getElementById('fDate').value;
+  var details=document.getElementById('fDetails').value.trim()||"-";
+  var s=[...document.querySelectorAll('input[name="service"]')].filter(b=>b.checked).map(b=>b.value);
+  return {name:name,phone:phone,business:business,budget:budget,code:code,date:date,details:details,services:s};
+}
+function sendWhatsApp(){
+  var d=getData();
+  if(!d.name || !d.phone){ alert('Name + Phone දාන්න!'); return; }
+  if(d.services.length==0){ alert('Please select one design!'); return; }
+  var msg="*NEW ORDER - RENDERFLOW*%0A%0A*Name:* "+encodeURIComponent(d.name)+"%0A*Phone:* "+encodeURIComponent(d.phone)+"%0A*Business:* "+encodeURIComponent(d.business)+"%0A%0A*Designs:* "+encodeURIComponent(d.services.join(", "))+"%0A*Budget:* "+encodeURIComponent(d.budget)+"%0A*Date:* "+encodeURIComponent(d.date)+"%0A*Gift Code:* "+encodeURIComponent(d.code)+"%0A%0A*Details:* "+encodeURIComponent(d.details);
+  window.open("https://wa.me/94715375553?text="+msg, "_blank");
+}
+document.getElementById('projectForm').addEventListener('submit', function(e){ e.preventDefault(); sendWhatsApp(); });
+</script>
+</body></html>
