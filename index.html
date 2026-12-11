@@ -13,7 +13,6 @@ html{scroll-behavior:smooth}
 body.dark{--bg:#0f172a;--text:#f8fafc;--muted:#cbd5e1;--card:rgba(30,41,59,0.45);--border:rgba(255,255,255,0.25);--header:rgba(15,23,42,0.45);--overlay:rgba(15,23,42,0.35);--green:#1ed760;--cta-bg:rgba(0,0,0,0.45)}
 body{color:var(--text);line-height:1.6;background:var(--bg) url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600') no-repeat center center fixed;background-size:cover;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;background:var(--overlay);z-index:-1}
-/* LIQUID */
 .liquid{position:fixed;inset:0;z-index:-1;overflow:hidden}
 .blob{position:absolute;border-radius:50%;filter:blur(70px)}
 .blob1{width:480px;height:480px;background:#1ed760;opacity:0.45;top:-120px;left:-100px;animation:f1 14s ease-in-out infinite}
@@ -25,18 +24,20 @@ body::before{content:'';position:fixed;inset:0;background:var(--overlay);z-index
 .snow-btn{position:fixed;bottom:20px;right:16px;z-index:10000;background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;transition:0.25s;animation:floatY 3s ease-in-out infinite}
 .snow-btn:hover{transform:scale(1.08)}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-/* LIGHTS */
+.sound-btn{position:fixed;bottom:58px;right:16px;z-index:10000;background:linear-gradient(135deg,#16a34a,#1ed760);color:#fff;padding:9px 15px;border-radius:99px;font-size:12px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,0.4);box-shadow:0 8px 20px rgba(22,163,74,0.4);transition:0.25s;animation:floatY 3s ease-in-out infinite}
+.sound-btn:hover{transform:scale(1.08)}
+.sound-btn.off{background:linear-gradient(135deg,#c8102e,#ef4444);box-shadow:0 8px 20px rgba(200,16,46,0.4)}
+.sound-hint{position:fixed;bottom:96px;right:16px;z-index:10000;background:rgba(0,0,0,0.75);color:#fff;padding:7px 12px;border-radius:99px;font-size:11px;font-weight:700;animation:fadeUp 0.5s ease;backdrop-filter:blur(8px)}
+.sound-hint.hide{display:none}
 .lights{display:flex;justify-content:space-around;padding:0 10px;height:22px;overflow:hidden;background:rgba(0,0,0,0.08)}
 .bulb{width:11px;height:15px;border-radius:50% 50% 50% 50% / 35% 35% 65% 65%;margin-top:3px;animation:twinkle 1.6s infinite alternate;position:relative}
 .bulb::before{content:'';position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:6px;height:4px;background:#333;border-radius:2px}
 .bulb:nth-child(4n+1){background:#ff4d4d;box-shadow:0 0 10px #ff4d4d}.bulb:nth-child(4n+2){background:#ffd700;box-shadow:0 0 10px #ffd700;animation-delay:0.4s}.bulb:nth-child(4n+3){background:#22c55e;box-shadow:0 0 10px #22c55e;animation-delay:0.8s}.bulb:nth-child(4n+4){background:#38bdf8;box-shadow:0 0 10px #38bdf8;animation-delay:1.2s}
 @keyframes twinkle{0%{opacity:0.45;transform:scale(0.92)}100%{opacity:1;transform:scale(1.08)}}
-/* BANNER */
 .xmas-banner{background:linear-gradient(90deg,rgba(153,27,27,0.85),rgba(21,128,61,0.85),rgba(153,27,27,0.85));background-size:200% 100%;animation:bannerShift 6s ease infinite;color:#fff;text-align:center;padding:10px 14px;font-size:13px;font-weight:700}
 .xmas-banner b{color:#ffd700}
 @keyframes bannerShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .container{max-width:1200px;margin:0 auto;padding:0 20px}
-/* HEADER */
 header{background:var(--header);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;animation:dropIn 0.5s ease}
 @keyframes dropIn{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
 .header-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:10px 0;flex-wrap:wrap}
@@ -53,7 +54,6 @@ header{background:var(--header);backdrop-filter:blur(20px) saturate(160%);border
 .nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--green);transition:0.3s}
 .nav-links a:hover{color:var(--green)}
 .nav-links a:hover::after{width:100%}
-/* ALL BUTTONS - ANIMATION */
 .btn{position:relative;overflow:hidden;display:inline-block;padding:10px 22px;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer;border:none;font-size:14px;white-space:nowrap;transition:transform 0.2s, box-shadow 0.2s, filter 0.2s;animation:btnIn 0.6s ease both}
 .btn:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.08);box-shadow:0 12px 24px rgba(0,0,0,0.2)}
 .btn:active{transform:scale(0.93)}
@@ -65,13 +65,11 @@ header{background:var(--header);backdrop-filter:blur(20px) saturate(160%);border
 @keyframes pulseRed{0%,100%{box-shadow:0 8px 20px rgba(200,16,46,0.35)}50%{box-shadow:0 8px 20px rgba(200,16,46,0.6), 0 0 0 6px rgba(200,16,46,0.12)}}
 .btn-wa{background:linear-gradient(135deg,#25D366,#16a34a);color:#fff;box-shadow:0 8px 20px rgba(22,163,74,0.3)}
 .btn-outline{border:1px solid var(--border);color:var(--text);background:var(--card);backdrop-filter:blur(12px)}
-.btn-gold{background:linear-gradient(135deg,#ffd700,#ffb800);color:#000}
 .header-btns{display:flex;gap:8px;flex-wrap:nowrap;align-items:center}.header-btns .btn{padding:9px 14px;font-size:13px}
 .theme-btn{width:44px;height:30px;border-radius:99px;border:1px solid var(--border);background:var(--card);cursor:pointer;position:relative;flex-shrink:0;transition:0.25s}
 .theme-btn:hover{transform:scale(1.12) rotate(10deg)}
 .theme-knob{width:24px;height:24px;background:var(--text);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;position:absolute;left:3px;top:2px;transition:0.25s}
 body.dark .theme-knob{left:15px;background:#ffd700}
-/* HERO */
 .hero{padding:90px 0;text-align:center}
 .hero-box{background:var(--card);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--border);border-radius:20px;padding:50px 20px;box-shadow:0 10px 40px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.6);position:relative;overflow:hidden;animation:fadeUp 0.7s ease}
 @keyframes fadeUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
@@ -89,7 +87,6 @@ section{padding:60px 0}
 .section-header{text-align:center;max-width:650px;margin:0 auto 40px;background:var(--card);backdrop-filter:blur(18px);padding:20px;border-radius:16px;border:1px solid var(--border);animation:fadeUp 0.6s ease}
 .section-header h2{font-size:2.2rem;color:var(--text);font-weight:900}
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
-/* CARDS - ANIMATION */
 .card{background:var(--card);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--border);border-radius:16px;padding:30px;transition:transform 0.3s, box-shadow 0.3s, background 0.3s;animation:cardIn 0.6s ease both;position:relative;overflow:hidden}
 .card:nth-child(2){animation-delay:0.08s}.card:nth-child(3){animation-delay:0.16s}.card:nth-child(4){animation-delay:0.24s}.card:nth-child(5){animation-delay:0.32s}.card:nth-child(6){animation-delay:0.4s}
 @keyframes cardIn{from{transform:translateY(20px) scale(0.95);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
@@ -110,10 +107,10 @@ body.dark .card:hover{background:rgba(30,41,59,0.6)}
 .gift-row input{flex:1;padding:12px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,0.6);color:var(--text);font-weight:800;letter-spacing:1px;text-align:center;text-transform:uppercase;outline:none;transition:0.25s}
 .gift-row input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,215,0,0.25);transform:scale(1.02)}
 body.dark .gift-row input{background:rgba(0,0,0,0.3)}
-.gift-row button{width:auto;padding:12px 18px;background:linear-gradient(135deg,#ffd700,#ffb800);color:#000;border:none;border-radius:10px;font-weight:900;cursor:pointer;position:relative;overflow:hidden;transition:0.2s}
+.gift-row button{width:auto;padding:12px 18px;background:linear-gradient(135deg,#ffd700,#ffb800);color:#000;border:none;border-radius:10px;font-weight:900;cursor:pointer;transition:0.2s}
 .gift-row button:hover{transform:scale(1.05)}
 .gift-row button:active{transform:scale(0.94)}
-#giftMsg{margin-top:10px;font-weight:800;font-size:14px;min-height:20px;animation:fadeUp 0.3s ease}.gift-ok{color:#16a34a}.gift-bad{color:#ef4444}
+#giftMsg{margin-top:10px;font-weight:800;font-size:14px;min-height:20px}.gift-ok{color:#16a34a}.gift-bad{color:#ef4444}
 .cta-section{background:var(--cta-bg);backdrop-filter:blur(18px);color:#fff;text-align:center;padding:60px 20px;border-radius:20px;margin:0 20px;border:1px solid rgba(255,215,0,0.35);animation:fadeUp 0.6s ease}
 .cta-section h2{font-size:28px;font-weight:900}.cta-section p{color:#e5e7eb}
 .design-by{display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(255,215,0,0.18);backdrop-filter:blur(12px);border:1px solid rgba(255,215,0,0.5);padding:12px;border-radius:99px;margin:20px auto;max-width:340px;transition:0.25s;animation:fadeUp 0.6s ease}
@@ -129,9 +126,13 @@ footer{background:rgba(17,24,39,0.65);backdrop-filter:blur(16px);color:#d1d5db;p
 </style>
 </head>
 <body>
+<!-- SOUND - loop NAA, eka parak witharai -->
+<audio id="xmasAudio" src="sound.mp3" preload="auto"></audio>
 <div class="liquid"><div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div></div>
 <canvas id="snowCanvas"></canvas>
 <button class="snow-btn" id="snowBtn" onclick="toggleSnow()">Snow: ON</button>
+<button class="sound-btn" id="soundBtn" onclick="toggleXmasSound()">🔔 Sound: ON</button>
+<div class="sound-hint" id="soundHint">Christmas Sound Playing 🔔</div>
 <div class="xmas-banner" id="bannerText"><b>Merry Christmas and Happy New Year 2027!</b></div>
 <div class="lights"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
 <header><div class="container header-inner">
@@ -160,39 +161,4 @@ function toggleTheme(){var c=document.body.classList.contains('dark')?'dark':'li
 applyTheme();
 var giftData={XMAS10:"10% OFF - Success!",XMASFREE:"FREE 1 Social Post - Success!",XMAS200:"Rs.200 OFF - Success!",XMAS25:"25% OFF on Christmas Poster - Success!"};
 function checkGift(){var code=document.getElementById('giftInput').value.trim().toUpperCase(); var msg=document.getElementById('giftMsg'); if(!code){msg.className='gift-bad';msg.innerText='Please enter a code first!';return;} if(giftData[code]){msg.className='gift-ok';msg.innerText=giftData[code];} else {msg.className='gift-bad';msg.innerText='Wrong code!';}}
-function defaultSite(){return{hero1:"Your Idea.",hero2:"We Render It Beautifully.",banner:"Merry Christmas and Happy New Year 2027! | Christmas Offer - Up to 25% OFF | Use Code: XMAS10",wa1:"94715375553",wa2:"94775979930",gifts:"XMAS10, XMAS200, XMAS25, XMASFREE",designs:[{id:'d1',name:'Logo Design',price:'From Rs.1,500',desc:'Clean, professional, memorable logos for your brand.',badge:'',order:1},{id:'d2',name:'Poster / Flyer',price:'From Rs.800',desc:'Eye-catching posters that sell your product.',badge:'',order:2},{id:'d3',name:'Social Media Post',price:'From Rs.500',desc:'Daily posts, stories and ads for Facebook / Instagram.',badge:'',order:3},{id:'d4',name:'Business Card',price:'From Rs.1,000',desc:'Premium business cards that make you look pro.',badge:'',order:4},{id:'d5',name:'Christmas Poster',price:'From Rs.600',desc:'Festive posters for Christmas and New Year season.',badge:'CHRISTMAS SPECIAL',order:5},{id:'d6',name:'Custom Design',price:'Ask Us!',desc:'Anything you imagine - just tell us!',badge:'',order:6}],pricing:[{id:'p1',name:'Single Design',price:'Rs.800',old:'',desc:'1 Design + 2 Revisions + 24H Delivery',order:1},{id:'p2',name:'Business Pack',price:'Rs.1,999',old:'Rs.2,500',desc:'Most Popular - Logo + Poster + Social Post',order:2},{id:'p3',name:'Monthly Plan',price:'Rs.8,000/mo',old:'',desc:'Unlimited designs for your business',order:3}]};}
-function renderSite(s){
-  document.getElementById('hero1').innerText=s.hero1; document.getElementById('hero2').innerText=s.hero2;
-  document.getElementById('bannerText').innerHTML='<b>'+s.banner+'</b>';
-  document.getElementById('waHeader').href='https://wa.me/'+s.wa2;
-  var wa1Fmt='0'+s.wa1.substring(2); var wa2Fmt='0'+s.wa2.substring(2);
-  document.getElementById('waText').innerText=wa1Fmt+' / '+wa2Fmt;
-  document.getElementById('waFooter').innerHTML='<a href="https://wa.me/'+s.wa1+'">'+wa1Fmt+'</a> | <a href="https://wa.me/'+s.wa2+'">'+wa2Fmt+'</a>';
-  var ds=[].concat(s.designs||[]).sort(function(a,b){return (a.order||0)-(b.order||0);});
-  document.getElementById('designGrid').innerHTML=ds.map(function(d){ return '<div class="card '+(d.badge?'xmas':'')+'"><h3>'+d.name+'</h3><p>'+d.desc+'</p><span class="price">'+d.price+'</span></div>'; }).join('');
-  var ps=[].concat(s.pricing||[]).sort(function(a,b){return (a.order||0)-(b.order||0);});
-  document.getElementById('pricingGrid').innerHTML=ps.map(function(p){ return '<div class="card"><h3>'+p.name+' - '+(p.old?'<s>'+p.old+'</s> ':'')+p.price+'</h3><p>'+p.desc+'</p></div>'; }).join('');
-  var gl=(s.gifts||'').split(',').map(function(x){return x.trim();}).filter(Boolean);
-  if(gl.length){ giftData={}; gl.forEach(function(c){ giftData[c]=c+' - Success!'; }); document.getElementById('giftListText').innerText='Codes: '+gl.join(' • '); }
-}
-function loadSite(){
-  var local=null; try{ local=JSON.parse(localStorage.getItem('rf_site_data')||'null'); }catch(e){}
-  if(local) renderSite(local); else renderSite(defaultSite());
-  try{
-    var cfg={apiKey:"AIzaSyCvWm00k4DJedp6BF7CMrq-bEike94Y0w",authDomain:"renderflow-c9879.firebaseapp.com",projectId:"renderflow-c9879",storageBucket:"renderflow-c9879.firebasestorage.app",messagingSenderId:"904377594976",appId:"1:904377594976:web:8221ce407fcd78c565bf05"};
-    firebase.initializeApp(cfg); var db=firebase.firestore();
-    db.collection('site').doc('main').onSnapshot(function(d){ if(d.exists){ var s=d.data(); localStorage.setItem('rf_site_data', JSON.stringify(s)); renderSite(s); } });
-  }catch(e){}
-}
-loadSite();
-(function(){
-  var canvas=document.getElementById('snowCanvas'); var ctx=canvas.getContext('2d'); var W,H,flakes=[]; var snowOn=true;
-  function resize(){W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight;}
-  window.addEventListener('resize',resize); resize();
-  for(var i=0;i<110;i++){flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,s:Math.random()*1.1+0.5,a:Math.random()*Math.PI*2,sp:Math.random()*0.02+0.005,gold:Math.random()<0.12,alpha:Math.random()*0.5+0.4});}
-  function draw(){ctx.clearRect(0,0,W,H); if(snowOn){for(var i=0;i<flakes.length;i++){var p=flakes[i]; p.a+=p.sp; p.x+=Math.sin(p.a)*0.6; p.y+=p.s; ctx.globalAlpha=p.alpha; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=p.gold?'rgba(255,215,0,0.9)':'rgba(255,255,255,0.95)'; ctx.shadowColor='white'; ctx.shadowBlur=p.r*2; ctx.fill(); if(p.y>H+10){p.y=-10;p.x=Math.random()*W;} if(p.x>W+10){p.x=-10;} if(p.x<-10){p.x=W+10;}}} requestAnimationFrame(draw);}
-  draw(); window.toggleSnow=function(){snowOn=!snowOn; document.getElementById('snowBtn').innerText=snowOn?'Snow: ON':'Snow: OFF';};
-})();
-</script>
-</body>
-</html>
+function defaultSite(){return{hero1:"Your Idea.",hero2:"We Render It Beautifully.",banner:"Merry Christmas and Happy New Year 2027! | Christmas Offer - Up to 25% OFF | Use Code: XMAS10",wa1:"94715375553",wa2:"94775979930",gifts:"XMAS10, XMAS200, XMAS25, XMASFREE",designs:[{id:'d1',name:'Logo Design',price:'From Rs.1,500',desc:'Clean, professional, memorable logos for your brand.',badge:'',order:1},{id:'d2',name:'Poster / Flyer',price:'From Rs.800',desc:'Eye-catching posters that sell your product.',badge:'',order:2},{id:'d3',name:'Social Media Post',price:'From Rs.500',desc:'Daily posts, stories and ads for Facebook / Instagram.',badge:'',order:3},{id:'d4',name:'Business Card',price
