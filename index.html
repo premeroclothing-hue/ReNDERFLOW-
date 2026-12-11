@@ -13,6 +13,16 @@ html{scroll-behavior:smooth}
 body.dark{--bg:#0f172a;--text:#f8fafc;--muted:#cbd5e1;--card:rgba(30,41,59,0.45);--border:rgba(255,255,255,0.25);--header:rgba(15,23,42,0.45);--overlay:rgba(15,23,42,0.35);--green:#1ed760;--cta-bg:rgba(0,0,0,0.45)}
 body{color:var(--text);line-height:1.6;background:var(--bg) url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600') no-repeat center center fixed;background-size:cover;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;background:var(--overlay);z-index:-1}
+/* WELCOME OVERLAY */
+#welcomeOverlay{position:fixed;inset:0;z-index:20000;background:linear-gradient(180deg,#052e16 0%,#04120a 60%,#010805 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;cursor:pointer}
+#welcomeOverlay.hide{display:none}
+.welcome-tree{font-size:64px;animation:wFloat 2s ease-in-out infinite}
+@keyframes wFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.05)}}
+.welcome-title{color:#fff;font-size:30px;font-weight:900;margin:12px 0 6px;letter-spacing:1px}
+.welcome-sub{color:rgba(255,255,255,0.8);font-size:15px}
+.welcome-btn{margin-top:24px;background:#fff;color:#000;padding:15px 36px;border-radius:99px;font-weight:900;font-size:17px;box-shadow:0 12px 30px rgba(0,0,0,0.5);animation:wPulse 1.6s infinite}
+@keyframes wPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.welcome-note{color:rgba(255,255,255,0.6);font-size:12px;margin-top:14px;line-height:1.6}
 .liquid{position:fixed;inset:0;z-index:-1;overflow:hidden}
 .blob{position:absolute;border-radius:50%;filter:blur(70px)}
 .blob1{width:480px;height:480px;background:#1ed760;opacity:0.45;top:-120px;left:-100px;animation:f1 14s ease-in-out infinite}
@@ -125,11 +135,19 @@ footer{background:rgba(17,24,39,0.65);backdrop-filter:blur(16px);color:#d1d5db;p
 </head>
 <body>
 <audio id="xmasAudio" src="sound.mp3" preload="auto"></audio>
+<!-- TAP TO ENTER -->
+<div id="welcomeOverlay">
+  <div class="welcome-tree">🎄</div>
+  <div class="welcome-title">RENDERFLOW</div>
+  <div class="welcome-sub">Merry Christmas & Happy New Year 2027!</div>
+  <div class="welcome-btn">🔔 Tap to Enter</div>
+  <div class="welcome-note">Tap කරපු ගමන් Christmas Sound එකත් එක්ක<br>Site එක open වෙනවා</div>
+</div>
 <div class="liquid"><div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div></div>
 <canvas id="snowCanvas"></canvas>
 <button class="snow-btn" id="snowBtn" type="button">❄️ Snow: ON</button>
 <button class="sound-btn" id="soundBtn" type="button">🔔 Sound: ON</button>
-<div class="sound-hint" id="soundHint">Tap anywhere for Christmas Sound 🔔</div>
+<div class="sound-hint" id="soundHint">Tap to Enter කරපු ගමන් Sound ඇහෙනවා 🔔</div>
 <div class="xmas-banner" id="bannerText"><b>Merry Christmas and Happy New Year 2027!</b></div>
 <div class="lights"><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span></div>
 <header><div class="container header-inner">
@@ -153,132 +171,56 @@ footer{background:rgba(17,24,39,0.65);backdrop-filter:blur(16px);color:#d1d5db;p
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-// ============ 1. THEME - FIXED ============
+// 1. THEME
 (function(){
-  var btn=document.getElementById('themeBtn');
-  var knob=document.getElementById('themeKnob');
-  function applyTheme(){
-    var saved='light';
-    try{ saved=localStorage.getItem('rf_theme')||'light'; }catch(e){}
-    if(saved==='dark'){ document.body.classList.add('dark'); knob.innerText='🌙'; }
-    else { document.body.classList.remove('dark'); knob.innerText='☀️'; }
-  }
+  var btn=document.getElementById('themeBtn'); var knob=document.getElementById('themeKnob');
+  function applyTheme(){ var saved='light'; try{ saved=localStorage.getItem('rf_theme')||'light'; }catch(e){} if(saved==='dark'){ document.body.classList.add('dark'); knob.innerText='🌙'; } else { document.body.classList.remove('dark'); knob.innerText='☀️'; } }
   applyTheme();
-  btn.addEventListener('click', function(e){
-    e.preventDefault(); e.stopPropagation();
-    var isDark=document.body.classList.contains('dark');
-    try{ localStorage.setItem('rf_theme', isDark?'light':'dark'); }catch(e){}
-    applyTheme();
-    console.log('Theme changed to: '+(isDark?'light':'dark'));
-  });
+  btn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); var isDark=document.body.classList.contains('dark'); try{ localStorage.setItem('rf_theme', isDark?'light':'dark'); }catch(e){} applyTheme(); });
 })();
-// ============ 2. GIFT ============
+// 2. GIFT
 (function(){
   var giftData={XMAS10:"10% OFF - Success!",XMASFREE:"FREE 1 Social Post - Success!",XMAS200:"Rs.200 OFF - Success!",XMAS25:"25% OFF on Christmas Poster - Success!"};
-  window._giftData=giftData;
-  document.getElementById('giftBtn').addEventListener('click', function(){
-    var code=document.getElementById('giftInput').value.trim().toUpperCase();
-    var msg=document.getElementById('giftMsg');
-    if(!code){msg.className='gift-bad';msg.innerText='Please enter a code first!';return;}
-    if(giftData[code]){msg.className='gift-ok';msg.innerText=giftData[code];}
-    else {msg.className='gift-bad';msg.innerText='Wrong code!';}
-  });
+  document.getElementById('giftBtn').addEventListener('click', function(){ var code=document.getElementById('giftInput').value.trim().toUpperCase(); var msg=document.getElementById('giftMsg'); if(!code){msg.className='gift-bad';msg.innerText='Please enter a code first!';return;} if(giftData[code]){msg.className='gift-ok';msg.innerText=giftData[code];} else {msg.className='gift-bad';msg.innerText='Wrong code!';} });
 })();
-// ============ 3. SITE DATA ============
+// 3. SITE DATA
 function defaultSite(){return{hero1:"Your Idea.",hero2:"We Render It Beautifully.",banner:"Merry Christmas and Happy New Year 2027! | Christmas Offer - Up to 25% OFF | Use Code: XMAS10",wa1:"94715375553",wa2:"94775979930",gifts:"XMAS10, XMAS200, XMAS25, XMASFREE",designs:[{id:'d1',name:'Logo Design',price:'From Rs.1,500',desc:'Clean, professional, memorable logos for your brand.',badge:'',order:1},{id:'d2',name:'Poster / Flyer',price:'From Rs.800',desc:'Eye-catching posters that sell your product.',badge:'',order:2},{id:'d3',name:'Social Media Post',price:'From Rs.500',desc:'Daily posts, stories and ads for Facebook / Instagram.',badge:'',order:3},{id:'d4',name:'Business Card',price:'From Rs.1,000',desc:'Premium business cards that make you look pro.',badge:'',order:4},{id:'d5',name:'Christmas Poster',price:'From Rs.600',desc:'Festive posters for Christmas and New Year season.',badge:'CHRISTMAS SPECIAL',order:5},{id:'d6',name:'Custom Design',price:'Anything you imagine - just tell us!',badge:'',order:6}],pricing:[{id:'p1',name:'Single Design',price:'Rs.800',old:'',desc:'1 Design + 2 Revisions + 24H Delivery',order:1},{id:'p2',name:'Business Pack',price:'Rs.1,999',old:'Rs.2,500',desc:'Most Popular - Logo + Poster + Social Post',order:2},{id:'p3',name:'Monthly Plan',price:'Rs.8,000/mo',old:'',desc:'Unlimited designs for your business',order:3}]};}
-function renderSite(s){
-  try{
-    document.getElementById('hero1').innerText=s.hero1; document.getElementById('hero2').innerText=s.hero2;
-    document.getElementById('bannerText').innerHTML='<b>'+s.banner+'</b>';
-    document.getElementById('waHeader').href='https://wa.me/'+s.wa2;
-    var wa1Fmt='0'+s.wa1.substring(2); var wa2Fmt='0'+s.wa2.substring(2);
-    document.getElementById('waText').innerText=wa1Fmt+' / '+wa2Fmt;
-    document.getElementById('waFooter').innerHTML='<a href="https://wa.me/'+s.wa1+'">'+wa1Fmt+'</a> | <a href="https://wa.me/'+s.wa2+'">'+wa2Fmt+'</a>';
-    var ds=[].concat(s.designs||[]).sort(function(a,b){return (a.order||0)-(b.order||0);});
-    document.getElementById('designGrid').innerHTML=ds.map(function(d){ return '<div class="card '+(d.badge?'xmas':'')+'"><h3>'+d.name+'</h3><p>'+d.desc+'</p><span class="price">'+d.price+'</span></div>'; }).join('');
-    var ps=[].concat(s.pricing||[]).sort(function(a,b){return (a.order||0)-(b.order||0);});
-    document.getElementById('pricingGrid').innerHTML=ps.map(function(p){ return '<div class="card"><h3>'+p.name+' - '+(p.old?'<s>'+p.old+'</s> ':'')+p.price+'</h3><p>'+p.desc+'</p></div>'; }).join('');
-    var gl=(s.gifts||'').split(',').map(function(x){return x.trim();}).filter(Boolean);
-    if(gl.length){ document.getElementById('giftListText').innerText='Codes: '+gl.join(' • '); }
-  }catch(e){ console.log('render error',e); }
-}
-(function(){
-  var local=null; try{ local=JSON.parse(localStorage.getItem('rf_site_data')||'null'); }catch(e){}
-  if(local) renderSite(local); else renderSite(defaultSite());
-  try{
-    var cfg={apiKey:"AIzaSyCvWm00k4DJedp6BF7CMrq-bEike94Y0w",authDomain:"renderflow-c9879.firebaseapp.com",projectId:"renderflow-c9879",storageBucket:"renderflow-c9879.firebasestorage.app",messagingSenderId:"904377594976",appId:"1:904377594976:web:8221ce407fcd78c565bf05"};
-    if(!firebase.apps.length) firebase.initializeApp(cfg);
-    var db=firebase.firestore();
-    db.collection('site').doc('main').onSnapshot(function(d){ if(d.exists){ var s=d.data(); try{ localStorage.setItem('rf_site_data', JSON.stringify(s)); }catch(e){} renderSite(s); } });
-  }catch(e){ console.log('Firebase error - using local data',e); }
-})();
-// ============ 4. SNOW - FIXED ============
-(function(){
-  var canvas=document.getElementById('snowCanvas');
-  var ctx=canvas.getContext('2d');
-  var btn=document.getElementById('snowBtn');
-  var W=0,H=0,flakes=[],snowOn=true;
-  function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
-  window.addEventListener('resize', resize); resize();
-  for(var i=0;i<120;i++){ flakes.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*3+1,s:Math.random()*1.2+0.5,a:Math.random()*6.28,sp:0.02,gold:Math.random()<0.12,alpha:0.7}); }
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    if(snowOn){
-      for(var i=0;i<flakes.length;i++){
-        var p=flakes[i]; p.a+=p.sp; p.x+=Math.sin(p.a)*0.6; p.y+=p.s;
-        ctx.globalAlpha=p.alpha; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29);
-        ctx.fillStyle=p.gold?'#ffd700':'#ffffff'; ctx.shadowColor='#ffffff'; ctx.shadowBlur=4; ctx.fill();
-        if(p.y>H+10){p.y=-10;p.x=Math.random()*W;}
-        if(p.x>W+10){p.x=-10;} if(p.x<-10){p.x=W+10;}
-      }
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-  btn.addEventListener('click', function(e){
-    e.preventDefault(); e.stopPropagation();
-    snowOn=!snowOn;
-    btn.innerText=snowOn?'❄️ Snow: ON':'❄️ Snow: OFF';
-    console.log('Snow:',snowOn);
-  });
-})();
-// ============ 5. SOUND - FIXED ============
+function renderSite(s){ try{ document.getElementById('hero1').innerText=s.hero1; document.getElementById('hero2').innerText=s.hero2; document.getElementById('bannerText').innerHTML='<b>'+s.banner+'</b>'; document.getElementById('waHeader').href='https://wa.me/'+s.wa2; var wa1Fmt='0'+s.wa1.substring(2); var wa2Fmt='0'+s.wa2.substring(2); document.getElementById('waText').innerText=wa1Fmt+' / '+wa2Fmt; document.getElementById('waFooter').innerHTML='<a href="https://wa.me/'+s.wa1+'">'+wa1Fmt+'</a> | <a href="https://wa.me/'+s.wa2+'">'+wa2Fmt+'</a>'; var ds=[].concat(s.designs||[]).sort(function(a,b){return (a.order||0)-(b.order||0);}); document.getElementById('designGrid').innerHTML=ds.map(function(d){ return '<div class="card '+(d.badge?'xmas':'')+'"><h3>'+d.name+'</h3><p>'+d.desc+'</p><span class="price">'+d.price+'</span></div>'; }).join(''); var ps=[].concat(s.pricing||[]).sort(function(a,b){return (a.order||0)-(b.order||0);}); document.getElementById('pricingGrid').innerHTML=ps.map(function(p){ return '<div class="card"><h3>'+p.name+' - '+(p.old?'<s>'+p.old+'</s> ':'')+p.price+'</h3><p>'+p.desc+'</p></div>'; }).join(''); var gl=(s.gifts||'').split(',').map(function(x){return x.trim();}).filter(Boolean); if(gl.length){ document.getElementById('giftListText').innerText='Codes: '+gl.join(' • '); } }catch(e){} }
+(function(){ var local=null; try{ local=JSON.parse(localStorage.getItem('rf_site_data')||'null'); }catch(e){} if(local) renderSite(local); else renderSite(defaultSite()); try{ var cfg={apiKey:"AIzaSyCvWm00k4DJedp6BF7CMrq-bEike94Y0w",authDomain:"renderflow-c9879.firebaseapp.com",projectId:"renderflow-c9879",storageBucket:"renderflow-c9879.firebasestorage.app",messagingSenderId:"904377594976",appId:"1:904377594976:web:8221ce407fcd78c565bf05"}; if(!firebase.apps.length) firebase.initializeApp(cfg); var db=firebase.firestore(); db.collection('site').doc('main').onSnapshot(function(d){ if(d.exists){ var s=d.data(); try{ localStorage.setItem('rf_site_data', JSON.stringify(s)); }catch(e){} renderSite(s); } }); }catch(e){} })();
+// 4. SNOW
+(function(){ var canvas=document.getElementById('snowCanvas'); var ctx=canvas.getContext('2d'); var btn=document.getElementById('snowBtn'); var W=0,H=0,flakes=[],snowOn=true; function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; } window.addEventListener('resize', resize); resize(); for(var i=0;i<120;i++){ flakes.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*3+1,s:Math.random()*1.2+0.5,a:Math.random()*6.28,sp:0.02,gold:Math.random()<0.12,alpha:0.7}); } function draw(){ ctx.clearRect(0,0,W,H); if(snowOn){ for(var i=0;i<flakes.length;i++){ var p=flakes[i]; p.a+=p.sp; p.x+=Math.sin(p.a)*0.6; p.y+=p.s; ctx.globalAlpha=p.alpha; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.29); ctx.fillStyle=p.gold?'#ffd700':'#ffffff'; ctx.shadowColor='#ffffff'; ctx.shadowBlur=4; ctx.fill(); if(p.y>H+10){p.y=-10;p.x=Math.random()*W;} if(p.x>W+10){p.x=-10;} if(p.x<-10){p.x=W+10;} } } requestAnimationFrame(draw); } draw(); btn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); snowOn=!snowOn; btn.innerText=snowOn?'❄️ Snow: ON':'❄️ Snow: OFF'; }); })();
+// 5. SOUND - TAP TO ENTER
 (function(){
   var audio=document.getElementById('xmasAudio');
   var btn=document.getElementById('soundBtn');
   var hint=document.getElementById('soundHint');
-  var xmasOn=true;
-  var soundPlayed=false;
-  function updateBtn(){
-    if(xmasOn){ btn.innerText='🔔 Sound: ON'; btn.classList.remove('off'); }
-    else { btn.innerText='🔔 Sound: OFF'; btn.classList.add('off'); }
-  }
+  var overlay=document.getElementById('welcomeOverlay');
+  var xmasOn=true; var soundPlayed=false;
+  function updateBtn(){ if(xmasOn){ btn.innerText='🔔 Sound: ON'; btn.classList.remove('off'); } else { btn.innerText='🔔 Sound: OFF'; btn.classList.add('off'); } }
   function tryPlay(){
     if(!xmasOn || soundPlayed) return;
     audio.volume=0.6;
     var p=audio.play();
-    if(p){ p.then(function(){ soundPlayed=true; hint.innerText='Christmas Sound Playing 🔔'; setTimeout(function(){hint.classList.add('hide');},3000); }).catch(function(){ hint.innerText='Tap anywhere for Christmas Sound 🔔'; }); }
+    if(p){ p.then(function(){ soundPlayed=true; hint.innerText='Christmas Sound Playing 🔔'; setTimeout(function(){hint.classList.add('hide');},3000); }).catch(function(){ hint.innerText='Tap anywhere for Sound 🔔'; }); }
   }
   btn.addEventListener('click', function(e){
     e.preventDefault(); e.stopPropagation();
     xmasOn=!xmasOn; updateBtn();
-    if(xmasOn){
-      if(soundPlayed){ soundPlayed=false; audio.currentTime=0; tryPlay(); }
-      else { tryPlay(); }
-    } else {
-      try{ audio.pause(); audio.currentTime=0; }catch(err){}
-      hint.classList.add('hide');
-    }
-    console.log('Sound:',xmasOn);
+    if(xmasOn){ if(soundPlayed){ soundPlayed=false; audio.currentTime=0; tryPlay(); } else { tryPlay(); } }
+    else { try{ audio.pause(); audio.currentTime=0; }catch(err){} hint.classList.add('hide'); }
   });
   audio.addEventListener('ended', function(){ btn.innerText='🔔 Sound: Play Again'; });
-  audio.addEventListener('error', function(){ console.log('sound.mp3 NOT FOUND - upload it'); });
-  window.addEventListener('load', function(){ setTimeout(tryPlay, 600); });
-  function firstTouch(){ tryPlay(); document.removeEventListener('pointerdown', firstTouch); document.removeEventListener('touchstart', firstTouch); }
+  audio.addEventListener('error', function(){ console.log('sound.mp3 NOT FOUND'); });
+  // TAP TO ENTER - මේ Tap එකෙන් තමයි Sound එක Auto Play වෙන්නේ
+  overlay.addEventListener('click', function(){
+    overlay.classList.add('hide');
+    tryPlay();
+  });
+  // Overlay එකෙන් පිට Touch කරත් Play වෙනවා
+  function firstTouch(){ tryPlay(); }
   document.addEventListener('pointerdown', firstTouch);
-  document.addEventListener('touchstart', firstTouch);
   updateBtn();
-  setTimeout(function(){ hint.classList.add('hide'); }, 6000);
+  setTimeout(function(){ hint.classList.add('hide'); }, 8000);
 })();
 </script>
 </body>
