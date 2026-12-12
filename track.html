@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Track Order - RENDERFLOW</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+:root{--text:#fff;--muted:#ffb3b3;--glass:rgba(30,5,5,.45);--glass-b:rgba(255,60,60,.25);--g1:#0a0000;--g2:#1a0000;--g3:#3a0000;--g4:#5c0000;--accent:#ff1e1e;--gold:#ffd700;--green:#22c55e}
+:root[data-theme="light"]{--text:#1a0000;--muted:#7a2a2a;--glass:rgba(255,255,255,.65);--glass-b:rgba(255,0,0,.15);--g1:#fff5f5;--g2:#ffe0e0;--g3:#ffc2c2;--g4:#ffebeb;--accent:#e60000}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Poppins',system-ui,sans-serif;color:var(--text);background:linear-gradient(120deg,var(--g1),var(--g2),var(--g3),var(--g4));background-size:300% 300%;animation:flow 18s ease infinite;min-height:100vh}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
+.b1{width:280px;height:280px;background:#ff1e1e;top:0;left:-100px}.b2{width:240px;height:240px;background:#ff4d4d;top:50%;right:-100px}.b3{width:220px;height:220px;background:#7a0000;bottom:0;left:20%}
+.wrap{max-width:620px;margin:0 auto;padding:20px;position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top a{color:var(--text);text-decoration:none;font-weight:900;font-size:20px;display:flex;align-items:center;gap:8px}
+.logo-icon{width:34px;height:34px;background:var(--accent);border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}
+.top a span{color:var(--accent)}
+.theme-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-b);background:var(--glass);color:var(--text);cursor:pointer;font-size:18px;display:grid;place-items:center}
+.card{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(16px);border-radius:24px;padding:24px;margin-top:18px;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+h1{font-size:26px;margin:6px 0}.muted{color:var(--muted);font-size:14px}
+input{width:100%;padding:16px 20px;border-radius:99px;border:1px solid var(--glass-b);background:var(--glass);color:var(--text);font-size:18px;font-weight:800;text-align:center;outline:none;letter-spacing:2px;text-transform:uppercase;margin:14px 0}
+input::placeholder{letter-spacing:1px;font-weight:600}
+button{width:100%;padding:14px;border:none;border-radius:99px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+button:hover{opacity:.9}
+button.ghost{background:transparent;border:2px solid var(--text);color:var(--text)}
+.progress{height:10px;background:rgba(128,128,128,.3);border-radius:99px;overflow:hidden;margin:16px 0}.bar{height:100%;background:linear-gradient(90deg,#ff1e1e,#ffd700);width:0%;transition:.6s}
+.steps{display:flex;flex-direction:column;margin-top:10px}
+.step{display:flex;gap:12px;align-items:flex-start;position:relative;padding-bottom:18px}.step:last-child{padding-bottom:0}
+.dot{width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(128,128,128,.3);display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.dot svg{width:16px;height:16px;fill:#fff}
+.step.done .dot{background:var(--green)}.step.active .dot{background:var(--gold);color:#000;box-shadow:0 0 0 4px rgba(255,215,0,.25)}
+.step b{display:block;font-size:14px}.step small{color:var(--muted);font-size:12px}
+.badge{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--accent);color:#fff;font-size:12px;font-weight:800}
+.badge.green{background:var(--green)}.badge.gold{background:var(--gold);color:#000}.badge.red{background:#ef4444}.badge.blue{background:#3b82f6}.badge.purple{background:#a855f7}
+.detail{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--glass-b);font-size:14px}.detail:last-child{border:0}.detail span:last-child{font-weight:700;text-align:right}
+.preview{width:100%;border-radius:16px;margin-top:12px;display:none}
+#msg{text-align:center;font-weight:700;margin-top:12px;min-height:20px}
+a.wa{display:block;text-align:center;margin-top:14px;background:#25D366;color:#fff;padding:13px;border-radius:99px;font-weight:800;text-decoration:none}
+a.back{display:block;text-align:center;margin-top:12px;color:var(--muted);font-size:13px;text-decoration:none;font-weight:600}
+.demo{margin-top:12px;text-align:center;font-size:12px;color:var(--muted)}
+.demo b{color:var(--text);cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+<div class="top"><a href="index.html"><span class="logo-icon">R</span>RENDER<span>FLOW</span></a><button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀</button></div>
+
+<div class="card">
+<h1>Track Your Order</h1>
+<p class="muted">Tracking Code eka gahanna - Ex: RF-2481</p>
+<input id="code" placeholder="RF-XXXX" maxlength="10" onkeydown="if(event.key==='Enter')track()">
+<button onclick="track()">Track Order</button>
+<div id="msg"></div>
+<p class="demo">Demo balanna: <b onclick="demoTrack()">RF-2481</b> click karanna</p>
+</div>
+
+<div id="result" style="display:none">
+<div class="card">
+<span class="badge" id="rStatus">Pending</span>
+<h2 id="rName" style="margin:12px 0 4px">Logo Design</h2>
+<p class="muted" id="rCode" style="margin:0">RF-2481</p>
+<div class="progress"><div class="bar" id="rBar"></div></div>
+<p style="font-size:13px;text-align:center;margin:0"><span id="rPct">20%</span> Complete - Delivery: <b id="rDate">-</b></p>
+<div class="steps" id="steps"></div>
+<img id="rPreview" class="preview" alt="Design Preview">
+<a class="wa" href="https://wa.me/94715375553" target="_blank">Chat on WhatsApp</a>
+<button class="ghost" style="margin-top:12px" onclick="trackAgain()">Track Another Order</button>
+</div>
+
+<div class="card"><h3 style="margin:0 0 8px">Order Details</h3>
+<div class="detail"><span>Customer</span><span id="dName">-</span></div>
+<div class="detail"><span>Design Type</span><span id="dType">-</span></div>
+<div class="detail"><span>Phone</span><span id="dPhone">-</span></div>
+<div class="detail"><span>Price / Budget</span><span id="dPrice">-</span></div>
+<div class="detail"><span>Delivery Date</span><span id="dDate">-</span></div>
+<div class="detail"><span>Business</span><span id="dBusiness">-</span></div>
+<div class="detail"><span>Note</span><span id="dNote">-</span></div>
+</div>
+</div>
+
+<a class="back" href="index.html">Back to Main Site</a>
+<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:16px">RENDERFLOW © 2026 - 2027 | WhatsApp: 071 53 75 553</p>
+</div>
+
+<script>
+const firebaseConfig={apiKey:"AIzaSyCvWm00k4DJedp6BF7CMrq-bEike94Y0w",authDomain:"renderflow-c9879.firebaseapp.com",projectId:"renderflow-c9879",storageBucket:"renderflow-c9879.firebasestorage.app",messagingSenderId:"904377594976",appId:"1:904377594976:web:8221ce407fcd78c565bf05",measurementId:"G-2T4D4GF47N"};
+try{firebase.initializeApp(firebaseConfig);}catch(e){}
+var db=null; try{db=firebase.firestore();}catch(e){}
+
+// Admin eke Status -> Track Page eke Step
+var STEPS=[
+  {k:'Pending', t:'Order Received', d:'Order eka confirm wela'},
+  {k:'Accepted', t:'Accepted', d:'Order eka accept kala, design patan gannawa'},
+  {k:'Working', t:'Designing', d:'Design eka hadanawa'},
+  {k:'Done', t:'Ready / Delivered', d:'Design eka ready, download karanna puluwan'},
+];
+var PCT={Pending:20, Accepted:50, Working:75, Done:100, Rejected:0};
+var BADGE={Pending:'', Accepted:'blue', Working:'purple', Done:'green', Rejected:'red'};
+
+function toggleTheme(){
+  var r=document.documentElement;
+  var cur=r.getAttribute('data-theme')||'dark';
+  var n=cur==='dark'?'light':'dark';
+  r.setAttribute('data-theme',n);
+  localStorage.setItem('rf_theme',n);
+  document.getElementById('themeBtn').innerText = n==='dark' ? '☀' : '🌙';
+}
+(function(){
+  var s=localStorage.getItem('rf_theme')||'dark';
+  document.documentElement.setAttribute('data-theme',s);
+  document.getElementById('themeBtn').innerText = s==='dark' ? '☀' : '🌙';
+  var p=new URLSearchParams(location.search);
+  if(p.get('code')){
+    document.getElementById('code').value=p.get('code').toUpperCase();
+    track();
+  }
+})();
+
+function demoTrack(){
+  document.getElementById('code').value='RF-2481';
+  showDemo();
+}
+
+function showDemo(){
+  document.getElementById('msg').innerText='';
+  document.getElementById('result').style.display='block';
+  document.getElementById('rStatus').innerText='Working';
+  document.getElementById('rStatus').className='badge purple';
+  document.getElementById('rName').innerText='Logo Design - Demo';
+  document.getElementById('rCode').innerText='RF-2481 (Demo)';
+  document.getElementById('rBar').style.width='75%';
+  document.getElementById('rPct').innerText='75%';
+  document.getElementById('rDate').innerText='Dec 14, 2026';
+  document.getElementById('dName').innerText='Demo Customer';
+  document.getElementById('dType').innerText='Logo Design';
+  document.getElementById('dPhone').innerText='071 XXX XXXX';
+  document.getElementById('dPrice').innerText='Rs.1,500';
+  document.getElementById('dDate').innerText='Dec 14, 2026';
+  document.getElementById('dBusiness').innerText='Demo Cafe';
+  document.getElementById('dNote').innerText='Red colour, Modern style';
+  renderSteps('Working');
+  document.getElementById('rPreview').style.display='none';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+
+function renderSteps(currentStatus){
+  var curIdx=STEPS.findIndex(s=>s.k===currentStatus);
+  if(currentStatus==='Rejected'){
+    document.getElementById('steps').innerHTML='<div class="step active"><div class="dot">!</div><div><b>Rejected</b><small>Order eka reject wela - WhatsApp karanna</small></div></div>';
+    return;
+  }
+  if(curIdx===-1) curIdx=0;
+  document.getElementById('steps').innerHTML=STEPS.map(function(s,i){
+    var cls=i<curIdx?'done':(i===curIdx?'active':'');
+    var icon=i<curIdx?'<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>':(i===curIdx?'•':(i+1));
+    return '<div class="step '+cls+'"><div class="dot">'+icon+'</div><div><b>'+s.t+'</b><small>'+s.d+'</small></div></div>';
+  }).join('');
+}
+
+function trackAgain(){
+  document.getElementById('result').style.display='none';
+  document.getElementById('code').value='';
+  document.getElementById('code').focus();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function track(){
+  var code=document.getElementById('code').value.trim().toUpperCase();
+  if(!code){ document.getElementById('msg').innerText='Code eka gahanna - Ex: RF-2481'; return; }
+  if(code==='RF-2481' && !db){ showDemo(); return; }
+  document.getElementById('msg').innerText='Searching...';
+  document.getElementById('result').style.display='none';
+  if(!db){ document.getElementById('msg').innerText='Firebase connect wela na - Refresh karala ayeth try karanna'; return; }
+
+  db.collection('orders').where('code','==',code).limit(1).get().then(function(snap){
+    if(snap.empty){
+      document.getElementById('msg').innerText='Code eka hari na - Check karala ayeth gahanna';
+      document.getElementById('result').style.display='none';
+      return;
+    }
+    var d=snap.docs[0].data();
+    var st=d.status||'Pending';
+    document.getElementById('msg').innerText='';
+    document.getElementById('result').style.display='block';
+    var badge=document.getElementById('rStatus');
+    badge.innerText=st;
+    badge.className='badge '+(BADGE[st]||'');
+    document.getElementById('rName').innerText=d.designs||d.title||'Design Order';
+    document.getElementById('rCode').innerText=code;
+    var pct=PCT[st]!==undefined?PCT[st]:20;
+    document.getElementById('rBar').style.width=pct+'%';
+    document.getElementById('rPct').innerText=pct+'%';
+    document.getElementById('rDate').innerText=d.date||d.deliveryDate||'-';
+    document.getElementById('dName').innerText=d.name||d.customer||'-';
+    document.getElementById('dType').innerText=d.designs||d.designType||'-';
+    document.getElementById('dPhone').innerText=d.phone||'-';
+    document.getElementById('dPrice').innerText=d.budget||d.price||'-';
+    document.getElementById('dDate').innerText=d.date||d.deliveryDate||'-';
+    document.getElementById('dBusiness').innerText=d.business||'-';
+    document.getElementById('dNote').innerText=d.details||d.note||'-';
+    renderSteps(st);
+    var img=document.getElementById('rPreview');
+    if(d.preview){ img.src=d.preview; img.style.display='block'; } else { img.style.display='none'; }
+    document.getElementById('result').scrollIntoView({behavior:'smooth'});
+  }).catch(function(e){
+    document.getElementById('msg').innerText='Error: '+e.message;
+  });
+}
+</script>
+</body>
+</html>
