@@ -22,8 +22,6 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .blob3{width:460px;height:460px;background:#2563eb;opacity:0.35;bottom:-140px;left:35%;animation:f1 19s ease-in-out infinite reverse}
 @keyframes f1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,40px) scale(1.18)}}
 @keyframes f2{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-40px,-30px) scale(0.95)}}
-
-/* ===== SPLASH ===== */
 #splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#0f172a,#052e16 55%,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity 0.6s, visibility 0.6s}
 #splash.hide{opacity:0;visibility:hidden}
 .splash-logo{font-size:32px;font-weight:900;color:#fff;letter-spacing:1px;animation:logoPop 0.7s cubic-bezier(0.34,1.56,0.64,1) both}
@@ -38,8 +36,6 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .splash-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd700,#1ed760);border-radius:99px;animation:load 1.4s ease forwards}
 @keyframes load{to{width:100%}}
 .splash-text{color:rgba(255,255,255,0.5);font-size:12px;animation:fadeUp 0.7s 0.3s ease both}
-
-/* ===== LOGIN ===== */
 #loginBox{animation:loginIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both}
 @keyframes loginIn{from{transform:translateY(30px) scale(0.95);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 #loginBox.shake{animation:shake 0.5s ease}
@@ -54,14 +50,12 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .pass-wrap input{padding-right:48px}
 .pass-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;background:rgba(0,0,0,0.06);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pass-eye svg{width:18px;height:18px;stroke:var(--muted)}
-.login-btn-loading{opacity:0.7;pointer-events:none}
 .spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block}
 @keyframes spin{to{transform:rotate(360deg)}}
 .success-tick{width:56px;height:56px;border-radius:50%;background:#22c55e;display:none;align-items:center;justify-content:center;margin:0 auto 10px;animation:tickPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both}
 .success-tick.show{display:flex}
 .success-tick svg{width:28px;height:28px;stroke:#fff;stroke-width:3}
 @keyframes tickPop{from{transform:scale(0)}to{transform:scale(1)}}
-
 .glass{background:var(--card);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--border);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.6)}
 .wrap{max-width:820px;margin:0 auto;position:relative;z-index:2}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 20px;margin-bottom:16px;animation:drop 0.5s ease}
@@ -116,8 +110,6 @@ label{font-size:12px;font-weight:800}
 </style>
 </head>
 <body>
-
-<!-- SPLASH -->
 <div id="splash">
   <div class="splash-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
   <div class="splash-logo">RENDERFLOW <span>• ADMIN</span></div>
@@ -125,12 +117,9 @@ label{font-size:12px;font-weight:800}
   <div class="splash-bar"><i></i></div>
   <div class="splash-text" id="splashText">Loading Dashboard...</div>
 </div>
-
 <div class="liquid"><div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div></div>
 <div class="wrap">
 <div class="glass topbar"><div class="logo">RENDERFLOW <span>• Admin</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="theme-btn" onclick="toggleTheme()"><span class="theme-knob" id="themeKnob">◐</span></button><a href="index.html"><button class="btn btn-dark">View Main Site</button></a><button class="btn btn-red" onclick="adminLogout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button></div></div>
-
-<!-- LOGIN -->
 <div class="glass panel" id="loginBox" style="text-align:center">
   <div class="success-tick" id="successTick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
   <div class="login-icon-wrap" id="loginIcon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
@@ -138,21 +127,19 @@ label{font-size:12px;font-weight:800}
   <p style="color:var(--muted);font-size:13px">Designs, Prices, Customers, Orders - ඔක්කොම මෙතනින්</p>
   <div style="text-align:left;margin-top:16px"><label>Admin Password</label>
   <div class="pass-wrap">
-    <input id="adminPass" type="password" placeholder="Enter password" style="text-align:center" onkeydown="if(event.key==='Enter') checkAdmin()">
-    <button class="pass-eye" type="button" onclick="togglePass()"><svg id="eyeIcon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <input id="adminPass" type="password" placeholder="Enter password" style="text-align:center" onkeydown="if(event.key==='Enter') checkAdmin()" autocomplete="off">
+    <button class="pass-eye" type="button" onclick="togglePass()"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
   </div>
   <button class="btn btn-green btn-block" id="loginBtn" onclick="checkAdmin()"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="loginBtnText">Unlock Dashboard</span></button>
   <div class="msg bad" id="loginMsg"></div>
   <p style="font-size:11px;color:var(--muted);text-align:center">Default: <b>admin123</b> - Password එක මාරු කරන්න Code එකේ ADMIN_PASS එක මාරු කරන්න</p>
 </div>
-
 <div id="dashBox" style="display:none">
 <div class="glass panel">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h1 style="font-size:22px;font-weight:900">Welcome back, Sasanka</h1><p style="color:var(--muted);font-size:13px" id="lastSync">Last sync: -</p></div><button class="btn btn-blue" id="refreshBtn" onclick="loadAll()"><svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Refresh</button></div>
 <div class="stats"><div class="stat" onclick="showTab('designs')"><b id="statDesigns">0</b><span>DESIGNS</span></div><div class="stat" onclick="showTab('pricing')"><b id="statPricing">0</b><span>PRICING</span></div><div class="stat" onclick="showTab('cust')"><b id="statCustomers">0</b><span>CUSTOMERS</span></div><div class="stat" onclick="showTab('ord')"><b id="statOrders">0</b><span>ORDERS</span></div></div>
 <div class="tabs"><button id="tabDesigns" class="active" onclick="showTab('designs')">Designs</button><button id="tabPricing" onclick="showTab('pricing')">Pricing</button><button id="tabCust" onclick="showTab('cust')">Customers</button><button id="tabOrd" onclick="showTab('ord')">Orders</button><button id="tabSettings" onclick="showTab('settings')">Settings</button></div>
-
 <div id="panelDesigns">
 <h2 style="font-size:18px;font-weight:900">Add / Edit Design</h2>
 <div class="form-grid"><div><label>Design Name *</label><input id="dName" placeholder="Ex: Logo Design"></div><div><label>Price Text *</label><input id="dPrice" placeholder="Ex: From Rs.1,500"></div><div class="full"><label>Description</label><textarea id="dDesc" rows="2" placeholder="Ex: Clean, professional logos..."></textarea></div><div><label>Badge (Optional)</label><input id="dBadge" placeholder="Ex: CHRISTMAS SPECIAL - නැත්නම් හිස් තියන්න"></div><div><label>Sort Order</label><input id="dOrder" type="number" value="1"></div></div>
@@ -161,7 +148,6 @@ label{font-size:12px;font-weight:800}
 <div class="msg" id="dMsg"></div>
 <div style="margin-top:16px"><h2 style="font-size:16px;font-weight:900">Your Designs - Main Site එකේ පේන විදිහ</h2><div id="designList"></div></div>
 </div>
-
 <div id="panelPricing" style="display:none">
 <h2 style="font-size:18px;font-weight:900">Add / Edit Pricing Plan</h2>
 <div class="form-grid"><div><label>Plan Name *</label><input id="pName" placeholder="Ex: Business Pack"></div><div><label>Price *</label><input id="pPrice" placeholder="Ex: Rs.1,999"></div><div><label>Old Price (Optional - Strikethrough)</label><input id="pOld" placeholder="Ex: Rs.2,500 - නැත්නම් හිස්"></div><div><label>Sort Order</label><input id="pOrder" type="number" value="1"></div><div class="full"><label>Description</label><textarea id="pDesc" rows="2" placeholder="Ex: Logo + Poster + Social Post"></textarea></div></div>
@@ -170,10 +156,8 @@ label{font-size:12px;font-weight:800}
 <div class="msg" id="pMsg"></div>
 <div style="margin-top:16px"><h2 style="font-size:16px;font-weight:900">Your Pricing Plans</h2><div id="pricingList"></div></div>
 </div>
-
-<div id="panelCust" style="display:none"><input placeholder="Search customer..." oninput="renderCustOrd()" id="custSearch"><div id="custList"></div><p id="custEmpty" style="text-align:center;color:var(--muted);font-size:13px"></p></div>
-<div id="panelOrd" style="display:none"><input placeholder="Search order..." oninput="renderCustOrd()" id="ordSearch"><div id="ordList"></div><p id="ordEmpty" style="text-align:center;color:var(--muted);font-size:13px"></p></div>
-
+<div id="panelCust" style="display:none"><input placeholder="Search customer..." oninput="renderCustOrd()" id="custSearch"><div id="custList"></div></div>
+<div id="panelOrd" style="display:none"><input placeholder="Search order..." oninput="renderCustOrd()" id="ordSearch"><div id="ordList"></div></div>
 <div id="panelSettings" style="display:none">
 <h2 style="font-size:18px;font-weight:900">Main Site Settings</h2>
 <label>Hero Title Line 1</label><input id="sHero1" placeholder="Your Idea.">
@@ -189,7 +173,6 @@ label{font-size:12px;font-weight:800}
 </div>
 </div>
 </div>
-
 <script>
 const firebaseConfig={apiKey:"AIzaSyCvWm00k4DJedp6BF7CMrq-bEike94Y0w",authDomain:"renderflow-c9879.firebaseapp.com",projectId:"renderflow-c9879",storageBucket:"renderflow-c9879.firebasestorage.app",messagingSenderId:"904377594976",appId:"1:904377594976:web:8221ce407fcd78c565bf05",measurementId:"G-2T4D4GF47N"};
 try{firebase.initializeApp(firebaseConfig);}catch(e){}
@@ -197,10 +180,17 @@ var db=null; try{db=firebase.firestore();}catch(e){}
 function applyTheme(){var t=localStorage.getItem('rf_theme')||'light'; if(t==='dark') document.body.classList.add('dark'); else document.body.classList.remove('dark'); var k=document.getElementById('themeKnob'); if(k) k.innerText=t==='dark'?'●':'◐';}
 function toggleTheme(){var cur=document.body.classList.contains('dark')?'dark':'light'; localStorage.setItem('rf_theme',cur==='dark'?'light':'dark'); applyTheme();}
 applyTheme();
-var ADMIN_PASS=localStorage.getItem('rf_admin_pass')||'admin123';
+var ADMIN_PASS='admin123'; // මේක මාරු කරන්න - ඔයාගේ Password එක
 var tab='designs'; var customers=[], orders=[];
 
-// ===== SPLASH + LOGIN ANIMATION =====
+// ===== FIX: Link Open කරද්දී හැම පාරම Password - Auto Login නෑ =====
+// පරණ Login එක Clear කරන්න - එක පාරක් විතරක්
+localStorage.removeItem('rf_admin_ok');
+localStorage.removeItem('rf_admin');
+// Page එක Open වෙනකොට හැම පාරම Login එකම පෙන්නන්න
+document.getElementById('loginBox').style.display='block';
+document.getElementById('dashBox').style.display='none';
+
 var splashTexts=["Loading Dashboard...","Checking Security...","Welcome Back, Sasanka..."];
 var splashIdx=0;
 var splashTimer=setInterval(function(){ splashIdx=(splashIdx+1)%splashTexts.length; var el=document.getElementById('splashText'); if(el) el.innerText=splashTexts[splashIdx]; },500);
@@ -208,18 +198,11 @@ window.addEventListener('load', function(){
   setTimeout(function(){
     clearInterval(splashTimer);
     document.getElementById('splash').classList.add('hide');
-    // Login එකට Focus
-    setTimeout(function(){ var p=document.getElementById('adminPass'); if(p) p.focus(); },400);
+    setTimeout(function(){ var p=document.getElementById('adminPass'); if(p){ p.value=''; p.focus(); } },400);
   },1600);
 });
-// Splash එක 2.5s ට වඩා වැඩි වුනොත් Auto Hide
 setTimeout(function(){ var s=document.getElementById('splash'); if(s) s.classList.add('hide'); },2600);
-
-function togglePass(){
-  var inp=document.getElementById('adminPass');
-  inp.type = inp.type==='password' ? 'text' : 'password';
-  inp.focus();
-}
+function togglePass(){ var inp=document.getElementById('adminPass'); inp.type = inp.type==='password' ? 'text' : 'password'; inp.focus(); }
 function getSite(){ try{ return JSON.parse(localStorage.getItem('rf_site_data')||'null') || defaultSite(); }catch(e){ return defaultSite(); } }
 function defaultSite(){
   return {
@@ -245,11 +228,7 @@ function checkAdmin(){
   var p=document.getElementById('adminPass').value;
   var loginBox=document.getElementById('loginBox');
   var btn=document.getElementById('loginBtn');
-  var btnText=document.getElementById('loginBtnText');
   if(p===ADMIN_PASS){
-    // Success Animation
-    btn.classList.add('login-btn-loading');
-    btnText.innerText='Unlocking...';
     btn.innerHTML='<span class="spinner"></span> <span>Unlocking...</span>';
     setTimeout(function(){
       document.getElementById('successTick').classList.add('show');
@@ -259,7 +238,7 @@ function checkAdmin(){
       setTimeout(function(){
         loginBox.classList.add('success');
         setTimeout(function(){
-          localStorage.setItem('rf_admin_ok','1');
+          // FIX: මෙතන localStorage එකේ Save කරන්නේ නෑ - Refresh කරාම ආයෙත් Password අහනවා
           loginBox.style.display='none';
           document.getElementById('dashBox').style.display='block';
           loadAll();
@@ -267,21 +246,25 @@ function checkAdmin(){
       },700);
     },700);
   } else {
-    // Wrong - Shake Animation
     document.getElementById('loginMsg').innerText='Wrong password! Try again.';
     loginBox.classList.remove('shake');
-    void loginBox.offsetWidth; // Restart animation
+    void loginBox.offsetWidth;
     loginBox.classList.add('shake');
     document.getElementById('adminPass').value='';
     document.getElementById('adminPass').focus();
     setTimeout(function(){ loginBox.classList.remove('shake'); },600);
   }
 }
-function adminLogout(){ localStorage.removeItem('rf_admin_ok'); document.getElementById('dashBox').style.display='none'; var lb=document.getElementById('loginBox'); lb.style.display='block'; lb.classList.remove('success'); lb.classList.remove('shake'); document.getElementById('successTick').classList.remove('show'); document.getElementById('loginIcon').style.display='flex'; document.getElementById('adminPass').value=''; document.getElementById('loginMsg').innerText=''; document.getElementById('loginBtn').innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="loginBtnText">Unlock Dashboard</span>'; document.getElementById('loginBtn').classList.remove('login-btn-loading'); }
-if(localStorage.getItem('rf_admin_ok')==='1'){
-  document.getElementById('loginBox').style.display='none';
-  document.getElementById('dashBox').style.display='block';
-  setTimeout(loadAll,300);
+function adminLogout(){
+  // Logout කරපු ගමන් ආයෙත් Password Screen එකටම
+  var lb=document.getElementById('loginBox');
+  document.getElementById('dashBox').style.display='none';
+  lb.style.display='block'; lb.classList.remove('success'); lb.classList.remove('shake');
+  document.getElementById('successTick').classList.remove('show');
+  document.getElementById('loginIcon').style.display='flex';
+  document.getElementById('adminPass').value='';
+  document.getElementById('loginMsg').innerText='';
+  document.getElementById('loginBtn').innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="loginBtnText">Unlock Dashboard</span>';
 }
 function showTab(t){ tab=t; ['Designs','Pricing','Cust','Ord','Settings'].forEach(function(x){ var el=document.getElementById('tab'+x); if(el) el.classList.toggle('active', ('tab'+x).toLowerCase()==='tab'+t); }); document.getElementById('panelDesigns').style.display=t==='designs'?'block':'none'; document.getElementById('panelPricing').style.display=t==='pricing'?'block':'none'; document.getElementById('panelCust').style.display=t==='cust'?'block':'none'; document.getElementById('panelOrd').style.display=t==='ord'?'block':'none'; document.getElementById('panelSettings').style.display=t==='settings'?'block':'none'; renderAll(); }
 function loadAll(){ document.getElementById('lastSync').innerText='Last sync: '+new Date().toLocaleTimeString(); if(db){ db.collection('site').doc('main').get().then(function(d){ if(d.exists){ localStorage.setItem('rf_site_data', JSON.stringify(d.data())); } renderAll(); loadCustOrd(); }).catch(function(){ renderAll(); loadCustOrd(); }); } else { renderAll(); loadCustOrd(); } }
