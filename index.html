@@ -49,6 +49,11 @@ h2{font-size:clamp(30px,4.5vw,48px);margin:0 0 12px;font-weight:800}.sub{color:v
 .track-box{max-width:640px;margin:0 auto;text-align:center;padding:40px 28px}.track-box input{width:100%;padding:16px 20px;border-radius:99px;border:1px solid var(--glass-b);background:var(--glass);color:var(--text);font-size:18px;font-weight:800;text-align:center;outline:none;letter-spacing:2px;text-transform:uppercase;margin:16px 0}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.form-card{padding:30px}.form-card label{font-weight:700;font-size:13px;display:block;margin:14px 0 6px}.form-card input,.form-card select,.form-card textarea{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--glass-b);background:var(--glass);color:var(--text);font-size:15px;outline:none}.form-card textarea{min-height:90px;resize:vertical}
 .checks label{display:flex;gap:10px;align-items:center;font-weight:600;margin:8px 0;cursor:pointer}.checks input{width:20px;height:20px;accent-color:var(--accent)}
+.rev-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#ff1e1e,#ff4d4d);display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff;flex-shrink:0}
+.rev-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.rev-stars{font-size:16px;letter-spacing:2px}
+.rev-text{color:var(--text);font-size:15px;line-height:1.6;margin:0 0 14px}
+.rev-name{font-weight:800;font-size:15px}.rev-meta{color:var(--muted);font-size:13px}
 footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:14px}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
 .xmas-lights{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;justify-content:space-around;pointer-events:none;padding:0 10px}
@@ -82,7 +87,7 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:14px}
 
 <nav id="nav">
   <a class="logo" href="#top" id="logoEl"><span class="logo-icon">R</span>RENDER<span>FLOW</span></a>
-  <div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="track.html">Track Order</a><a href="#order">Order</a></div>
+  <div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#order">Order</a></div>
   <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀</button>
   <a class="btn" href="#order" style="padding:10px 22px;font-size:14px">Order Now</a>
 </nav>
@@ -136,7 +141,22 @@ footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:14px}
     <div class="glass form-card reveal d1"><h3 style="margin-top:0">Why RENDERFLOW?</h3><p style="color:var(--muted)">Fast: 24H Delivery<br><br>Professional: 100+ Clients<br><br>Easy: WhatsApp ekenma Order<br><br>Revisions: Hariyatama hadala denawa<br><br>Tracking: Order eke Status eka Live balanna puluwan</p><hr style="border:1px solid var(--glass-b)"><div class="row"><b>WhatsApp</b><span>071 53 75 553</span></div><div class="row"><b>WhatsApp 2</b><span>077 59 79 930</span></div><div class="row"><b>Delivery</b><span>24 Hours</span></div><div class="row"><b>Music Site</b><span><a href="music.html" style="color:var(--accent);font-weight:800">RENDERFLOW Music</a></span></div></div>
   </div>
 </section>
-<footer>RENDERFLOW © 2026 - 2027 | Graphic Design | WhatsApp: 071 53 75 553 / 077 59 79 930<br><a href="music.html" style="color:var(--accent);font-weight:700">RENDERFLOW Music</a> | <a href="track.html" style="color:var(--accent);font-weight:700">Track Order</a> | <a href="admin.html" style="color:var(--muted);font-size:12px">Admin</a></footer>
+
+<section id="reviews" style="padding-top:20px">
+  <h2 class="reveal">What Our Customers Say ❤️</h2>
+  <p class="sub reveal d1">⭐ 4.9 / 5 - 100+ Happy Clients - Real Reviews</p>
+  <div class="grid" id="reviewGrid">
+    <div class="glass card reveal"><div class="rev-top"><div class="rev-avatar">N</div><div><div class="rev-name">Nimesh K.</div><div class="rev-meta">Logo Design • Colombo</div></div></div><div class="rev-stars">⭐⭐⭐⭐⭐</div><p class="rev-text">"Logo eka super! Mage shop ekata perfect. 24H walinma labuna. Highly recommended!"</p></div>
+    <div class="glass card reveal d1"><div class="rev-top"><div class="rev-avatar" style="background:linear-gradient(135deg,#fff,#ff4d4d);color:#000">T</div><div><div class="rev-name">Tharushi F.</div><div class="rev-meta">Poster • Kandy</div></div></div><div class="rev-stars">⭐⭐⭐⭐⭐</div><p class="rev-text">"Poster eka dakala customers la godak awa. Design eka godak lassanai. Thank you RENDERFLOW!"</p></div>
+    <div class="glass card reveal d2"><div class="rev-top"><div class="rev-avatar">S</div><div><div class="rev-name">Sasanka D.</div><div class="rev-meta">Monthly Plan • Galle</div></div></div><div class="rev-stars">⭐⭐⭐⭐⭐</div><p class="rev-text">"Monthly plan eka gaththa. Harima lesi, WhatsApp ekenma okkoma karaganna puluwan. Best service!"</p></div>
+    <div class="glass card reveal"><div class="rev-top"><div class="rev-avatar" style="background:linear-gradient(135deg,#ff4d4d,#fff);color:#000">K</div><div><div class="rev-name">Kavindu P.</div><div class="rev-meta">Business Card • Moratuwa</div></div></div><div class="rev-stars">⭐⭐⭐⭐⭐</div><p class="rev-text">"Business card eka print karala balanakota premium look eka. Quality eka maru. Value for money!"</p></div>
+    <div class="glass card reveal d1"><div class="rev-top"><div class="rev-avatar">A</div><div><div class="rev-name">Anudi S.</div><div class="rev-meta">Social Post • Negombo</div></div></div><div class="rev-stars">⭐⭐⭐⭐⭐</div><p class="rev-text">"Page eke reach eka wadi una posts nisa. Designs tika godak creative. Ayeth order karanawa!"</p></div>
+    <div class="glass card reveal d2"><div class="rev-top"><div class="rev-avatar" style="background:linear-gradient(135deg,#fff,#ff1e1e);color:#000">D</div><div><div class="rev-name">Dilshan R.</div><div class="rev-meta">Branding • Colombo</div></div></div><div class="rev-stars">⭐⭐⭐⭐⭐</div><p class="rev-text">"Full branding pack eka gaththa - Logo + Menu + Posts. Okkoma hariyatama hadala dunna. Super team!"</p></div>
+  </div>
+  <p style="text-align:center;margin-top:26px"><a class="btn wa" href="https://wa.me/94715375553?text=Hi%20RENDERFLOW!%20I%20want%20to%20leave%20a%20review%20⭐">⭐ Leave a Review on WhatsApp</a></p>
+</section>
+
+<footer>RENDERFLOW © 2026 - 2027 | Graphic Design | WhatsApp: 071 53 75 553 / 077 59 79 930<br><a href="music.html" style="color:var(--accent);font-weight:700">RENDERFLOW Music</a> | <a href="track.html" style="color:var(--accent);font-weight:700">Track Order</a> | <a href="#reviews" style="color:var(--accent);font-weight:700">Reviews</a> | <a href="admin.html" style="color:var(--muted);font-size:12px">Admin</a></footer>
 
 <script>
 const firebaseConfig={apiKey:"AIzaSyCvWm00k4DJedp6BF7CMrq-bEike94Y0w",authDomain:"renderflow-c9879.firebaseapp.com",projectId:"renderflow-c9879",storageBucket:"renderflow-c9879.firebasestorage.app",messagingSenderId:"904377594976",appId:"1:904377594976:web:8221ce407fcd78c565bf05",measurementId:"G-2T4D4GF47N"};
@@ -164,6 +184,10 @@ function loadSite(){
     if(s.pricing && s.pricing.length){
       var ps=[].concat(s.pricing).sort(function(a,b){return (a.order||0)-(b.order||0);});
       document.getElementById('pricingGrid').innerHTML=ps.map(function(x){return '<div class="glass card reveal in"><span class="date">'+x.name+'</span><h3>'+x.name+' - '+x.price+'</h3><p>'+(x.old?'<s style="color:var(--muted)">'+x.old+'</s> ':'')+(x.desc||'')+'</p><br><a class="btn" href="#order" style="width:100%;text-align:center">Order This</a></div>';}).join('');
+    }
+    if(s.reviews && s.reviews.length){
+      var rs=[].concat(s.reviews).sort(function(a,b){return (a.order||0)-(b.order||0);});
+      document.getElementById('reviewGrid').innerHTML=rs.map(function(x,i){return '<div class="glass card reveal in"><div class="rev-top"><div class="rev-avatar">'+(x.name||'?').charAt(0).toUpperCase()+'</div><div><div class="rev-name">'+x.name+'</div><div class="rev-meta">'+(x.service||'')+' • '+(x.city||'')+'</div></div></div><div class="rev-stars">'+'⭐'.repeat(x.stars||5)+'</div><p class="rev-text">"'+x.text+'"</p></div>';}).join('');
     }
   }).catch(function(e){console.log(e);});
 }
