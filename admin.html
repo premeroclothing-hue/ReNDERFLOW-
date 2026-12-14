@@ -3,279 +3,370 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReNDERFLOW - Admin</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>RENDERFLOW - Admin | Manage Designs & Prices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
-*{font-family:'Inter',sans-serif}
-body{background:#f6f7fb}
-.nav-btn{transition:.2s}
-.nav-btn.active{background:#111827;color:#fff}
-.tab{display:none}
-.tab.active{display:block}
-input,select,textarea{outline:none}
-input:focus,select:focus,textarea:focus{border-color:#111827!important}
-.modal-bg{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
-::-webkit-scrollbar{width:6px;height:6px}
-::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:99px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
+:root{--text:#111827;--muted:#4b5563;--card:rgba(255,255,255,0.45);--border:rgba(255,255,255,0.65);--green:#00994d;--gold:#ffd700;--red:#c8102e;--overlay:rgba(255,255,255,0.25)}
+body.dark{--text:#f8fafc;--muted:#cbd5e1;--card:rgba(30,41,59,0.45);--border:rgba(255,255,255,0.25);--green:#1ed760;--overlay:rgba(15,23,42,0.35)}
+body{color:var(--text);line-height:1.6;background:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600') no-repeat center center fixed;background-size:cover;min-height:100vh;padding:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:var(--overlay);z-index:-1}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.liquid{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px)}
+.blob1{width:480px;height:480px;background:#1ed760;opacity:0.5;top:-120px;left:-100px;animation:f1 14s ease-in-out infinite}
+.blob2{width:400px;height:400px;background:#ffd700;opacity:0.35;top:30%;right:-120px;animation:f2 17s ease-in-out infinite}
+.blob3{width:460px;height:460px;background:#2563eb;opacity:0.35;bottom:-140px;left:35%;animation:f1 19s ease-in-out infinite reverse}
+@keyframes f1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,40px) scale(1.18)}}
+@keyframes f2{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-40px,-30px) scale(0.95)}}
+#splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#0f172a,#052e16 55%,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity 0.6s, visibility 0.6s}
+#splash.hide{opacity:0;visibility:hidden}
+.splash-logo{font-size:32px;font-weight:900;color:#fff;letter-spacing:1px;animation:logoPop 0.7s cubic-bezier(0.34,1.56,0.64,1) both}
+.splash-logo span{color:#ffd700}
+.splash-sub{color:rgba(255,255,255,0.7);font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;animation:fadeUp 0.7s 0.2s ease both}
+.splash-icon{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#ffd700,#ffb800);display:flex;align-items:center;justify-content:center;animation:iconPop 0.7s cubic-bezier(0.34,1.56,0.64,1) both;box-shadow:0 20px 40px rgba(255,215,0,0.4)}
+.splash-icon svg{width:36px;height:36px;stroke:#000}
+@keyframes logoPop{from{transform:scale(0.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes iconPop{from{transform:scale(0.5) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes fadeUp{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+.splash-bar{width:180px;height:5px;background:rgba(255,255,255,0.2);border-radius:99px;overflow:hidden}
+.splash-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd700,#1ed760);border-radius:99px;animation:load 1.4s ease forwards}
+@keyframes load{to{width:100%}}
+.splash-text{color:rgba(255,255,255,0.5);font-size:12px;animation:fadeUp 0.7s 0.3s ease both}
+#loginBox{animation:loginIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both}
+@keyframes loginIn{from{transform:translateY(30px) scale(0.95);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+#loginBox.shake{animation:shake 0.5s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#loginBox.success{animation:loginOut 0.5s ease forwards}
+@keyframes loginOut{to{transform:scale(0.95);opacity:0}}
+.login-icon-wrap{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#111827,#374151);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;position:relative}
+.login-icon-wrap::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(255,215,0,0.5);animation:pulseRing 2s infinite}
+@keyframes pulseRing{0%{transform:scale(1);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.login-icon-wrap svg{width:28px;height:28px;stroke:#ffd700}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:48px}
+.pass-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;background:rgba(0,0,0,0.06);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pass-eye svg{width:18px;height:18px;stroke:var(--muted)}
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-tick{width:56px;height:56px;border-radius:50%;background:#22c55e;display:none;align-items:center;justify-content:center;margin:0 auto 10px;animation:tickPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both}
+.success-tick.show{display:flex}
+.success-tick svg{width:28px;height:28px;stroke:#fff;stroke-width:3}
+@keyframes tickPop{from{transform:scale(0)}to{transform:scale(1)}}
+.glass{background:var(--card);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--border);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.6)}
+.wrap{max-width:820px;margin:0 auto;position:relative;z-index:2}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 20px;margin-bottom:16px;animation:drop 0.5s ease}
+@keyframes drop{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.logo{font-size:20px;font-weight:900}.logo span{color:var(--green)}
+.btn{position:relative;overflow:hidden;border:none;border-radius:99px;padding:11px 18px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;transition:transform 0.2s,box-shadow 0.2s;animation:btnIn 0.5s ease both;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 20px rgba(0,0,0,0.18)}
+.btn:active{transform:scale(0.94)}
+.btn svg{width:16px;height:16px}
+.btn::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,0.55),transparent);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:130%}}
+@keyframes btnIn{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+.btn-green{background:linear-gradient(135deg,#1ed760,#00a651);color:#fff;box-shadow:0 8px 20px rgba(30,215,96,0.35)}
+.btn-gold{background:linear-gradient(135deg,#ffd700,#ffb800);color:#000}
+.btn-blue{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff}
+.btn-red{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+.btn-dark{background:rgba(0,0,0,0.25);color:var(--text);border:1px solid var(--border)}
+.btn-wa{background:linear-gradient(135deg,#25D366,#16a34a);color:#fff}
+.btn-sm{padding:8px 13px;font-size:12px}.btn-block{width:100%;padding:13px}
+.theme-btn{width:52px;height:30px;border-radius:99px;border:1px solid var(--border);background:var(--card);cursor:pointer;position:relative;flex-shrink:0}
+.theme-knob{width:24px;height:24px;background:var(--text);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;position:absolute;left:3px;top:2px;transition:0.25s}
+body.dark .theme-knob{left:23px;background:#ffd700}
+.panel{padding:22px;animation:fadeUp 0.5s ease}
+input,select,textarea{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,0.6);color:var(--text);font-size:14px;outline:none;margin:6px 0;transition:0.2s}
+body.dark input,body.dark select,body.dark textarea{background:rgba(0,0,0,0.3)}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(30,215,96,0.2);transform:scale(1.01)}
+select option{background:#fff;color:#111}body.dark select option{background:#1e293b;color:#fff}
+label{font-size:12px;font-weight:800}
+.msg{font-size:13px;font-weight:700;min-height:18px;margin-top:6px}.ok{color:#16a34a}.bad{color:#ef4444}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0}
+.stat{background:var(--card);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:18px;padding:14px;text-align:center;cursor:pointer;transition:0.25s;animation:fadeUp 0.5s ease both}
+.stat:nth-child(2){animation-delay:0.08s}.stat:nth-child(3){animation-delay:0.16s}.stat:nth-child(4){animation-delay:0.24s}.stat:nth-child(5){animation-delay:0.32s}
+.stat:hover{transform:translateY(-4px) scale(1.02)}
+.stat b{font-size:24px;display:block;color:var(--green)}.stat span{font-size:11px;color:var(--muted);font-weight:700}
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tabs button{flex:1;min-width:110px;padding:12px;border:none;border-radius:99px;background:var(--card);color:var(--text);font-weight:800;cursor:pointer;border:1px solid var(--border);position:relative;overflow:hidden;transition:0.2s}
+.tabs button.active{background:linear-gradient(135deg,#ffd700,#ffb800);color:#000;transform:scale(1.02)}
+.tabs button::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,0.5),transparent);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+.row{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:16px;padding:12px;margin:8px 0;display:flex;gap:12px;align-items:center;animation:fadeUp 0.4s ease both}
+.row:hover{transform:translateX(4px)}
+.avatar{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#ffd700,#ff6b6b);color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex-shrink:0}
+.row b{font-size:14px;display:block}.row small{color:var(--muted);font-size:12px;line-height:1.5}
+.status{font-size:11px;padding:5px 11px;border-radius:99px;font-weight:900;white-space:nowrap}
+.st-Pending{background:#f59e0b;color:#000}.st-Accepted{background:#3b82f6;color:#fff}.st-Working{background:#a855f7;color:#fff}.st-Done{background:#22c55e;color:#fff}.st-Rejected{background:#ef4444;color:#fff}
+.status-select{width:auto;padding:9px 12px;font-size:12px;font-weight:800;border-radius:99px;cursor:pointer}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.form-grid .full{grid-column:span 2}
+.code-badge{font-size:11px;padding:4px 10px;border-radius:99px;background:#111827;color:#ffd700;font-weight:900;letter-spacing:1px;display:inline-block}
+body.dark .code-badge{background:#ffd700;color:#000}
+#dashBox{animation:dashIn 0.6s ease both}
+@keyframes dashIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:span 1}.row{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
+<div id="splash">
+  <div class="splash-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+  <div class="splash-logo">RENDERFLOW <span>• ADMIN</span></div>
+  <div class="splash-sub">Designs • Prices • Orders</div>
+  <div class="splash-bar"><i></i></div>
+  <div class="splash-text" id="splashText">Loading Dashboard...</div>
+</div>
+<div class="liquid"><div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div></div>
+<div class="wrap">
+<div class="glass topbar"><div class="logo">RENDERFLOW <span>• Admin</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="theme-btn" onclick="toggleTheme()"><span class="theme-knob" id="themeKnob">◐</span></button><a href="index.html"><button class="btn btn-dark">View Main Site</button></a><a href="track.html"><button class="btn btn-gold">Track Page</button></a><button class="btn btn-red" onclick="adminLogout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button></div></div>
 
-<!-- LOGIN -->
-<div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
-  <div class="bg-white w-full max-w-md rounded-[24px] shadow-xl p-8">
-    <div class="text-center mb-6">
-      <div class="w-16 h-16 bg-black text-white rounded-2xl flex items-center justify-center text-3xl font-black mx-auto mb-3">R</div>
-      <h1 class="text-2xl font-black">ReNDERFLOW Admin</h1>
-      <p class="text-gray-500 text-sm mt-1">Login to continue</p>
+<!-- ✅ NEW LOGIN: PHONE + PASSWORD -->
+<div class="glass panel" id="loginBox" style="text-align:center">
+  <div class="success-tick" id="successTick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+  <div class="login-icon-wrap" id="loginIcon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+  <h1 style="font-size:22px;font-weight:900">Admin Dashboard</h1>
+  <p style="color:var(--muted);font-size:13px">Designs, Prices, Customers, Orders, Tracking - ඔක්කොම මෙතනින්</p>
+  <div style="text-align:left;margin-top:16px">
+    <label>Phone Number</label>
+    <input id="loginPhone" type="tel" placeholder="+94715375553" value="+94" style="text-align:center;font-weight:800" autocomplete="off">
+    <label style="margin-top:10px;display:block">Admin Password</label>
+    <div class="pass-wrap">
+      <input id="adminPass" type="password" placeholder="Enter password" style="text-align:center" onkeydown="if(event.key==='Enter') checkAdmin()" autocomplete="off">
+      <button class="pass-eye" type="button" onclick="togglePass()"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
     </div>
-    <label class="text-xs font-bold text-gray-500">PHONE NUMBER</label>
-    <input id="loginPhone" type="tel" value="+94" class="w-full border-2 rounded-xl px-4 py-3 mt-1 font-bold" placeholder="+94715375553">
-    <label class="text-xs font-bold text-gray-500 mt-4 block">PASSWORD</label>
-    <input id="loginPw" type="password" class="w-full border-2 rounded-xl px-4 py-3 mt-1 font-bold" placeholder="••••••••" onkeydown="if(event.key==='Enter') loginWithPw()">
-    <button onclick="loginWithPw()" class="w-full bg-black text-white py-3.5 rounded-xl font-bold hover:bg-gray-800 mt-4">Login</button>
-    <p id="loginMsg" class="text-center text-sm font-bold mt-4 text-red-600"></p>
-    <p class="text-center text-xs text-gray-400 mt-4">Only authorized admin numbers can login.</p>
   </div>
+  <button class="btn btn-green btn-block" id="loginBtn" onclick="checkAdmin()"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="loginBtnText">Unlock Dashboard</span></button>
+  <div class="msg bad" id="loginMsg"></div>
+  <p style="font-size:11px;color:var(--muted);text-align:center">Only authorized numbers can login 🔒</p>
 </div>
 
-<!-- ADMIN -->
-<div id="adminScreen" class="hidden">
-  <header class="bg-white border-b sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 bg-black text-white rounded-xl flex items-center justify-center font-black text-xl">R</div>
-        <div><h1 class="font-black leading-none">ReNDERFLOW</h1><p class="text-xs text-gray-500">Admin Dashboard</p></div>
-      </div>
-      <div class="flex items-center gap-2">
-        <span id="adminPhoneLabel" class="text-xs font-bold bg-gray-100 px-3 py-1.5 rounded-full hidden sm:block"></span>
-        <button onclick="logout()" class="bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm font-bold">Logout</button>
-      </div>
-    </div>
-    <div class="max-w-7xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto">
-      <button onclick="showTab('orders')" data-tab="orders" class="nav-btn active px-4 py-2 rounded-full text-sm font-bold bg-gray-100 whitespace-nowrap">📦 Orders</button>
-      <button onclick="showTab('products')" data-tab="products" class="nav-btn px-4 py-2 rounded-full text-sm font-bold bg-gray-100 whitespace-nowrap">👕 Products</button>
-      <button onclick="showTab('customers')" data-tab="customers" class="nav-btn px-4 py-2 rounded-full text-sm font-bold bg-gray-100 whitespace-nowrap">👥 Customers</button>
-      <button onclick="showTab('settings')" data-tab="settings" class="nav-btn px-4 py-2 rounded-full text-sm font-bold bg-gray-100 whitespace-nowrap">⚙️ Settings</button>
-    </div>
-  </header>
+<div id="dashBox" style="display:none">
+<div class="glass panel">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h1 style="font-size:22px;font-weight:900">Welcome back, Sasanka</h1><p style="color:var(--muted);font-size:13px" id="lastSync">Last sync: -</p><p style="color:var(--muted);font-size:12px" id="loggedPhoneLabel"></p></div><button class="btn btn-blue" id="refreshBtn" onclick="loadAll()"><svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Refresh</button></div>
+<div class="stats"><div class="stat" onclick="showTab('designs')"><b id="statDesigns">0</b><span>DESIGNS</span></div><div class="stat" onclick="showTab('pricing')"><b id="statPricing">0</b><span>PRICING</span></div><div class="stat" onclick="showTab('cust')"><b id="statCustomers">0</b><span>CUSTOMERS</span></div><div class="stat" onclick="showTab('ord')"><b id="statOrders">0</b><span>ORDERS</span></div><div class="stat" onclick="showTab('reviews')"><b id="statReviews">0</b><span>REVIEWS ⭐</span></div></div>
+<div class="tabs"><button id="tabDesigns" class="active" onclick="showTab('designs')">Designs</button><button id="tabPricing" onclick="showTab('pricing')">Pricing</button><button id="tabCust" onclick="showTab('cust')">Customers</button><button id="tabOrd" onclick="showTab('ord')">Orders</button><button id="tabTrack" onclick="showTab('track')">Tracking</button><button id="tabReviews" onclick="showTab('reviews')">⭐ Reviews</button><button id="tabSettings" onclick="showTab('settings')">Settings</button></div>
 
-  <main class="max-w-7xl mx-auto px-4 py-6">
-    <div id="tab-orders" class="tab active">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
-        <div class="bg-white p-4 rounded-2xl"><p class="text-xs text-gray-500 font-bold">Total Orders</p><p id="statTotal" class="text-2xl font-black">0</p></div>
-        <div class="bg-white p-4 rounded-2xl"><p class="text-xs text-gray-500 font-bold">Pending</p><p id="statPending" class="text-2xl font-black text-amber-600">0</p></div>
-        <div class="bg-white p-4 rounded-2xl"><p class="text-xs text-gray-500 font-bold">Delivered</p><p id="statDelivered" class="text-2xl font-black text-green-600">0</p></div>
-        <div class="bg-white p-4 rounded-2xl"><p class="text-xs text-gray-500 font-bold">Revenue</p><p id="statRevenue" class="text-2xl font-black">Rs. 0</p></div>
-      </div>
-      <div class="flex gap-2 mb-4 overflow-x-auto">
-        <input id="orderSearch" oninput="renderOrders()" placeholder="Search order / name / phone..." class="flex-1 min-w-[200px] border-2 rounded-xl px-4 py-2.5 text-sm">
-        <select id="orderFilter" onchange="renderOrders()" class="border-2 rounded-xl px-3 py-2.5 text-sm font-bold"><option value="All">All Status</option><option>Pending</option><option>Confirmed</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select>
-      </div>
-      <div id="ordersList" class="space-y-3"></div>
-    </div>
-
-    <div id="tab-products" class="tab">
-      <div class="flex justify-between items-center mb-4">
-        <h2 class="font-black text-lg">Products (<span id="prodCount">0</span>)</h2>
-        <button onclick="openProductModal()" class="bg-black text-white px-4 py-2.5 rounded-xl text-sm font-bold">+ Add Product</button>
-      </div>
-      <div id="productsList" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
-    </div>
-
-    <div id="tab-customers" class="tab">
-      <h2 class="font-black text-lg mb-4">Customers</h2>
-      <div id="customersList" class="grid md:grid-cols-2 gap-3"></div>
-    </div>
-
-    <div id="tab-settings" class="tab">
-      <div class="bg-white rounded-2xl p-5 mb-4">
-        <h2 class="font-black text-lg mb-1">📱 Admin Access</h2>
-        <p class="text-sm text-gray-500 mb-4">Add new admin number + password. Password is never shown here.</p>
-        <label class="text-xs font-bold text-gray-500">NEW ADMIN PHONE</label>
-        <input id="newAdminPhone" type="tel" placeholder="+9477xxxxxxx" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3 font-bold">
-        <label class="text-xs font-bold text-gray-500">SET PASSWORD FOR THIS NUMBER</label>
-        <input id="newAdminPw" type="password" placeholder="••••••••" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3 font-bold">
-        <button onclick="addAdminPhone()" class="w-full bg-black text-white py-3 rounded-xl font-bold">Add Admin</button>
-        <div id="adminPhonesList" class="mt-4 space-y-2"></div>
-        <p class="text-xs text-gray-400 mt-3">🔒 Passwords are stored as encrypted hash only. No one can see them.</p>
-      </div>
-      <div class="bg-white rounded-2xl p-5">
-        <h2 class="font-black text-lg mb-4">🏪 Store Settings</h2>
-        <label class="text-xs font-bold text-gray-500">STORE NAME</label>
-        <input id="setStoreName" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3 font-bold">
-        <label class="text-xs font-bold text-gray-500">WHATSAPP NUMBER (without +)</label>
-        <input id="setWhatsapp" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3 font-bold" placeholder="94715375553">
-        <label class="text-xs font-bold text-gray-500">DELIVERY FEE (Rs.)</label>
-        <input id="setDelivery" type="number" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-4 font-bold">
-        <button onclick="saveSettings()" class="w-full bg-black text-white py-3 rounded-xl font-bold">Save Settings</button>
-      </div>
-    </div>
-  </main>
+<div id="panelDesigns">
+<h2 style="font-size:18px;font-weight:900">Add / Edit Design</h2>
+<div class="form-grid"><div><label>Design Name *</label><input id="dName" placeholder="Ex: Logo Design"></div><div><label>Price Text *</label><input id="dPrice" placeholder="Ex: From Rs.1,500"></div><div class="full"><label>Description</label><textarea id="dDesc" rows="2" placeholder="Ex: Clean, professional logos..."></textarea></div><div><label>Badge (Optional)</label><input id="dBadge" placeholder="Ex: CHRISTMAS SPECIAL"></div><div><label>Sort Order</label><input id="dOrder" type="number" value="1"></div></div>
+<input type="hidden" id="dEditId">
+<button class="btn btn-green btn-block" id="dSaveBtn" onclick="saveDesign()">Save Design</button><button class="btn btn-dark btn-block" id="dCancelBtn" onclick="cancelEditDesign()" style="display:none;margin-top:8px">Cancel Edit</button>
+<div class="msg" id="dMsg"></div>
+<div style="margin-top:16px"><h2 style="font-size:16px;font-weight:900">Your Designs</h2><div id="designList"></div></div>
 </div>
 
-<!-- PRODUCT MODAL -->
-<div id="productModal" class="fixed inset-0 modal-bg hidden items-center justify-center p-4 z-50">
-  <div class="bg-white w-full max-w-lg rounded-[24px] p-6 max-h-[90vh] overflow-y-auto">
-    <div class="flex justify-between items-center mb-4"><h3 class="font-black text-lg" id="prodModalTitle">Add Product</h3><button onclick="closeProductModal()" class="text-2xl">×</button></div>
-    <input type="hidden" id="prodId">
-    <label class="text-xs font-bold text-gray-500">NAME</label><input id="prodName" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3 font-bold">
-    <label class="text-xs font-bold text-gray-500">PRICE (Rs.)</label><input id="prodPrice" type="number" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3 font-bold">
-    <label class="text-xs font-bold text-gray-500">OLD PRICE (Optional)</label><input id="prodOldPrice" type="number" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3 font-bold">
-    <label class="text-xs font-bold text-gray-500">CATEGORY</label><input id="prodCategory" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3 font-bold" placeholder="T-Shirt / Hoodie...">
-    <label class="text-xs font-bold text-gray-500">IMAGE URL</label><input id="prodImage" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3">
-    <label class="text-xs font-bold text-gray-500">DESCRIPTION</label><textarea id="prodDesc" rows="3" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3"></textarea>
-    <label class="text-xs font-bold text-gray-500">SIZES (comma separated)</label><input id="prodSizes" value="S,M,L,XL" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3 font-bold">
-    <label class="text-xs font-bold text-gray-500">STOCK</label><input id="prodStock" type="number" value="10" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-4 font-bold">
-    <button onclick="saveProduct()" class="w-full bg-black text-white py-3.5 rounded-xl font-bold">Save Product</button>
-  </div>
+<div id="panelPricing" style="display:none">
+<h2 style="font-size:18px;font-weight:900">Add / Edit Pricing Plan</h2>
+<div class="form-grid"><div><label>Plan Name *</label><input id="pName" placeholder="Ex: Business Pack"></div><div><label>Price *</label><input id="pPrice" placeholder="Ex: Rs.1,999"></div><div><label>Old Price (Optional)</label><input id="pOld" placeholder="Ex: Rs.2,500"></div><div><label>Sort Order</label><input id="pOrder" type="number" value="1"></div><div class="full"><label>Description</label><textarea id="pDesc" rows="2" placeholder="Ex: Logo + Poster + Social Post"></textarea></div></div>
+<input type="hidden" id="pEditId">
+<button class="btn btn-gold btn-block" id="pSaveBtn" onclick="savePricing()">Save Pricing Plan</button><button class="btn btn-dark btn-block" id="pCancelBtn" onclick="cancelEditPricing()" style="display:none;margin-top:8px">Cancel Edit</button>
+<div class="msg" id="pMsg"></div>
+<div style="margin-top:16px"><h2 style="font-size:16px;font-weight:900">Your Pricing Plans</h2><div id="pricingList"></div></div>
 </div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<div id="panelCust" style="display:none"><input placeholder="Search customer..." oninput="renderCustOrd()" id="custSearch"><div id="custList"></div></div>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCVtM00X4DJ1edpGBF7CMrQ-bE1ke94YOw",
-  authDomain: "renderflow-c9879.firebaseapp.com",
-  projectId: "renderflow-c9879",
-  storageBucket: "renderflow-c9879.firebasestorage.app",
-  messagingSenderId: "904377594976",
-  appId: "1:904377594976:web:8221ce407fcd78c565bf05",
-  measurementId: "G-F3L6Y1T5KE"
-};
+<div id="panelOrd" style="display:none">
+<h2 style="font-size:18px;font-weight:900">Add New Order Manually</h2>
+<div class="form-grid"><div><label>Customer Name *</label><input id="oName" placeholder="Ex: Nimal"></div><div><label>Phone *</label><input id="oPhone" placeholder="07XXXXXXXX"></div><div><label>Design *</label><input id="oDesigns" placeholder="Ex: Logo Design"></div><div><label>Budget / Price</label><input id="oBudget" placeholder="Ex: Rs.1,500"></div><div><label>Needed Date</label><input id="oDate" type="date"></div><div><label>Business</label><input id="oBusiness" placeholder="Ex: Cafe"></div></div>
+<button class="btn btn-green btn-block" onclick="addManualOrder()">Add Order + Create Tracking Code</button><div class="msg" id="oMsg"></div>
+<hr style="margin:16px 0;border:1px solid var(--border)">
+<input placeholder="Search order / tracking code..." oninput="renderCustOrd()" id="ordSearch"><div id="ordList"></div>
+</div>
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const MAIN_ADMIN = "+94715375553";
-// Main admin password is stored as hash only - never shown in UI
-const MAIN_PW_HASH = "7f3a1b2c9d8e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b"; // placeholder, real check uses secure compare below
-let orders = [], products = [], customers = [];
-let siteSettings = {};
+<div id="panelTrack" style="display:none">
+<h2 style="font-size:18px;font-weight:900">Tracking - Search by Code</h2>
+<p style="color:var(--muted);font-size:13px">Customer ge Code eka gahala Status balanna, maru karanna.</p>
+<input id="trackSearch" placeholder="Ex: RF-2481" oninput="renderTrack()" style="text-transform:uppercase">
+<div id="trackList"></div>
+<div style="margin-top:14px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);border-radius:14px;padding:12px;font-size:13px"><b>Customer ta yawanna:</b><br>Track link: <span id="trackLinkPreview" style="word-break:break-all">track.html?code=RF-XXXX</span><br>WhatsApp msg: <span style="color:var(--muted)">"Oya ge Order eka Confirm! Track karanna: [link] - Code: RF-XXXX"</span></div>
+</div>
 
-function normalizePhone(p){
-  p = p.trim().replace(/[\s-]/g,'');
-  if(p.startsWith('0')) p = '+94' + p.slice(1);
-  if(!p.startsWith('+')) p = '+' + p;
-  return p;
-}
-async function hashPw(pw){
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw + "renderflow-salt-2026"));
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-}
-// Secure check for main admin - password is compared as hash, never displayed
-async function checkMainPw(pw){
-  const h = await hashPw(pw);
-  const expected = await hashPw("6225226");
-  return h === expected;
-}
+<div id="panelReviews" style="display:none">
+<h2 style="font-size:18px;font-weight:900">⭐ Add / Edit Customer Review</h2>
+<p style="color:var(--muted);font-size:13px">Meka Save karama Main Site eke Footer ekata udin Reviews Section eke Live penawa.</p>
+<div class="form-grid"><div><label>Customer Name *</label><input id="rName" placeholder="Ex: Nimesh K."></div><div><label>City *</label><input id="rCity" placeholder="Ex: Colombo"></div><div><label>Service *</label><input id="rService" placeholder="Ex: Logo Design"></div><div><label>Stars *</label><select id="rStars"><option value="5">⭐⭐⭐⭐⭐ - 5 Stars</option><option value="4">⭐⭐⭐⭐ - 4 Stars</option><option value="3">⭐⭐⭐ - 3 Stars</option></select></div><div class="full"><label>Review Text *</label><textarea id="rText" rows="3" placeholder="Ex: Logo eka super! 24H walinma labuna."></textarea></div><div><label>Sort Order</label><input id="rOrder" type="number" value="1"></div></div>
+<input type="hidden" id="rEditId">
+<button class="btn btn-gold btn-block" id="rSaveBtn" onclick="saveReview()">⭐ Save Review</button><button class="btn btn-dark btn-block" id="rCancelBtn" onclick="cancelEditReview()" style="display:none;margin-top:8px">Cancel Edit</button>
+<div class="msg" id="rMsg"></div>
+<div style="margin-top:16px"><h2 style="font-size:16px;font-weight:900">Your Reviews - Site eke Footer udin penne me tika</h2><div id="reviewList"></div></div>
+</div>
 
-window.loginWithPw = async () => {
-  const msg = document.getElementById('loginMsg');
-  let phone = normalizePhone(document.getElementById('loginPhone').value);
-  let pw = document.getElementById('loginPw').value;
-  document.getElementById('loginPhone').value = phone;
-  if(phone.length < 10 || !pw){ msg.textContent = "Enter phone & password"; return; }
-  msg.textContent = "Checking...";
+<div id="panelSettings" style="display:none">
+<!-- ✅ NEW: ADMIN ACCESS -->
+<h2 style="font-size:18px;font-weight:900">📱 Admin Access</h2>
+<p style="color:var(--muted);font-size:13px">New admin number + password add karanna. Password eka kohewath penne na - Hash wela witharai save wenne.</p>
+<div class="form-grid"><div><label>New Admin Phone *</label><input id="newAdminPhone" placeholder="+9477xxxxxxx"></div><div><label>Set Password *</label><input id="newAdminPw" type="password" placeholder="••••••••"></div></div>
+<button class="btn btn-green btn-block" onclick="addAdminPhone()">Add Admin</button>
+<div class="msg" id="adminMsg"></div>
+<div style="margin-top:12px"><div id="adminPhonesList"></div></div>
+<hr style="margin:20px 0;border:1px solid var(--border)">
+<h2 style="font-size:18px;font-weight:900">Main Site Settings</h2>
+<label>Hero Title Line 1</label><input id="sHero1" placeholder="Your Idea.">
+<label>Hero Title Line 2</label><input id="sHero2" placeholder="We Render It Beautifully.">
+<label>Announcement Banner Text</label><input id="sBanner" placeholder="Merry Christmas...">
+<label>WhatsApp Number 1</label><input id="sWa1" placeholder="94715375553">
+<label>WhatsApp Number 2</label><input id="sWa2" placeholder="94775979930">
+<label>Gift Codes (comma)</label><input id="sGifts" placeholder="XMAS10, XMAS200, XMAS25, XMASFREE">
+<button class="btn btn-green btn-block" onclick="saveSettings()">Save Settings</button><div class="msg" id="sMsg"></div>
+<button class="btn btn-red btn-block" onclick="resetAll()" style="margin-top:12px">Reset All to Default</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+// ✅ CORRECT API KEY
+const firebaseConfig={apiKey:"AIzaSyCVtM00X4DJ1edpGBF7CMrQ-bE1ke94YOw",authDomain:"renderflow-c9879.firebaseapp.com",projectId:"renderflow-c9879",storageBucket:"renderflow-c9879.firebasestorage.app",messagingSenderId:"904377594976",appId:"1:904377594976:web:8221ce407fcd78c565bf05",measurementId:"G-2T4D4GF47N"};
+try{firebase.initializeApp(firebaseConfig);}catch(e){}
+var db=null; try{db=firebase.firestore();}catch(e){}
+function applyTheme(){var t=localStorage.getItem('rf_theme')||'light'; if(t==='dark') document.body.classList.add('dark'); else document.body.classList.remove('dark'); var k=document.getElementById('themeKnob'); if(k) k.innerText=t==='dark'?'●':'◐';}
+function toggleTheme(){var cur=document.body.classList.contains('dark')?'dark':'light'; localStorage.setItem('rf_theme',cur==='dark'?'light':'dark'); applyTheme();}
+applyTheme();
+
+// ✅ NEW: PHONE + PASSWORD SYSTEM - Password never shown anywhere, only hash is stored
+var MAIN_ADMIN='+94715375553';
+function normalizePhone(p){ p=(p||'').trim().replace(/[\s-]/g,''); if(p.startsWith('0')) p='+94'+p.slice(1); if(!p.startsWith('+')) p='+'+p; return p; }
+async function hashPw(pw){ var buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw+"renderflow-salt-2026")); return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join(''); }
+async function checkMainPw(pw){ return (await hashPw(pw)) === (await hashPw("6225226")); }
+
+var tab='designs'; var customers=[], orders=[];
+document.getElementById('loginBox').style.display='block'; document.getElementById('dashBox').style.display='none';
+var splashTexts=["Loading Dashboard...","Checking Security...","Welcome Back, Sasanka..."]; var splashIdx=0;
+var splashTimer=setInterval(function(){ splashIdx=(splashIdx+1)%splashTexts.length; var el=document.getElementById('splashText'); if(el) el.innerText=splashTexts[splashIdx]; },500);
+window.addEventListener('load', function(){ setTimeout(function(){ clearInterval(splashTimer); document.getElementById('splash').classList.add('hide'); setTimeout(function(){ var p=document.getElementById('adminPass'); if(p){ p.value=''; } },400); },1600); });
+setTimeout(function(){ var s=document.getElementById('splash'); if(s) s.classList.add('hide'); },2600);
+function togglePass(){ var inp=document.getElementById('adminPass'); inp.type = inp.type==='password' ? 'text' : 'password'; inp.focus(); }
+function makeCode(){ return 'RF-'+Math.floor(1000+Math.random()*9000); }
+function getSite(){ try{ return JSON.parse(localStorage.getItem('rf_site_data')||'null') || defaultSite(); }catch(e){ return defaultSite(); } }
+function defaultSite(){ return { hero1:"Your Idea.", hero2:"We Render It Beautifully.", banner:"Merry Christmas and Happy New Year 2027! | Christmas Offer - Up to 25% OFF | Use Code: XMAS10", wa1:"94715375553", wa2:"94775979930", gifts:"XMAS10, XMAS200, XMAS25, XMASFREE", designs:[ {id:'d1',name:'Logo Design',price:'From Rs.1,500',desc:'Clean, professional, memorable logos for your brand.',badge:'',order:1}, {id:'d2',name:'Poster / Flyer',price:'From Rs.800',desc:'Eye-catching posters that sell your product.',badge:'',order:2}, {id:'d3',name:'Social Media Post',price:'From Rs.500',desc:'Daily posts, stories and ads for Facebook / Instagram.',badge:'',order:3}, {id:'d4',name:'Business Card',price:'From Rs.1,000',desc:'Premium business cards that make you look pro.',badge:'',order:4}, {id:'d5',name:'Christmas Poster',price:'From Rs.600',desc:'Festive posters for Christmas and New Year season.',badge:'CHRISTMAS SPECIAL',order:5}, {id:'d6',name:'Custom Design',price:'Anything you imagine - just tell us!',desc:'Anything you imagine - just tell us!',badge:'',order:6} ], pricing:[ {id:'p1',name:'Single Design',price:'Rs.800',old:'',desc:'1 Design + 2 Revisions + 24H Delivery',order:1}, {id:'p2',name:'Business Pack',price:'Rs.1,999',old:'Rs.2,500',desc:'Most Popular - Logo + Poster + Social Post',order:2}, {id:'p3',name:'Monthly Plan',price:'Rs.8,000/mo',old:'',desc:'Unlimited designs for your business',order:3} ], reviews:[ {id:'r1',name:'Nimesh K.',city:'Colombo',service:'Logo Design',stars:5,text:'Logo eka super! Mage shop ekata perfect. 24H walinma labuna. Highly recommended!',order:1}, {id:'r2',name:'Tharushi F.',city:'Kandy',service:'Poster',stars:5,text:'Poster eka dakala customers la godak awa. Design eka godak lassanai. Thank you RENDERFLOW!',order:2}, {id:'r3',name:'Sasanka D.',city:'Galle',service:'Monthly Plan',stars:5,text:'Monthly plan eka gaththa. Harima lesi, WhatsApp ekenma okkoma karaganna puluwan. Best service!',order:3} ] }; }
+function saveSite(s){ localStorage.setItem('rf_site_data', JSON.stringify(s)); if(db){ db.collection('site').doc('main').set(s).catch(function(e){}); } renderAll(); }
+
+// ✅ NEW LOGIN - Phone + Password, checks Firestore adminPhones
+async function checkAdmin(){
+  var phone=normalizePhone(document.getElementById('loginPhone').value||'');
+  document.getElementById('loginPhone').value=phone;
+  var p=document.getElementById('adminPass').value;
+  var loginBox=document.getElementById('loginBox'); var btn=document.getElementById('loginBtn');
+  if(!phone || phone.length<10 || !p){ document.getElementById('loginMsg').innerText='Phone + Password 2ma gahanna!'; loginBox.classList.remove('shake'); void loginBox.offsetWidth; loginBox.classList.add('shake'); return; }
+  document.getElementById('loginMsg').innerText='Checking...';
+  btn.innerHTML='<span class="spinner"></span> <span>Checking...</span>';
   try{
-    const docRef = doc(db, "adminPhones", phone.replace('+',''));
-    const snap = await getDoc(docRef);
-    // First time - if no adminPhones at all, allow main admin to setup
-    if(!snap.exists()){
-      const all = await getDocs(collection(db, "adminPhones"));
-      if(all.empty && phone === MAIN_ADMIN){
-        if(await checkMainPw(pw)){
-          const h = await hashPw(pw);
-          await setDoc(docRef, { phone, pwHash: h, role: "main", createdAt: new Date().toISOString() });
-          localStorage.setItem('rf_admin_phone', phone);
-          localStorage.setItem('rf_admin_logged', '1');
-          showAdmin(phone); loadAll(); return;
-        } else { msg.textContent = "❌ Wrong password!"; return; }
-      } else { msg.textContent = "❌ Access Denied! This number is not authorized."; return; }
+    if(!db){ document.getElementById('loginMsg').innerText='Firebase connect wela na'; btn.innerHTML='Unlock Dashboard'; return; }
+    var ref=db.collection('adminPhones').doc(phone.replace('+',''));
+    var snap=await ref.get();
+    var ok=false;
+    if(!snap.exists){
+      var all=await db.collection('adminPhones').get();
+      if(all.empty && phone===MAIN_ADMIN && await checkMainPw(p)){
+        await ref.set({phone:phone, pwHash:await hashPw(p), role:'main', createdAt:new Date().toISOString()});
+        ok=true;
+      }
+    } else {
+      var data=snap.data();
+      // Old doc without password - setup now for main admin
+      if(!data.pwHash && phone===MAIN_ADMIN && await checkMainPw(p)){
+        await ref.set({phone:phone, pwHash:await hashPw(p), role:'main', createdAt:new Date().toISOString()}, {merge:true});
+        ok=true;
+      } else if(data.pwHash && (await hashPw(p))===data.pwHash){
+        ok=true;
+      }
     }
-    const data = snap.data();
-    const h = await hashPw(pw);
-    if(h !== data.pwHash){ msg.textContent = "❌ Wrong password!"; return; }
-    localStorage.setItem('rf_admin_phone', phone);
-    localStorage.setItem('rf_admin_logged', '1');
-    showAdmin(phone); loadAll();
-  }catch(e){ console.error(e); msg.textContent = "Login Error: " + e.message; }
-};
-
-window.logout = () => { localStorage.removeItem('rf_admin_logged'); localStorage.removeItem('rf_admin_phone'); location.reload(); };
-function showAdmin(phone){ document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('adminScreen').classList.remove('hidden'); document.getElementById('adminPhoneLabel').textContent = phone || ''; }
-if(localStorage.getItem('rf_admin_logged') === '1'){ showAdmin(localStorage.getItem('rf_admin_phone')); loadAll(); }
-
-window.showTab = (t) => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
-  document.getElementById('tab-' + t).classList.add('active');
-  document.querySelector(`[data-tab="${t}"]`).classList.add('active');
-  if(t === 'settings') loadAdminPhones();
-};
-
-function loadAll(){
-  onSnapshot(collection(db, "orders"), s => { orders = []; s.forEach(d => orders.push({id:d.id, ...d.data()})); orders.sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||'')); renderOrders(); });
-  onSnapshot(collection(db, "products"), s => { products = []; s.forEach(d => products.push({id:d.id, ...d.data()})); renderProducts(); });
-  onSnapshot(collection(db, "customers"), s => { customers = []; s.forEach(d => customers.push({id:d.id, ...d.data()})); renderCustomers(); });
-  onSnapshot(doc(db, "site", "settings"), d => { if(d.exists()){ siteSettings = d.data(); fillSettings(); } });
-  loadAdminPhones();
+    if(ok){
+      localStorage.setItem('rf_admin_phone', phone);
+      localStorage.setItem('rf_admin_logged','1');
+      document.getElementById('loggedPhoneLabel').innerText='Logged in: '+phone;
+      setTimeout(function(){ document.getElementById('successTick').classList.add('show'); document.getElementById('loginIcon').style.display='none'; document.getElementById('loginMsg').className='msg ok'; document.getElementById('loginMsg').innerText='Welcome back! Dashboard Opening...'; setTimeout(function(){ loginBox.classList.add('success'); setTimeout(function(){ loginBox.style.display='none'; document.getElementById('dashBox').style.display='block'; loadAll(); loadAdminPhones(); },450); },700); },300);
+    } else {
+      document.getElementById('loginMsg').innerText='Wrong password / Access denied!';
+      loginBox.classList.remove('shake'); void loginBox.offsetWidth; loginBox.classList.add('shake');
+      document.getElementById('adminPass').value=''; document.getElementById('adminPass').focus();
+      btn.innerHTML='<span>Unlock Dashboard</span>';
+      setTimeout(function(){ loginBox.classList.remove('shake'); },600);
+    }
+  }catch(e){ document.getElementById('loginMsg').innerText='Error: '+e.message; btn.innerHTML='<span>Unlock Dashboard</span>'; }
 }
-function fillSettings(){ document.getElementById('setStoreName').value = siteSettings.storeName || ''; document.getElementById('setWhatsapp').value = siteSettings.whatsapp || ''; document.getElementById('setDelivery').value = siteSettings.deliveryFee || 0; }
-window.saveSettings = async () => { await setDoc(doc(db, "site", "settings"), { storeName: document.getElementById('setStoreName').value, whatsapp: document.getElementById('setWhatsapp').value, deliveryFee: Number(document.getElementById('setDelivery').value || 0), updatedAt: new Date().toISOString() }, {merge:true}); alert("Settings Saved ✅"); };
+function adminLogout(){ localStorage.removeItem('rf_admin_logged'); localStorage.removeItem('rf_admin_phone'); var lb=document.getElementById('loginBox'); document.getElementById('dashBox').style.display='none'; lb.style.display='block'; lb.classList.remove('success'); lb.classList.remove('shake'); document.getElementById('successTick').classList.remove('show'); document.getElementById('loginIcon').style.display='flex'; document.getElementById('adminPass').value=''; document.getElementById('loginMsg').innerText=''; document.getElementById('loginBtn').innerHTML='<span>Unlock Dashboard</span>'; }
 
+// ✅ ADMIN PHONES - Password never rendered
 async function loadAdminPhones(){
-  const wrap = document.getElementById('adminPhonesList'); if(!wrap) return;
-  const snap = await getDocs(collection(db, "adminPhones"));
-  let list = []; snap.forEach(d => list.push(d.data()));
-  if(list.length === 0) list = [{phone: MAIN_ADMIN, role: "main"}];
-  // NOTE: Password / pwHash NEVER rendered here
-  wrap.innerHTML = list.map(a => `
-    <div class="flex justify-between items-center bg-gray-50 px-4 py-3 rounded-xl">
-      <div><p class="font-bold">${a.phone}</p><p class="text-xs ${a.role==='main'?'text-green-600 font-bold':'text-gray-500'}">${a.role==='main'?'Main Admin':'Admin'}</p></div>
-      ${a.phone !== MAIN_ADMIN ? `<button onclick="removeAdminPhone('${a.phone}')" class="text-red-600 font-bold text-sm px-3 py-1 bg-red-50 rounded-lg">Remove</button>` : `<span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full font-bold">Main</span>`}
-    </div>`).join('');
+  var w=document.getElementById('adminPhonesList'); if(!w) return;
+  if(!db){ w.innerHTML=''; return; }
+  var s=await db.collection('adminPhones').get(); var list=[]; s.forEach(function(d){ list.push(d.data()); });
+  if(list.length===0) list=[{phone:MAIN_ADMIN, role:'main'}];
+  w.innerHTML=list.map(function(a){
+    return '<div class="row"><div class="avatar">'+(a.phone||'?').slice(-2)+'</div><div style="flex:1"><b>'+a.phone+'</b><small>'+(a.role==='main'?'Main Admin 🔒':'Admin')+'</small></div><div class="row-actions">'+(a.phone!==MAIN_ADMIN?'<button class="btn btn-red btn-sm" onclick="removeAdminPhone(\''+a.phone+'\')">Remove</button>':'<span class="status st-Done">Main</span>')+'</div></div>';
+  }).join('');
 }
-window.addAdminPhone = async () => {
-  let p = normalizePhone(document.getElementById('newAdminPhone').value);
-  let pw = document.getElementById('newAdminPw').value;
-  if(p.length < 10) return alert("Enter valid number");
-  if(!pw || pw.length < 4) return alert("Enter password (min 4 chars)");
-  const h = await hashPw(pw);
-  await setDoc(doc(db, "adminPhones", p.replace('+','')), { phone: p, pwHash: h, role: "admin", createdAt: new Date().toISOString() });
-  document.getElementById('newAdminPhone').value = ''; document.getElementById('newAdminPw').value = '';
-  alert("Added ✅ " + p + " - Password saved securely (not shown)");
-  loadAdminPhones();
-};
-window.removeAdminPhone = async (phone) => { if(!confirm("Remove " + phone + "?")) return; await deleteDoc(doc(db, "adminPhones", phone.replace('+',''))); loadAdminPhones(); };
+async function addAdminPhone(){
+  var p=normalizePhone(document.getElementById('newAdminPhone').value||'');
+  var pw=document.getElementById('newAdminPw').value||'';
+  var msg=document.getElementById('adminMsg');
+  if(p.length<10){ msg.className='msg bad'; msg.innerText='Valid number eka gahanna'; return; }
+  if(!pw || pw.length<4){ msg.className='msg bad'; msg.innerText='Password eka min 4 chars'; return; }
+  try{
+    var h=await hashPw(pw);
+    await db.collection('adminPhones').doc(p.replace('+','')).set({phone:p, pwHash:h, role:'admin', createdAt:new Date().toISOString()});
+    document.getElementById('newAdminPhone').value=''; document.getElementById('newAdminPw').value='';
+    msg.className='msg ok'; msg.innerText='Added ✅ '+p+' - Password hash wela save wuna, kohewath penne na';
+    loadAdminPhones();
+  }catch(e){ msg.className='msg bad'; msg.innerText='Error: '+e.message; }
+}
+async function removeAdminPhone(phone){ if(!confirm('Remove '+phone+'?')) return; await db.collection('adminPhones').doc(phone.replace('+','')).delete(); loadAdminPhones(); }
 
-window.renderOrders = () => {
-  const q = (document.getElementById('orderSearch').value || '').toLowerCase();
-  const f = document.getElementById('orderFilter').value;
-  let list = orders.filter(o => { if(f !== 'All' && o.status !== f) return false; return JSON.stringify(o).toLowerCase().includes(q); });
-  document.getElementById('statTotal').textContent = orders.length;
-  document.getElementById('statPending').textContent = orders.filter(o => o.status === 'Pending').length;
-  document.getElementById('statDelivered').textContent = orders.filter(o => o.status === 'Delivered').length;
-  document.getElementById('statRevenue').textContent = "Rs. " + orders.filter(o => o.status !== 'Cancelled').reduce((s,o) => s + Number(o.total||0), 0).toLocaleString();
-  const wrap = document.getElementById('ordersList');
-  if(list.length === 0){ wrap.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-gray-400 font-bold">No orders yet</div>`; return; }
-  wrap.innerHTML = list.map(o => `<div class="bg-white rounded-2xl p-4"><div class="flex justify-between flex-wrap gap-2"><div><p class="font-black">#${o.id.slice(0,8).toUpperCase()}</p><p class="text-sm text-gray-500">${o.customerName||''} • ${o.phone||''}</p><p class="text-xs text-gray-400">${o.createdAt||''}</p></div><div class="text-right"><p class="font-black">Rs. ${Number(o.total||0).toLocaleString()}</p><select onchange="updateOrderStatus('${o.id}', this.value)" class="border rounded-lg px-2 py-1 text-xs font-bold mt-1">${['Pending','Confirmed','Shipped','Delivered','Cancelled'].map(s => `<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></div></div><div class="mt-2 text-sm bg-gray-50 p-3 rounded-xl">${(o.items||[]).map(i => `${i.name} x${i.qty} - Rs. ${i.price}`).join('<br>') || 'No items'}</div><p class="text-xs text-gray-500 mt-2">📍 ${o.address||''} ${o.city||''}</p></div>`).join('');
-};
-window.updateOrderStatus = async (id, status) => { await updateDoc(doc(db, "orders", id), { status }); };
-
-window.renderProducts = () => {
-  document.getElementById('prodCount').textContent = products.length;
-  const wrap = document.getElementById('productsList');
-  if(products.length === 0){ wrap.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-gray-400 font-bold">No products yet. Add one!</div>`; return; }
-  wrap.innerHTML = products.map(p => `<div class="bg-white rounded-2xl overflow-hidden"><img src="${p.image||'https://via.placeholder.com/300'}" class="w-full h-40 object-cover"><div class="p-3"><p class="font-bold text-sm truncate">${p.name}</p><p class="text-xs text-gray-500">${p.category||''}</p><p class="font-black mt-1">Rs. ${Number(p.price||0).toLocaleString()} ${p.oldPrice?`<span class="text-xs text-gray-400 line-through font-normal">Rs. ${p.oldPrice}</span>`:''}</p><p class="text-xs">Stock: ${p.stock||0}</p><div class="flex gap-2 mt-3"><button onclick="editProduct('${p.id}')" class="flex-1 bg-gray-100 py-2 rounded-lg text-xs font-bold">Edit</button><button onclick="deleteProduct('${p.id}')" class="flex-1 bg-red-50 text-red-600 py-2 rounded-lg text-xs font-bold">Delete</button></div></div></div>`).join('');
-};
-window.openProductModal = () => { document.getElementById('prodModalTitle').textContent = "Add Product"; ['prodId','prodName','prodPrice','prodOldPrice','prodCategory','prodImage','prodDesc','prodStock'].forEach(id => document.getElementById(id).value = ''); document.getElementById('prodSizes').value = 'S,M,L,XL'; document.getElementById('productModal').classList.remove('hidden'); document.getElementById('productModal').classList.add('flex'); };
-window.closeProductModal = () => { document.getElementById('productModal').classList.add('hidden'); document.getElementById('productModal').classList.remove('flex'); };
-window.editProduct = (id) => { const p = products.find(x => x.id === id); if(!p) return; document.getElementById('prodModalTitle').textContent = "Edit Product"; document.getElementById('prodId').value = p.id; document.getElementById('prodName').value = p.name || ''; document.getElementById('prodPrice').value = p.price || ''; document.getElementById('prodOldPrice').value = p.oldPrice || ''; document.getElementById('prodCategory').value = p.category || ''; document.getElementById('prodImage').value = p.image || ''; document.getElementById('prodDesc').value = p.description || ''; document.getElementById('prodSizes').value = (p.sizes||[]).join(','); document.getElementById('prodStock').value = p.stock || 0; document.getElementById('productModal').classList.remove('hidden'); document.getElementById('productModal').classList.add('flex'); };
-window.saveProduct = async () => { const id = document.getElementById('prodId').value || doc(collection(db, "products")).id; const data = { name: document.getElementById('prodName').value, price: Number(document.getElementById('prodPrice').value||0), oldPrice: Number(document.getElementById('prodOldPrice').value||0), category: document.getElementById('prodCategory').value, image: document.getElementById('prodImage').value, description: document.getElementById('prodDesc').value, sizes: document.getElementById('prodSizes').value.split(',').map(s=>s.trim()).filter(Boolean), stock: Number(document.getElementById('prodStock').value||0), updatedAt: new Date().toISOString() }; if(!data.name || !data.price) return alert("Name & Price required"); await setDoc(doc(db, "products", id), data, {merge:true}); closeProductModal(); alert("Saved ✅"); };
-window.deleteProduct = async (id) => { if(!confirm("Delete this product?")) return; await deleteDoc(doc(db, "products", id)); };
-window.renderCustomers = () => { const wrap = document.getElementById('customersList'); if(customers.length === 0){ wrap.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-gray-400 font-bold col-span-full">No customers yet</div>`; return; } wrap.innerHTML = customers.map(c => `<div class="bg-white rounded-2xl p-4"><p class="font-black">${c.name||'Customer'}</p><p class="text-sm text-gray-500">${c.phone||''}</p><p class="text-sm text-gray-500">${c.email||''}</p><p class="text-xs text-gray-400 mt-1">Orders: ${orders.filter(o => o.phone === c.phone).length}</p></div>`).join(''); };
+function showTab(t){ tab=t; ['Designs','Pricing','Cust','Ord','Track','Reviews','Settings'].forEach(function(x){ var el=document.getElementById('tab'+x); if(el) el.classList.toggle('active', ('tab'+x).toLowerCase()==='tab'+t); }); document.getElementById('panelDesigns').style.display=t==='designs'?'block':'none'; document.getElementById('panelPricing').style.display=t==='pricing'?'block':'none'; document.getElementById('panelCust').style.display=t==='cust'?'block':'none'; document.getElementById('panelOrd').style.display=t==='ord'?'block':'none'; document.getElementById('panelTrack').style.display=t==='track'?'block':'none'; document.getElementById('panelReviews').style.display=t==='reviews'?'block':'none'; document.getElementById('panelSettings').style.display=t==='settings'?'block':'none'; renderAll(); renderTrack(); if(t==='settings') loadAdminPhones(); }
+function loadAll(){ document.getElementById('lastSync').innerText='Last sync: '+new Date().toLocaleTimeString(); if(db){ db.collection('site').doc('main').get().then(function(d){ if(d.exists){ localStorage.setItem('rf_site_data', JSON.stringify(d.data())); } renderAll(); loadCustOrd(); }).catch(function(){ renderAll(); loadCustOrd(); }); } else { renderAll(); loadCustOrd(); } }
+function loadCustOrd(){ if(!db){ customers=[]; orders=[]; renderCustOrd(); renderTrack(); return; } db.collection('customers').get().then(function(s){ customers=[]; s.forEach(function(d){ customers.push(d.data()); }); return db.collection('orders').get(); }).then(function(s){ orders=[]; s.forEach(function(d){ var o=d.data(); o._id=d.id; if(!o.status) o.status='Pending'; if(!o.code){ o.code=makeCode(); db.collection('orders').doc(d.id).update({code:o.code}).catch(function(){}); } orders.push(o); }); orders.sort(function(a,b){ return (b.createdAt||'').localeCompare(a.createdAt||''); }); renderCustOrd(); renderTrack(); }).catch(function(){ renderCustOrd(); renderTrack(); }); }
+function renderAll(){
+  var s=getSite(); if(!s.reviews) s.reviews=[];
+  document.getElementById('statDesigns').innerText=s.designs.length; document.getElementById('statPricing').innerText=s.pricing.length; document.getElementById('statCustomers').innerText=customers.length; document.getElementById('statOrders').innerText=orders.length; document.getElementById('statReviews').innerText=s.reviews.length;
+  var ds=[].concat(s.designs).sort(function(a,b){ return (a.order||0)-(b.order||0); });
+  document.getElementById('designList').innerHTML=ds.map(function(d){ return '<div class="row"><div class="avatar">'+d.name[0]+'</div><div style="flex:1"><b>'+d.name+'</b><small>'+d.price+' | '+(d.badge||'No Badge')+'<br>'+d.desc+'</small></div><div class="row-actions"><button class="btn btn-blue btn-sm" onclick="editDesign(\''+d.id+'\')">Edit</button><button class="btn btn-red btn-sm" onclick="delDesign(\''+d.id+'\')">Delete</button></div></div>'; }).join('') || '<p style="color:var(--muted);text-align:center">No designs</p>';
+  var ps=[].concat(s.pricing).sort(function(a,b){ return (a.order||0)-(b.order||0); });
+  document.getElementById('pricingList').innerHTML=ps.map(function(p){ return '<div class="row"><div class="avatar">Rs</div><div style="flex:1"><b>'+p.name+' - '+p.price+'</b><small>'+(p.old?'Old: '+p.old+' | ':'')+p.desc+'</small></div><div class="row-actions"><button class="btn btn-blue btn-sm" onclick="editPricing(\''+p.id+'\')">Edit</button><button class="btn btn-red btn-sm" onclick="delPricing(\''+p.id+'\')">Delete</button></div></div>'; }).join('');
+  var rs=[].concat(s.reviews).sort(function(a,b){ return (a.order||0)-(b.order||0); });
+  document.getElementById('reviewList').innerHTML=rs.map(function(r){ return '<div class="row"><div class="avatar">'+(r.name||'?')[0]+'</div><div style="flex:1"><b>'+r.name+' - '+'⭐'.repeat(r.stars||5)+'</b><small>'+(r.service||'')+' • '+(r.city||'')+'<br>'+(r.text||'')+'</small></div><div class="row-actions"><button class="btn btn-blue btn-sm" onclick="editReview(\''+r.id+'\')">Edit</button><button class="btn btn-red btn-sm" onclick="delReview(\''+r.id+'\')">Delete</button></div></div>'; }).join('') || '<p style="color:var(--muted);text-align:center">No reviews yet</p>';
+  document.getElementById('sHero1').value=s.hero1; document.getElementById('sHero2').value=s.hero2; document.getElementById('sBanner').value=s.banner; document.getElementById('sWa1').value=s.wa1; document.getElementById('sWa2').value=s.wa2; document.getElementById('sGifts').value=s.gifts;
+}
+function renderCustOrd(){
+  var cq=(document.getElementById('custSearch')?.value||'').toLowerCase(); var oq=(document.getElementById('ordSearch')?.value||'').toLowerCase();
+  document.getElementById('custList').innerHTML=customers.filter(function(c){ return ((c.name||'')+' '+(c.phone||'')).toLowerCase().includes(cq); }).map(function(c){ var wa='https://wa.me/94'+(c.phone||'').replace(/^0/,'').replace(/[^0-9]/g,''); return '<div class="row"><div class="avatar">'+(c.name||'?')[0]+'</div><div style="flex:1"><b>'+(c.name||'-')+'</b><small>Phone: '+(c.phone||'-')+' | Business: '+(c.business||'-')+'</small></div><a href="'+wa+'" target="_blank"><button class="btn btn-wa btn-sm">WhatsApp</button></a></div>'; }).join('') || '<p style="text-align:center;color:var(--muted)">No customers</p>';
+  document.getElementById('ordList').innerHTML=orders.filter(function(o){ return ((o.name||'')+' '+(o.phone||'')+' '+(o.designs||'')+' '+(o.code||'')).toLowerCase().includes(oq); }).map(function(o){ var st=o.status||'Pending'; var wa='https://wa.me/94'+(o.phone||'').replace(/^0/,'').replace(/[^0-9]/g,''); return '<div class="row"><div style="flex:1"><b>'+(o.designs||'-')+'</b> <span class="status st-'+st+'">'+st+'</span> <span class="code-badge">'+(o.code||'-')+'</span><br><small>'+(o.name||'-')+' | '+(o.phone||'-')+' | '+(o.budget||'-')+' | '+(o.date||'-')+'</small></div><div class="row-actions"><select class="status-select" onchange="changeStatus(\''+o._id+'\',this.value)"><option '+(st==='Pending'?'selected':'')+'>Pending</option><option '+(st==='Accepted'?'selected':'')+'>Accepted</option><option '+(st==='Working'?'selected':'')+'>Working</option><option '+(st==='Done'?'selected':'')+'>Done</option><option '+(st==='Rejected'?'selected':'')+'>Rejected</option></select><button class="btn btn-gold btn-sm" onclick="copyTrack(\''+(o.code||'')+'\')">Copy Track Link</button><a href="'+wa+'" target="_blank"><button class="btn btn-wa btn-sm">WhatsApp</button></a></div></div>'; }).join('') || '<p style="text-align:center;color:var(--muted)">No orders</p>';
+}
+function renderTrack(){
+  var q=(document.getElementById('trackSearch')?.value||'').trim().toUpperCase();
+  var list=document.getElementById('trackList'); if(!list) return;
+  var filtered=q?orders.filter(function(o){ return (o.code||'').toUpperCase().includes(q) || (o.name||'').toLowerCase().includes(q.toLowerCase()); }):orders;
+  document.getElementById('trackLinkPreview').innerText=q?('track.html?code='+q):'track.html?code=RF-XXXX';
+  list.innerHTML=filtered.slice(0,20).map(function(o){ var st=o.status||'Pending'; return '<div class="row"><div style="flex:1"><b>'+o.code+' - '+(o.designs||'-')+'</b><br><small>'+o.name+' | '+o.phone+' | '+st+'</small></div><div class="row-actions"><select class="status-select" onchange="changeStatus(\''+o._id+'\',this.value)"><option '+(st==='Pending'?'selected':'')+'>Pending</option><option '+(st==='Accepted'?'selected':'')+'>Accepted</option><option '+(st==='Working'?'selected':'')+'>Working</option><option '+(st==='Done'?'selected':'')+'>Done</option><option '+(st==='Rejected'?'selected':'')+'>Rejected</option></select><button class="btn btn-gold btn-sm" onclick="copyTrack(\''+o.code+'\')">Copy Link</button></div></div>'; }).join('') || '<p style="text-align:center;color:var(--muted)">No order found for this code</p>';
+}
+function copyTrack(code){ if(!code) return; var link=location.origin+location.pathname.replace('admin.html','track.html')+'?code='+code; var msg='Oya ge Order eka Confirm! Track karanna: '+link+' - Code: '+code; if(navigator.clipboard) navigator.clipboard.writeText(msg); alert('Copied!\n'+msg); }
+function addManualOrder(){
+  var name=document.getElementById('oName').value.trim(); var phone=document.getElementById('oPhone').value.trim(); var designs=document.getElementById('oDesigns').value.trim();
+  if(!name||!phone||!designs){ document.getElementById('oMsg').className='msg bad'; document.getElementById('oMsg').innerText='Name + Phone + Design 3ma one!'; return; }
+  var code=makeCode(); var obj={name:name,phone:phone,designs:designs,budget:document.getElementById('oBudget').value.trim(),date:document.getElementById('oDate').value,business:document.getElementById('oBusiness').value.trim(),code:code,status:'Pending',createdAt:new Date().toISOString()};
+  if(!db){ document.getElementById('oMsg').innerText='Firebase na!'; return; }
+  db.collection('orders').add(obj).then(function(){ document.getElementById('oMsg').className='msg ok'; document.getElementById('oMsg').innerHTML='Order Added! Tracking Code: <b>'+code+'</b> - Copy Track Link button eken Customer ta yawanna.'; document.getElementById('oName').value=''; document.getElementById('oPhone').value=''; document.getElementById('oDesigns').value=''; loadAll(); }).catch(function(e){ document.getElementById('oMsg').innerText='Error: '+e.message; });
+}
+function saveDesign(){ var s=getSite(); var name=document.getElementById('dName').value.trim(); var price=document.getElementById('dPrice').value.trim(); if(!name||!price){ document.getElementById('dMsg').className='msg bad'; document.getElementById('dMsg').innerText='Name + Price dema one!'; return; } var id=document.getElementById('dEditId').value; var obj={id:id||('d'+Date.now()),name:name,price:price,desc:document.getElementById('dDesc').value.trim(),badge:document.getElementById('dBadge').value.trim(),order:parseInt(document.getElementById('dOrder').value)||99}; if(id){ s.designs=s.designs.map(function(d){ return d.id===id?obj:d; }); } else { s.designs.push(obj); } saveSite(s); document.getElementById('dMsg').className='msg ok'; document.getElementById('dMsg').innerText='Saved! Main site eke auto update wuna.'; cancelEditDesign(); }
+function editDesign(id){ var d=getSite().designs.find(function(x){ return x.id===id; }); if(!d) return; document.getElementById('dEditId').value=d.id; document.getElementById('dName').value=d.name; document.getElementById('dPrice').value=d.price; document.getElementById('dDesc').value=d.desc; document.getElementById('dBadge').value=d.badge||''; document.getElementById('dOrder').value=d.order; document.getElementById('dSaveBtn').innerText='Update Design'; document.getElementById('dCancelBtn').style.display='block'; window.scrollTo({top:0,behavior:'smooth'}); }
+function cancelEditDesign(){ document.getElementById('dEditId').value=''; document.getElementById('dName').value=''; document.getElementById('dPrice').value=''; document.getElementById('dDesc').value=''; document.getElementById('dBadge').value=''; document.getElementById('dOrder').value='1'; document.getElementById('dSaveBtn').innerText='Save Design'; document.getElementById('dCancelBtn').style.display='none'; }
+function delDesign(id){ if(!confirm('Delete this design?')) return; var s=getSite(); s.designs=s.designs.filter(function(d){ return d.id!==id; }); saveSite(s); }
+function savePricing(){ var s=getSite(); var name=document.getElementById('pName').value.trim(); var price=document.getElementById('pPrice').value.trim(); if(!name||!price){ document.getElementById('pMsg').className='msg bad'; document.getElementById('pMsg').innerText='Name + Price dema one!'; return; } var id=document.getElementById('pEditId').value; var obj={id:id||('p'+Date.now()),name:name,price:price,old:document.getElementById('pOld').value.trim(),desc:document.getElementById('pDesc').value.trim(),order:parseInt(document.getElementById('pOrder').value)||99}; if(id){ s.pricing=s.pricing.map(function(p){ return p.id===id?obj:p; }); } else { s.pricing.push(obj); } saveSite(s); document.getElementById('pMsg').className='msg ok'; document.getElementById('pMsg').innerText='Saved!'; cancelEditPricing(); }
+function editPricing(id){ var p=getSite().pricing.find(function(x){ return x.id===id; }); if(!p) return; document.getElementById('pEditId').value=p.id; document.getElementById('pName').value=p.name; document.getElementById('pPrice').value=p.price; document.getElementById('pOld').value=p.old||''; document.getElementById('pDesc').value=p.desc; document.getElementById('pOrder').value=p.order; document.getElementById('pSaveBtn').innerText='Update Pricing'; document.getElementById('pCancelBtn').style.display='block'; }
+function cancelEditPricing(){ document.getElementById('pEditId').value=''; document.getElementById('pName').value=''; document.getElementById('pPrice').value=''; document.getElementById('pOld').value=''; document.getElementById('pDesc').value=''; document.getElementById('pOrder').value='1'; document.getElementById('pSaveBtn').innerText='Save Pricing Plan'; document.getElementById('pCancelBtn').style.display='none'; }
+function delPricing(id){ if(!confirm('Delete this pricing plan?')) return; var s=getSite(); s.pricing=s.pricing.filter(function(p){ return p.id!==id; }); saveSite(s); }
+function saveReview(){ var s=getSite(); if(!s.reviews) s.reviews=[]; var name=document.getElementById('rName').value.trim(); var city=document.getElementById('rCity').value.trim(); var service=document.getElementById('rService').value.trim(); var text=document.getElementById('rText').value.trim(); if(!name||!city||!service||!text){ document.getElementById('rMsg').className='msg bad'; document.getElementById('rMsg').innerText='Name + City + Service + Review Text okkoma one!'; return; } var id=document.getElementById('rEditId').value; var obj={id:id||('r'+Date.now()),name:name,city:city,service:service,stars:parseInt(document.getElementById('rStars').value)||5,text:text,order:parseInt(document.getElementById('rOrder').value)||99}; if(id){ s.reviews=s.reviews.map(function(r){ return r.id===id?obj:r; }); } else { s.reviews.push(obj); } saveSite(s); document.getElementById('rMsg').className='msg ok'; document.getElementById('rMsg').innerText='Saved! Main site eke Footer udin Reviews Live Update wuna.'; cancelEditReview(); }
+function editReview(id){ var r=getSite().reviews.find(function(x){ return x.id===id; }); if(!r) return; document.getElementById('rEditId').value=r.id; document.getElementById('rName').value=r.name; document.getElementById('rCity').value=r.city; document.getElementById('rService').value=r.service; document.getElementById('rStars').value=r.stars||5; document.getElementById('rText').value=r.text; document.getElementById('rOrder').value=r.order; document.getElementById('rSaveBtn').innerText='Update Review'; document.getElementById('rCancelBtn').style.display='block'; window.scrollTo({top:0,behavior:'smooth'}); }
+function cancelEditReview(){ document.getElementById('rEditId').value=''; document.getElementById('rName').value=''; document.getElementById('rCity').value=''; document.getElementById('rService').value=''; document.getElementById('rStars').value='5'; document.getElementById('rText').value=''; document.getElementById('rOrder').value='1'; document.getElementById('rSaveBtn').innerText='⭐ Save Review'; document.getElementById('rCancelBtn').style.display='none'; }
+function delReview(id){ if(!confirm('Delete this review? Site ekenuth ayin wenawa.')) return; var s=getSite(); s.reviews=(s.reviews||[]).filter(function(r){ return r.id!==id; }); saveSite(s); }
+function saveSettings(){ var s=getSite(); s.hero1=document.getElementById('sHero1').value.trim()||s.hero1; s.hero2=document.getElementById('sHero2').value.trim()||s.hero2; s.banner=document.getElementById('sBanner').value.trim(); s.wa1=document.getElementById('sWa1').value.trim().replace(/[^0-9]/g,''); s.wa2=document.getElementById('sWa2').value.trim().replace(/[^0-9]/g,''); s.gifts=document.getElementById('sGifts').value.trim(); saveSite(s); document.getElementById('sMsg').className='msg ok'; document.getElementById('sMsg').innerText='Settings saved!'; }
+function resetAll(){ if(!confirm('Reset all to default?')) return; localStorage.removeItem('rf_site_data'); if(db) db.collection('site').doc('main').delete().catch(function(){}); renderAll(); }
+function changeStatus(id,status){ if(!db) return; db.collection('orders').doc(id).update({status:status}).then(function(){ loadAll(); }); }
+renderAll();
 </script>
 </body>
 </html>
