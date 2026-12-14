@@ -34,9 +34,9 @@ input:focus,select:focus,textarea:focus{border-color:#111827!important}
     <label class="text-xs font-bold text-gray-500">PHONE NUMBER</label>
     <input id="loginPhone" type="tel" value="+94" class="w-full border-2 rounded-xl px-4 py-3 mt-1 font-bold" placeholder="+94715375553">
     
-    <div id="recaptcha-container" class="my-4 flex justify-center"></div>
+    <div id="recaptcha-container" class="my-2"></div>
 
-    <button id="sendOtpBtn" onclick="sendOTP()" class="w-full bg-black text-white py-3.5 rounded-xl font-bold hover:bg-gray-800">Send OTP</button>
+    <button id="sendOtpBtn" onclick="sendOTP()" class="w-full bg-black text-white py-3.5 rounded-xl font-bold hover:bg-gray-800 mt-2">Send OTP</button>
 
     <div id="otpBox" class="hidden mt-4">
       <label class="text-xs font-bold text-gray-500">ENTER OTP CODE</label>
@@ -146,7 +146,7 @@ input:focus,select:focus,textarea:focus{border-color:#111827!important}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 // ✅ CORRECT API KEY
@@ -180,27 +180,30 @@ function normalizePhone(p){
 
 window.setupRecaptcha = () => {
   if(recaptchaVerifier) return;
-  recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'normal' });
+  // ✅ FIXED: invisible - no need to tick checkbox, fixes internal-error
+  recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
 };
 
 window.sendOTP = async () => {
   const msg = document.getElementById('loginMsg');
+  const btn = document.getElementById('sendOtpBtn');
   let phone = normalizePhone(document.getElementById('loginPhone').value);
   document.getElementById('loginPhone').value = phone;
   if(phone.length < 10){ msg.textContent = "Enter valid phone number"; return; }
   msg.textContent = "Checking access...";
+  btn.disabled = true;
+  btn.textContent = "Please wait...";
   try{
-    // Check adminPhones collection - if empty, only MAIN_ADMIN allowed
     const snap = await getDocs(collection(db, "adminPhones"));
     let allowed = [];
     snap.forEach(d => allowed.push(d.data().phone));
     if(allowed.length === 0){
       allowed = [MAIN_ADMIN];
-      // auto-create main admin doc
       try{ await setDoc(doc(db, "adminPhones", MAIN_ADMIN.replace('+','')), { phone: MAIN_ADMIN, role: "main", createdAt: new Date().toISOString() }); }catch(e){}
     }
     if(!allowed.includes(phone)){
       msg.textContent = "❌ Access Denied! This number is not authorized.";
+      btn.disabled = false; btn.textContent = "Send OTP";
       return;
     }
     window.setupRecaptcha();
@@ -209,13 +212,13 @@ window.sendOTP = async () => {
     document.getElementById('otpBox').classList.remove('hidden');
     msg.textContent = "✅ OTP Sent! Check your phone.";
     msg.className = "text-center text-sm font-bold mt-4 text-green-600";
+    btn.disabled = false; btn.textContent = "Send OTP";
   }catch(e){
     console.error(e);
     msg.textContent = "OTP Error: " + e.message;
     msg.className = "text-center text-sm font-bold mt-4 text-red-600";
-    // reset recaptcha on error so user can retry
+    btn.disabled = false; btn.textContent = "Send OTP";
     try{ recaptchaVerifier.clear(); recaptchaVerifier = null; }catch(_){}
-    window.setupRecaptcha();
   }
 };
 
@@ -252,7 +255,6 @@ function showAdmin(phone){
   document.getElementById('adminPhoneLabel').textContent = phone || '';
 }
 
-// Auto-login if already logged
 if(localStorage.getItem('rf_admin_logged') === '1'){
   showAdmin(localStorage.getItem('rf_admin_phone'));
   loadAll();
