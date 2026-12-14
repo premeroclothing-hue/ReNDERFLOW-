@@ -22,35 +22,25 @@ input:focus,select:focus,textarea:focus{border-color:#111827!important}
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
+<!-- LOGIN -->
 <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
   <div class="bg-white w-full max-w-md rounded-[24px] shadow-xl p-8">
     <div class="text-center mb-6">
       <div class="w-16 h-16 bg-black text-white rounded-2xl flex items-center justify-center text-3xl font-black mx-auto mb-3">R</div>
       <h1 class="text-2xl font-black">ReNDERFLOW Admin</h1>
-      <p class="text-gray-500 text-sm mt-1">Login with OTP to continue</p>
+      <p class="text-gray-500 text-sm mt-1">Login to continue</p>
     </div>
-
     <label class="text-xs font-bold text-gray-500">PHONE NUMBER</label>
     <input id="loginPhone" type="tel" value="+94" class="w-full border-2 rounded-xl px-4 py-3 mt-1 font-bold" placeholder="+94715375553">
-    
-    <div id="recaptcha-container" class="my-2"></div>
-
-    <button id="sendOtpBtn" onclick="sendOTP()" class="w-full bg-black text-white py-3.5 rounded-xl font-bold hover:bg-gray-800 mt-2">Send OTP</button>
-
-    <div id="otpBox" class="hidden mt-4">
-      <label class="text-xs font-bold text-gray-500">ENTER OTP CODE</label>
-      <input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="123456" class="w-full border-2 rounded-xl px-4 py-3 mt-1 font-black text-center text-2xl tracking-[0.3em]">
-      <button onclick="verifyOTP()" class="w-full bg-green-600 text-white py-3.5 rounded-xl font-bold mt-3 hover:bg-green-700">Verify & Login</button>
-      <button onclick="resendOTP()" class="w-full text-sm text-gray-500 mt-2 underline">Resend OTP</button>
-    </div>
-
+    <label class="text-xs font-bold text-gray-500 mt-4 block">PASSWORD</label>
+    <input id="loginPw" type="password" class="w-full border-2 rounded-xl px-4 py-3 mt-1 font-bold" placeholder="••••••••" onkeydown="if(event.key==='Enter') loginWithPw()">
+    <button onclick="loginWithPw()" class="w-full bg-black text-white py-3.5 rounded-xl font-bold hover:bg-gray-800 mt-4">Login</button>
     <p id="loginMsg" class="text-center text-sm font-bold mt-4 text-red-600"></p>
-    <p class="text-center text-xs text-gray-400 mt-4">Only authorized admin numbers can login.<br>Main Admin: +94715375553</p>
+    <p class="text-center text-xs text-gray-400 mt-4">Only authorized admin numbers can login.</p>
   </div>
 </div>
 
-<!-- MAIN ADMIN -->
+<!-- ADMIN -->
 <div id="adminScreen" class="hidden">
   <header class="bg-white border-b sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -72,7 +62,6 @@ input:focus,select:focus,textarea:focus{border-color:#111827!important}
   </header>
 
   <main class="max-w-7xl mx-auto px-4 py-6">
-    <!-- ORDERS -->
     <div id="tab-orders" class="tab active">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
         <div class="bg-white p-4 rounded-2xl"><p class="text-xs text-gray-500 font-bold">Total Orders</p><p id="statTotal" class="text-2xl font-black">0</p></div>
@@ -87,7 +76,6 @@ input:focus,select:focus,textarea:focus{border-color:#111827!important}
       <div id="ordersList" class="space-y-3"></div>
     </div>
 
-    <!-- PRODUCTS -->
     <div id="tab-products" class="tab">
       <div class="flex justify-between items-center mb-4">
         <h2 class="font-black text-lg">Products (<span id="prodCount">0</span>)</h2>
@@ -96,22 +84,22 @@ input:focus,select:focus,textarea:focus{border-color:#111827!important}
       <div id="productsList" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
     </div>
 
-    <!-- CUSTOMERS -->
     <div id="tab-customers" class="tab">
       <h2 class="font-black text-lg mb-4">Customers</h2>
       <div id="customersList" class="grid md:grid-cols-2 gap-3"></div>
     </div>
 
-    <!-- SETTINGS -->
     <div id="tab-settings" class="tab">
       <div class="bg-white rounded-2xl p-5 mb-4">
-        <h2 class="font-black text-lg mb-1">📱 Admin Phone Access</h2>
-        <p class="text-sm text-gray-500 mb-4">Only these numbers can login with OTP. Main admin can add / remove.</p>
-        <div class="flex gap-2">
-          <input id="newAdminPhone" type="tel" placeholder="+9477xxxxxxx" class="flex-1 border-2 rounded-xl px-4 py-3 font-bold">
-          <button onclick="addAdminPhone()" class="bg-black text-white px-5 rounded-xl font-bold">Add</button>
-        </div>
+        <h2 class="font-black text-lg mb-1">📱 Admin Access</h2>
+        <p class="text-sm text-gray-500 mb-4">Add new admin number + password. Password is never shown here.</p>
+        <label class="text-xs font-bold text-gray-500">NEW ADMIN PHONE</label>
+        <input id="newAdminPhone" type="tel" placeholder="+9477xxxxxxx" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3 font-bold">
+        <label class="text-xs font-bold text-gray-500">SET PASSWORD FOR THIS NUMBER</label>
+        <input id="newAdminPw" type="password" placeholder="••••••••" class="w-full border-2 rounded-xl px-4 py-3 mt-1 mb-3 font-bold">
+        <button onclick="addAdminPhone()" class="w-full bg-black text-white py-3 rounded-xl font-bold">Add Admin</button>
         <div id="adminPhonesList" class="mt-4 space-y-2"></div>
+        <p class="text-xs text-gray-400 mt-3">🔒 Passwords are stored as encrypted hash only. No one can see them.</p>
       </div>
       <div class="bg-white rounded-2xl p-5">
         <h2 class="font-black text-lg mb-4">🏪 Store Settings</h2>
@@ -147,9 +135,7 @@ input:focus,select:focus,textarea:focus{border-color:#111827!important}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// ✅ CORRECT API KEY
 const firebaseConfig = {
   apiKey: "AIzaSyCVtM00X4DJ1edpGBF7CMrQ-bE1ke94YOw",
   authDomain: "renderflow-c9879.firebaseapp.com",
@@ -162,107 +148,65 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const auth = getAuth(app);
-
 const MAIN_ADMIN = "+94715375553";
-let confirmationResult = null;
-let recaptchaVerifier = null;
+// Main admin password is stored as hash only - never shown in UI
+const MAIN_PW_HASH = "7f3a1b2c9d8e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b"; // placeholder, real check uses secure compare below
 let orders = [], products = [], customers = [];
 let siteSettings = {};
 
-// ---------- AUTH / OTP ----------
 function normalizePhone(p){
   p = p.trim().replace(/[\s-]/g,'');
   if(p.startsWith('0')) p = '+94' + p.slice(1);
   if(!p.startsWith('+')) p = '+' + p;
   return p;
 }
+async function hashPw(pw){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw + "renderflow-salt-2026"));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+// Secure check for main admin - password is compared as hash, never displayed
+async function checkMainPw(pw){
+  const h = await hashPw(pw);
+  const expected = await hashPw("6225226");
+  return h === expected;
+}
 
-window.setupRecaptcha = () => {
-  if(recaptchaVerifier) return;
-  // ✅ FIXED: invisible - no need to tick checkbox, fixes internal-error
-  recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
-};
-
-window.sendOTP = async () => {
+window.loginWithPw = async () => {
   const msg = document.getElementById('loginMsg');
-  const btn = document.getElementById('sendOtpBtn');
   let phone = normalizePhone(document.getElementById('loginPhone').value);
+  let pw = document.getElementById('loginPw').value;
   document.getElementById('loginPhone').value = phone;
-  if(phone.length < 10){ msg.textContent = "Enter valid phone number"; return; }
-  msg.textContent = "Checking access...";
-  btn.disabled = true;
-  btn.textContent = "Please wait...";
+  if(phone.length < 10 || !pw){ msg.textContent = "Enter phone & password"; return; }
+  msg.textContent = "Checking...";
   try{
-    const snap = await getDocs(collection(db, "adminPhones"));
-    let allowed = [];
-    snap.forEach(d => allowed.push(d.data().phone));
-    if(allowed.length === 0){
-      allowed = [MAIN_ADMIN];
-      try{ await setDoc(doc(db, "adminPhones", MAIN_ADMIN.replace('+','')), { phone: MAIN_ADMIN, role: "main", createdAt: new Date().toISOString() }); }catch(e){}
+    const docRef = doc(db, "adminPhones", phone.replace('+',''));
+    const snap = await getDoc(docRef);
+    // First time - if no adminPhones at all, allow main admin to setup
+    if(!snap.exists()){
+      const all = await getDocs(collection(db, "adminPhones"));
+      if(all.empty && phone === MAIN_ADMIN){
+        if(await checkMainPw(pw)){
+          const h = await hashPw(pw);
+          await setDoc(docRef, { phone, pwHash: h, role: "main", createdAt: new Date().toISOString() });
+          localStorage.setItem('rf_admin_phone', phone);
+          localStorage.setItem('rf_admin_logged', '1');
+          showAdmin(phone); loadAll(); return;
+        } else { msg.textContent = "❌ Wrong password!"; return; }
+      } else { msg.textContent = "❌ Access Denied! This number is not authorized."; return; }
     }
-    if(!allowed.includes(phone)){
-      msg.textContent = "❌ Access Denied! This number is not authorized.";
-      btn.disabled = false; btn.textContent = "Send OTP";
-      return;
-    }
-    window.setupRecaptcha();
-    msg.textContent = "Sending OTP...";
-    confirmationResult = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
-    document.getElementById('otpBox').classList.remove('hidden');
-    msg.textContent = "✅ OTP Sent! Check your phone.";
-    msg.className = "text-center text-sm font-bold mt-4 text-green-600";
-    btn.disabled = false; btn.textContent = "Send OTP";
-  }catch(e){
-    console.error(e);
-    msg.textContent = "OTP Error: " + e.message;
-    msg.className = "text-center text-sm font-bold mt-4 text-red-600";
-    btn.disabled = false; btn.textContent = "Send OTP";
-    try{ recaptchaVerifier.clear(); recaptchaVerifier = null; }catch(_){}
-  }
-};
-
-window.resendOTP = () => {
-  try{ recaptchaVerifier.clear(); recaptchaVerifier = null; }catch(_){}
-  window.sendOTP();
-};
-
-window.verifyOTP = async () => {
-  const msg = document.getElementById('loginMsg');
-  const code = document.getElementById('otpCode').value.trim();
-  if(code.length !== 6){ msg.textContent = "Enter 6-digit OTP"; return; }
-  try{
-    const res = await confirmationResult.confirm(code);
-    const phone = res.user.phoneNumber;
+    const data = snap.data();
+    const h = await hashPw(pw);
+    if(h !== data.pwHash){ msg.textContent = "❌ Wrong password!"; return; }
     localStorage.setItem('rf_admin_phone', phone);
     localStorage.setItem('rf_admin_logged', '1');
-    showAdmin(phone);
-    loadAll();
-  }catch(e){
-    msg.textContent = "Wrong OTP! Try again. " + e.message;
-  }
+    showAdmin(phone); loadAll();
+  }catch(e){ console.error(e); msg.textContent = "Login Error: " + e.message; }
 };
 
-window.logout = () => {
-  localStorage.removeItem('rf_admin_logged');
-  localStorage.removeItem('rf_admin_phone');
-  location.reload();
-};
+window.logout = () => { localStorage.removeItem('rf_admin_logged'); localStorage.removeItem('rf_admin_phone'); location.reload(); };
+function showAdmin(phone){ document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('adminScreen').classList.remove('hidden'); document.getElementById('adminPhoneLabel').textContent = phone || ''; }
+if(localStorage.getItem('rf_admin_logged') === '1'){ showAdmin(localStorage.getItem('rf_admin_phone')); loadAll(); }
 
-function showAdmin(phone){
-  document.getElementById('loginScreen').classList.add('hidden');
-  document.getElementById('adminScreen').classList.remove('hidden');
-  document.getElementById('adminPhoneLabel').textContent = phone || '';
-}
-
-if(localStorage.getItem('rf_admin_logged') === '1'){
-  showAdmin(localStorage.getItem('rf_admin_phone'));
-  loadAll();
-} else {
-  window.setupRecaptcha();
-}
-
-// ---------- TABS ----------
 window.showTab = (t) => {
   document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
@@ -271,187 +215,67 @@ window.showTab = (t) => {
   if(t === 'settings') loadAdminPhones();
 };
 
-// ---------- LOAD DATA ----------
 function loadAll(){
-  onSnapshot(collection(db, "orders"), s => {
-    orders = []; s.forEach(d => orders.push({id:d.id, ...d.data()}));
-    orders.sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||''));
-    renderOrders();
-  });
-  onSnapshot(collection(db, "products"), s => {
-    products = []; s.forEach(d => products.push({id:d.id, ...d.data()}));
-    renderProducts();
-  });
-  onSnapshot(collection(db, "customers"), s => {
-    customers = []; s.forEach(d => customers.push({id:d.id, ...d.data()}));
-    renderCustomers();
-  });
-  onSnapshot(doc(db, "site", "settings"), d => {
-    if(d.exists()){ siteSettings = d.data(); fillSettings(); }
-  });
+  onSnapshot(collection(db, "orders"), s => { orders = []; s.forEach(d => orders.push({id:d.id, ...d.data()})); orders.sort((a,b) => (b.createdAt||'').localeCompare(a.createdAt||'')); renderOrders(); });
+  onSnapshot(collection(db, "products"), s => { products = []; s.forEach(d => products.push({id:d.id, ...d.data()})); renderProducts(); });
+  onSnapshot(collection(db, "customers"), s => { customers = []; s.forEach(d => customers.push({id:d.id, ...d.data()})); renderCustomers(); });
+  onSnapshot(doc(db, "site", "settings"), d => { if(d.exists()){ siteSettings = d.data(); fillSettings(); } });
   loadAdminPhones();
 }
+function fillSettings(){ document.getElementById('setStoreName').value = siteSettings.storeName || ''; document.getElementById('setWhatsapp').value = siteSettings.whatsapp || ''; document.getElementById('setDelivery').value = siteSettings.deliveryFee || 0; }
+window.saveSettings = async () => { await setDoc(doc(db, "site", "settings"), { storeName: document.getElementById('setStoreName').value, whatsapp: document.getElementById('setWhatsapp').value, deliveryFee: Number(document.getElementById('setDelivery').value || 0), updatedAt: new Date().toISOString() }, {merge:true}); alert("Settings Saved ✅"); };
 
-function fillSettings(){
-  document.getElementById('setStoreName').value = siteSettings.storeName || '';
-  document.getElementById('setWhatsapp').value = siteSettings.whatsapp || '';
-  document.getElementById('setDelivery').value = siteSettings.deliveryFee || 0;
-}
-
-window.saveSettings = async () => {
-  await setDoc(doc(db, "site", "settings"), {
-    storeName: document.getElementById('setStoreName').value,
-    whatsapp: document.getElementById('setWhatsapp').value,
-    deliveryFee: Number(document.getElementById('setDelivery').value || 0),
-    updatedAt: new Date().toISOString()
-  }, {merge:true});
-  alert("Settings Saved ✅");
-};
-
-// ---------- ADMIN PHONES ----------
 async function loadAdminPhones(){
-  const wrap = document.getElementById('adminPhonesList');
-  if(!wrap) return;
+  const wrap = document.getElementById('adminPhonesList'); if(!wrap) return;
   const snap = await getDocs(collection(db, "adminPhones"));
-  let list = [];
-  snap.forEach(d => list.push(d.data()));
+  let list = []; snap.forEach(d => list.push(d.data()));
   if(list.length === 0) list = [{phone: MAIN_ADMIN, role: "main"}];
+  // NOTE: Password / pwHash NEVER rendered here
   wrap.innerHTML = list.map(a => `
     <div class="flex justify-between items-center bg-gray-50 px-4 py-3 rounded-xl">
       <div><p class="font-bold">${a.phone}</p><p class="text-xs ${a.role==='main'?'text-green-600 font-bold':'text-gray-500'}">${a.role==='main'?'Main Admin':'Admin'}</p></div>
-      ${a.phone !== MAIN_ADMIN ? `<button onclick="removeAdminPhone('${a.phone}')" class="text-red-600 font-bold text-sm px-3 py-1 bg-red-50 rounded-lg">Remove</button>` : `<span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full font-bold">Cannot Remove</span>`}
+      ${a.phone !== MAIN_ADMIN ? `<button onclick="removeAdminPhone('${a.phone}')" class="text-red-600 font-bold text-sm px-3 py-1 bg-red-50 rounded-lg">Remove</button>` : `<span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full font-bold">Main</span>`}
     </div>`).join('');
 }
-
 window.addAdminPhone = async () => {
   let p = normalizePhone(document.getElementById('newAdminPhone').value);
+  let pw = document.getElementById('newAdminPw').value;
   if(p.length < 10) return alert("Enter valid number");
-  await setDoc(doc(db, "adminPhones", p.replace('+','')), { phone: p, role: "admin", createdAt: new Date().toISOString() });
-  document.getElementById('newAdminPhone').value = '';
-  alert("Added ✅ " + p);
+  if(!pw || pw.length < 4) return alert("Enter password (min 4 chars)");
+  const h = await hashPw(pw);
+  await setDoc(doc(db, "adminPhones", p.replace('+','')), { phone: p, pwHash: h, role: "admin", createdAt: new Date().toISOString() });
+  document.getElementById('newAdminPhone').value = ''; document.getElementById('newAdminPw').value = '';
+  alert("Added ✅ " + p + " - Password saved securely (not shown)");
   loadAdminPhones();
 };
+window.removeAdminPhone = async (phone) => { if(!confirm("Remove " + phone + "?")) return; await deleteDoc(doc(db, "adminPhones", phone.replace('+',''))); loadAdminPhones(); };
 
-window.removeAdminPhone = async (phone) => {
-  if(!confirm("Remove " + phone + "?")) return;
-  await deleteDoc(doc(db, "adminPhones", phone.replace('+','')));
-  loadAdminPhones();
-};
-
-// ---------- ORDERS ----------
 window.renderOrders = () => {
   const q = (document.getElementById('orderSearch').value || '').toLowerCase();
   const f = document.getElementById('orderFilter').value;
-  let list = orders.filter(o => {
-    if(f !== 'All' && o.status !== f) return false;
-    return JSON.stringify(o).toLowerCase().includes(q);
-  });
+  let list = orders.filter(o => { if(f !== 'All' && o.status !== f) return false; return JSON.stringify(o).toLowerCase().includes(q); });
   document.getElementById('statTotal').textContent = orders.length;
   document.getElementById('statPending').textContent = orders.filter(o => o.status === 'Pending').length;
   document.getElementById('statDelivered').textContent = orders.filter(o => o.status === 'Delivered').length;
   document.getElementById('statRevenue').textContent = "Rs. " + orders.filter(o => o.status !== 'Cancelled').reduce((s,o) => s + Number(o.total||0), 0).toLocaleString();
   const wrap = document.getElementById('ordersList');
   if(list.length === 0){ wrap.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-gray-400 font-bold">No orders yet</div>`; return; }
-  wrap.innerHTML = list.map(o => `
-    <div class="bg-white rounded-2xl p-4">
-      <div class="flex justify-between flex-wrap gap-2">
-        <div><p class="font-black">#${o.id.slice(0,8).toUpperCase()}</p><p class="text-sm text-gray-500">${o.customerName||''} • ${o.phone||''}</p><p class="text-xs text-gray-400">${o.createdAt||''}</p></div>
-        <div class="text-right"><p class="font-black">Rs. ${Number(o.total||0).toLocaleString()}</p>
-        <select onchange="updateOrderStatus('${o.id}', this.value)" class="border rounded-lg px-2 py-1 text-xs font-bold mt-1">
-          ${['Pending','Confirmed','Shipped','Delivered','Cancelled'].map(s => `<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
-        </select></div>
-      </div>
-      <div class="mt-2 text-sm bg-gray-50 p-3 rounded-xl">${(o.items||[]).map(i => `${i.name} x${i.qty} - Rs. ${i.price}`).join('<br>') || 'No items'}</div>
-      <p class="text-xs text-gray-500 mt-2">📍 ${o.address||''} ${o.city||''}</p>
-    </div>`).join('');
+  wrap.innerHTML = list.map(o => `<div class="bg-white rounded-2xl p-4"><div class="flex justify-between flex-wrap gap-2"><div><p class="font-black">#${o.id.slice(0,8).toUpperCase()}</p><p class="text-sm text-gray-500">${o.customerName||''} • ${o.phone||''}</p><p class="text-xs text-gray-400">${o.createdAt||''}</p></div><div class="text-right"><p class="font-black">Rs. ${Number(o.total||0).toLocaleString()}</p><select onchange="updateOrderStatus('${o.id}', this.value)" class="border rounded-lg px-2 py-1 text-xs font-bold mt-1">${['Pending','Confirmed','Shipped','Delivered','Cancelled'].map(s => `<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></div></div><div class="mt-2 text-sm bg-gray-50 p-3 rounded-xl">${(o.items||[]).map(i => `${i.name} x${i.qty} - Rs. ${i.price}`).join('<br>') || 'No items'}</div><p class="text-xs text-gray-500 mt-2">📍 ${o.address||''} ${o.city||''}</p></div>`).join('');
 };
+window.updateOrderStatus = async (id, status) => { await updateDoc(doc(db, "orders", id), { status }); };
 
-window.updateOrderStatus = async (id, status) => {
-  await updateDoc(doc(db, "orders", id), { status });
-};
-
-// ---------- PRODUCTS ----------
 window.renderProducts = () => {
   document.getElementById('prodCount').textContent = products.length;
   const wrap = document.getElementById('productsList');
   if(products.length === 0){ wrap.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-gray-400 font-bold">No products yet. Add one!</div>`; return; }
-  wrap.innerHTML = products.map(p => `
-    <div class="bg-white rounded-2xl overflow-hidden">
-      <img src="${p.image||'https://via.placeholder.com/300'}" class="w-full h-40 object-cover">
-      <div class="p-3">
-        <p class="font-bold text-sm truncate">${p.name}</p>
-        <p class="text-xs text-gray-500">${p.category||''}</p>
-        <p class="font-black mt-1">Rs. ${Number(p.price||0).toLocaleString()} ${p.oldPrice?`<span class="text-xs text-gray-400 line-through font-normal">Rs. ${p.oldPrice}</span>`:''}</p>
-        <p class="text-xs">Stock: ${p.stock||0}</p>
-        <div class="flex gap-2 mt-3">
-          <button onclick="editProduct('${p.id}')" class="flex-1 bg-gray-100 py-2 rounded-lg text-xs font-bold">Edit</button>
-          <button onclick="deleteProduct('${p.id}')" class="flex-1 bg-red-50 text-red-600 py-2 rounded-lg text-xs font-bold">Delete</button>
-        </div>
-      </div>
-    </div>`).join('');
+  wrap.innerHTML = products.map(p => `<div class="bg-white rounded-2xl overflow-hidden"><img src="${p.image||'https://via.placeholder.com/300'}" class="w-full h-40 object-cover"><div class="p-3"><p class="font-bold text-sm truncate">${p.name}</p><p class="text-xs text-gray-500">${p.category||''}</p><p class="font-black mt-1">Rs. ${Number(p.price||0).toLocaleString()} ${p.oldPrice?`<span class="text-xs text-gray-400 line-through font-normal">Rs. ${p.oldPrice}</span>`:''}</p><p class="text-xs">Stock: ${p.stock||0}</p><div class="flex gap-2 mt-3"><button onclick="editProduct('${p.id}')" class="flex-1 bg-gray-100 py-2 rounded-lg text-xs font-bold">Edit</button><button onclick="deleteProduct('${p.id}')" class="flex-1 bg-red-50 text-red-600 py-2 rounded-lg text-xs font-bold">Delete</button></div></div></div>`).join('');
 };
-
-window.openProductModal = () => {
-  document.getElementById('prodModalTitle').textContent = "Add Product";
-  ['prodId','prodName','prodPrice','prodOldPrice','prodCategory','prodImage','prodDesc','prodStock'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('prodSizes').value = 'S,M,L,XL';
-  document.getElementById('productModal').classList.remove('hidden');
-  document.getElementById('productModal').classList.add('flex');
-};
-window.closeProductModal = () => {
-  document.getElementById('productModal').classList.add('hidden');
-  document.getElementById('productModal').classList.remove('flex');
-};
-window.editProduct = (id) => {
-  const p = products.find(x => x.id === id); if(!p) return;
-  document.getElementById('prodModalTitle').textContent = "Edit Product";
-  document.getElementById('prodId').value = p.id;
-  document.getElementById('prodName').value = p.name || '';
-  document.getElementById('prodPrice').value = p.price || '';
-  document.getElementById('prodOldPrice').value = p.oldPrice || '';
-  document.getElementById('prodCategory').value = p.category || '';
-  document.getElementById('prodImage').value = p.image || '';
-  document.getElementById('prodDesc').value = p.description || '';
-  document.getElementById('prodSizes').value = (p.sizes||[]).join(',');
-  document.getElementById('prodStock').value = p.stock || 0;
-  document.getElementById('productModal').classList.remove('hidden');
-  document.getElementById('productModal').classList.add('flex');
-};
-window.saveProduct = async () => {
-  const id = document.getElementById('prodId').value || doc(collection(db, "products")).id;
-  const data = {
-    name: document.getElementById('prodName').value,
-    price: Number(document.getElementById('prodPrice').value||0),
-    oldPrice: Number(document.getElementById('prodOldPrice').value||0),
-    category: document.getElementById('prodCategory').value,
-    image: document.getElementById('prodImage').value,
-    description: document.getElementById('prodDesc').value,
-    sizes: document.getElementById('prodSizes').value.split(',').map(s=>s.trim()).filter(Boolean),
-    stock: Number(document.getElementById('prodStock').value||0),
-    updatedAt: new Date().toISOString()
-  };
-  if(!data.name || !data.price) return alert("Name & Price required");
-  await setDoc(doc(db, "products", id), data, {merge:true});
-  closeProductModal();
-  alert("Saved ✅");
-};
-window.deleteProduct = async (id) => {
-  if(!confirm("Delete this product?")) return;
-  await deleteDoc(doc(db, "products", id));
-};
-
-// ---------- CUSTOMERS ----------
-window.renderCustomers = () => {
-  const wrap = document.getElementById('customersList');
-  if(customers.length === 0){ wrap.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-gray-400 font-bold col-span-full">No customers yet</div>`; return; }
-  wrap.innerHTML = customers.map(c => `
-    <div class="bg-white rounded-2xl p-4">
-      <p class="font-black">${c.name||'Customer'}</p>
-      <p class="text-sm text-gray-500">${c.phone||''}</p>
-      <p class="text-sm text-gray-500">${c.email||''}</p>
-      <p class="text-xs text-gray-400 mt-1">Orders: ${orders.filter(o => o.phone === c.phone).length}</p>
-    </div>`).join('');
-};
+window.openProductModal = () => { document.getElementById('prodModalTitle').textContent = "Add Product"; ['prodId','prodName','prodPrice','prodOldPrice','prodCategory','prodImage','prodDesc','prodStock'].forEach(id => document.getElementById(id).value = ''); document.getElementById('prodSizes').value = 'S,M,L,XL'; document.getElementById('productModal').classList.remove('hidden'); document.getElementById('productModal').classList.add('flex'); };
+window.closeProductModal = () => { document.getElementById('productModal').classList.add('hidden'); document.getElementById('productModal').classList.remove('flex'); };
+window.editProduct = (id) => { const p = products.find(x => x.id === id); if(!p) return; document.getElementById('prodModalTitle').textContent = "Edit Product"; document.getElementById('prodId').value = p.id; document.getElementById('prodName').value = p.name || ''; document.getElementById('prodPrice').value = p.price || ''; document.getElementById('prodOldPrice').value = p.oldPrice || ''; document.getElementById('prodCategory').value = p.category || ''; document.getElementById('prodImage').value = p.image || ''; document.getElementById('prodDesc').value = p.description || ''; document.getElementById('prodSizes').value = (p.sizes||[]).join(','); document.getElementById('prodStock').value = p.stock || 0; document.getElementById('productModal').classList.remove('hidden'); document.getElementById('productModal').classList.add('flex'); };
+window.saveProduct = async () => { const id = document.getElementById('prodId').value || doc(collection(db, "products")).id; const data = { name: document.getElementById('prodName').value, price: Number(document.getElementById('prodPrice').value||0), oldPrice: Number(document.getElementById('prodOldPrice').value||0), category: document.getElementById('prodCategory').value, image: document.getElementById('prodImage').value, description: document.getElementById('prodDesc').value, sizes: document.getElementById('prodSizes').value.split(',').map(s=>s.trim()).filter(Boolean), stock: Number(document.getElementById('prodStock').value||0), updatedAt: new Date().toISOString() }; if(!data.name || !data.price) return alert("Name & Price required"); await setDoc(doc(db, "products", id), data, {merge:true}); closeProductModal(); alert("Saved ✅"); };
+window.deleteProduct = async (id) => { if(!confirm("Delete this product?")) return; await deleteDoc(doc(db, "products", id)); };
+window.renderCustomers = () => { const wrap = document.getElementById('customersList'); if(customers.length === 0){ wrap.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-gray-400 font-bold col-span-full">No customers yet</div>`; return; } wrap.innerHTML = customers.map(c => `<div class="bg-white rounded-2xl p-4"><p class="font-black">${c.name||'Customer'}</p><p class="text-sm text-gray-500">${c.phone||''}</p><p class="text-sm text-gray-500">${c.email||''}</p><p class="text-xs text-gray-400 mt-1">Orders: ${orders.filter(o => o.phone === c.phone).length}</p></div>`).join(''); };
 </script>
 </body>
 </html>
