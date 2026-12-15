@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RENDERFLOW - Admin | Manage Designs & Prices</title>
+<!-- PWA APP SETTINGS -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RENDERFLOW Admin">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -87,7 +95,6 @@ label{font-size:12px;font-weight:800}
 .msg{font-size:13px;font-weight:700;min-height:18px;margin-top:6px}.ok{color:#16a34a}.bad{color:#ef4444}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0}
 .stat{background:var(--card);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:18px;padding:14px;text-align:center;cursor:pointer;transition:0.25s;animation:fadeUp 0.5s ease both}
-.stat:nth-child(2){animation-delay:0.08s}.stat:nth-child(3){animation-delay:0.16s}.stat:nth-child(4){animation-delay:0.24s}.stat:nth-child(5){animation-delay:0.32s}
 .stat:hover{transform:translateY(-4px) scale(1.02)}
 .stat b{font-size:24px;display:block;color:var(--green)}.stat span{font-size:11px;color:var(--muted);font-weight:700}
 .tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
@@ -132,6 +139,7 @@ body.dark .code-badge{background:#ffd700;color:#000}
 .orbit-chip{font-size:11px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);font-weight:700;transition:.3s}
 .orbit-chip.ok{background:rgba(30,215,96,.25);color:#4ade80}
 .orbit-btn{background:linear-gradient(90deg,#ffd700,#1ed760) !important;color:#000 !important;font-weight:900 !important;font-size:15px !important;padding:15px !important;box-shadow:0 10px 30px rgba(255,215,0,.35), 0 10px 30px rgba(30,215,96,.25) !important}
+#installBtn{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;background:linear-gradient(135deg,#ffd700,#1ed760);color:#000;border:none;padding:14px 24px;border-radius:99px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,0.3);cursor:pointer}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:span 1}.row{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
@@ -147,7 +155,6 @@ body.dark .code-badge{background:#ffd700;color:#000}
 <div class="wrap">
 <div class="glass topbar"><div class="logo">RENDERFLOW <span>• Admin</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="theme-btn" onclick="toggleTheme()"><span class="theme-knob" id="themeKnob">◐</span></button><a href="index.html"><button class="btn btn-dark">View Main Site</button></a><a href="track.html"><button class="btn btn-gold">Track Page</button></a><button class="btn btn-red" onclick="adminLogout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button></div></div>
 
-<!-- ✅ ADMIN COLOUR LOGIN - Green + Gold + Liquid -->
 <div class="glass panel orbit-login" id="loginBox">
   <div class="orbit-blob orbit-blob1"></div><div class="orbit-blob orbit-blob2"></div><div class="orbit-blob orbit-blob3"></div>
   <div class="success-tick" id="successTick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
@@ -159,28 +166,22 @@ body.dark .code-badge{background:#ffd700;color:#000}
   </div>
   <div style="margin-top:20px">
     <label class="orbit-label">Phone Number</label>
-    <div class="orbit-field">
-      <input id="loginPhone" type="tel" placeholder="071 53 75 553" value="+94" autocomplete="off" oninput="checkPhoneTick()">
-      <span class="orbit-tick" id="phoneTick">✓</span>
-    </div>
+    <div class="orbit-field"><input id="loginPhone" type="tel" placeholder="071 53 75 553" value="+94" autocomplete="off" oninput="checkPhoneTick()"><span class="orbit-tick" id="phoneTick">✓</span></div>
     <label class="orbit-label">Password</label>
-    <div class="orbit-field">
-      <input id="adminPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter') checkAdmin()" oninput="updateStrength()" autocomplete="off">
-      <button class="orbit-show" type="button" onclick="togglePass(event)">SHOW</button>
-    </div>
+    <div class="orbit-field"><input id="adminPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter') checkAdmin()" oninput="updateStrength()" autocomplete="off"><button class="orbit-show" type="button" onclick="togglePass(event)">SHOW</button></div>
     <svg class="orbit-wave" viewBox="0 0 300 28" preserveAspectRatio="none"><path id="strengthWave" d="M0 14 Q 25 14, 50 14 T 100 14 T 150 14 T 200 14 T 250 14 T 300 14"></path></svg>
     <div class="orbit-strength"><b id="strengthLabel" style="color:rgba(255,255,255,.5)">Start typing</b><div class="orbit-chips"><span class="orbit-chip" id="chipLen">8+ chars</span><span class="orbit-chip" id="chipNum">Number</span><span class="orbit-chip" id="chipSym">Symbol</span><span class="orbit-chip" id="chipCase">Aa</span></div></div>
     <button class="btn btn-green btn-block orbit-btn" id="loginBtn" onclick="checkAdmin()"><span id="loginBtnText">Unlock Dashboard →</span></button>
     <div class="msg bad" id="loginMsg" style="text-align:center"></div>
-    <p style="font-size:11px;text-align:center;margin-top:8px">Only authorized numbers can login 🔒</p>
+    <p style="font-size:11px;text-align:center;margin-top:8px">Only authorized numbers can login</p>
   </div>
 </div>
 
 <div id="dashBox" style="display:none">
 <div class="glass panel">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h1 style="font-size:22px;font-weight:900">Welcome back, Sasanka</h1><p style="color:var(--muted);font-size:13px" id="lastSync">Last sync: -</p></div><button class="btn btn-blue" id="refreshBtn" onclick="loadAll()"><svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Refresh</button></div>
-<div class="stats"><div class="stat" onclick="showTab('designs')"><b id="statDesigns">0</b><span>DESIGNS</span></div><div class="stat" onclick="showTab('pricing')"><b id="statPricing">0</b><span>PRICING</span></div><div class="stat" onclick="showTab('cust')"><b id="statCustomers">0</b><span>CUSTOMERS</span></div><div class="stat" onclick="showTab('ord')"><b id="statOrders">0</b><span>ORDERS</span></div><div class="stat" onclick="showTab('reviews')"><b id="statReviews">0</b><span>REVIEWS ⭐</span></div></div>
-<div class="tabs"><button id="tabDesigns" class="active" onclick="showTab('designs')">Designs</button><button id="tabPricing" onclick="showTab('pricing')">Pricing</button><button id="tabCust" onclick="showTab('cust')">Customers</button><button id="tabOrd" onclick="showTab('ord')">Orders</button><button id="tabTrack" onclick="showTab('track')">Tracking</button><button id="tabReviews" onclick="showTab('reviews')">⭐ Reviews</button><button id="tabSettings" onclick="showTab('settings')">Settings</button></div>
+<div class="stats"><div class="stat" onclick="showTab('designs')"><b id="statDesigns">0</b><span>DESIGNS</span></div><div class="stat" onclick="showTab('pricing')"><b id="statPricing">0</b><span>PRICING</span></div><div class="stat" onclick="showTab('cust')"><b id="statCustomers">0</b><span>CUSTOMERS</span></div><div class="stat" onclick="showTab('ord')"><b id="statOrders">0</b><span>ORDERS</span></div><div class="stat" onclick="showTab('reviews')"><b id="statReviews">0</b><span>REVIEWS</span></div></div>
+<div class="tabs"><button id="tabDesigns" class="active" onclick="showTab('designs')">Designs</button><button id="tabPricing" onclick="showTab('pricing')">Pricing</button><button id="tabCust" onclick="showTab('cust')">Customers</button><button id="tabOrd" onclick="showTab('ord')">Orders</button><button id="tabTrack" onclick="showTab('track')">Tracking</button><button id="tabReviews" onclick="showTab('reviews')">Reviews</button><button id="tabSettings" onclick="showTab('settings')">Settings</button></div>
 
 <div id="panelDesigns">
 <h2 style="font-size:18px;font-weight:900">Add / Edit Design</h2>
@@ -215,28 +216,26 @@ body.dark .code-badge{background:#ffd700;color:#000}
 <p style="color:var(--muted);font-size:13px">Customer ge Code eka gahala Status balanna, maru karanna.</p>
 <input id="trackSearch" placeholder="Ex: RF-2481" oninput="renderTrack()" style="text-transform:uppercase">
 <div id="trackList"></div>
-<div style="margin-top:14px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);border-radius:14px;padding:12px;font-size:13px"><b>Customer ta yawanna:</b><br>Track link: <span id="trackLinkPreview" style="word-break:break-all">track.html?code=RF-XXXX</span><br>WhatsApp msg: <span style="color:var(--muted)">"Oya ge Order eka Confirm! Track karanna: [link] - Code: RF-XXXX"</span></div>
+<div style="margin-top:14px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);border-radius:14px;padding:12px;font-size:13px"><b>Customer ta yawanna:</b><br>Track link: <span id="trackLinkPreview" style="word-break:break-all">track.html?code=RF-XXXX</span></div>
 </div>
 
 <div id="panelReviews" style="display:none">
-<h2 style="font-size:18px;font-weight:900">⭐ Add / Edit Customer Review</h2>
-<p style="color:var(--muted);font-size:13px">Meka Save karama Main Site eke Footer ekata udin Reviews Section eke Live penawa.</p>
-<div class="form-grid"><div><label>Customer Name *</label><input id="rName" placeholder="Ex: Nimesh K."></div><div><label>City *</label><input id="rCity" placeholder="Ex: Colombo"></div><div><label>Service *</label><input id="rService" placeholder="Ex: Logo Design"></div><div><label>Stars *</label><select id="rStars"><option value="5">⭐⭐⭐⭐⭐ - 5 Stars</option><option value="4">⭐⭐⭐⭐ - 4 Stars</option><option value="3">⭐⭐⭐ - 3 Stars</option></select></div><div class="full"><label>Review Text *</label><textarea id="rText" rows="3" placeholder="Ex: Logo eka super! 24H walinma labuna."></textarea></div><div><label>Sort Order</label><input id="rOrder" type="number" value="1"></div></div>
+<h2 style="font-size:18px;font-weight:900">Add / Edit Customer Review</h2>
+<p style="color:var(--muted);font-size:13px">Meka Save karama Main Site eke Reviews Section eke Live penawa.</p>
+<div class="form-grid"><div><label>Customer Name *</label><input id="rName" placeholder="Ex: Nimesh K."></div><div><label>City *</label><input id="rCity" placeholder="Ex: Colombo"></div><div><label>Service *</label><input id="rService" placeholder="Ex: Logo Design"></div><div><label>Stars *</label><select id="rStars"><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option></select></div><div class="full"><label>Review Text *</label><textarea id="rText" rows="3" placeholder="Ex: Logo eka super!"></textarea></div><div><label>Sort Order</label><input id="rOrder" type="number" value="1"></div></div>
 <input type="hidden" id="rEditId">
-<button class="btn btn-gold btn-block" id="rSaveBtn" onclick="saveReview()">⭐ Save Review</button><button class="btn btn-dark btn-block" id="rCancelBtn" onclick="cancelEditReview()" style="display:none;margin-top:8px">Cancel Edit</button>
+<button class="btn btn-gold btn-block" id="rSaveBtn" onclick="saveReview()">Save Review</button><button class="btn btn-dark btn-block" id="rCancelBtn" onclick="cancelEditReview()" style="display:none;margin-top:8px">Cancel Edit</button>
 <div class="msg" id="rMsg"></div>
-<div style="margin-top:16px"><h2 style="font-size:16px;font-weight:900">Your Reviews - Site eke Footer udin penne me tika</h2><div id="reviewList"></div></div>
+<div style="margin-top:16px"><h2 style="font-size:16px;font-weight:900">Your Reviews</h2><div id="reviewList"></div></div>
 </div>
 
 <div id="panelSettings" style="display:none">
-<h2 style="font-size:18px;font-weight:900">📱 Admin Access</h2>
-<p style="color:var(--muted);font-size:13px">New admin number + password add karanna. Password eka kohewath penne na.</p>
+<h2 style="font-size:18px;font-weight:900">Admin Access</h2>
 <div class="form-grid"><div><label>New Admin Phone *</label><input id="newAdminPhone" placeholder="+9477xxxxxxx"></div><div><label>Set Password *</label><input id="newAdminPw" type="password" placeholder="••••••••"></div></div>
 <button class="btn btn-green btn-block" onclick="addAdminPhone()">Add Admin</button>
 <div class="msg" id="adminMsg"></div>
 <div style="margin-top:12px"><div id="adminPhonesList"></div></div>
-<h2 style="font-size:16px;font-weight:900;margin-top:18px">🔑 Change My Password</h2>
-<p style="color:var(--muted);font-size:13px">Login වෙලා ඉන්න Number එකේ Password එක මාරු කරන්න.</p>
+<h2 style="font-size:16px;font-weight:900;margin-top:18px">Change My Password</h2>
 <div class="form-grid"><div><label>Current Password</label><input id="curPw" type="password" placeholder="••••••••"></div><div><label>New Password</label><input id="newMyPw" type="password" placeholder="New Password"></div></div>
 <button class="btn btn-gold btn-block" onclick="changeMyPassword()">Change Password</button>
 <div class="msg" id="changePwMsg"></div>
@@ -255,6 +254,9 @@ body.dark .code-badge{background:#ffd700;color:#000}
 </div>
 </div>
 </div>
+
+<button id="installBtn">Install App</button>
+
 <script>
 const firebaseConfig={apiKey:"AIzaSyCVtM00X4DJ1edpGBF7CMrQ-bE1ke94YOw",authDomain:"renderflow-c9879.firebaseapp.com",projectId:"renderflow-c9879",storageBucket:"renderflow-c9879.firebasestorage.app",messagingSenderId:"904377594976",appId:"1:904377594976:web:8221ce407fcd78c565bf05",measurementId:"G-2T4D4GF47N"};
 try{firebase.initializeApp(firebaseConfig);}catch(e){}
@@ -330,7 +332,7 @@ async function loadAdminPhones(){
   var w=document.getElementById('adminPhonesList'); if(!w) return;
   var s=await db.collection('adminPhones').get(); var list=[]; s.forEach(function(d){ list.push(d.data()); });
   if(list.length===0) list=[{phone:MAIN_ADMIN, role:'main'}];
-  w.innerHTML=list.map(function(a){ return '<div class="row"><div class="avatar">'+(a.phone||'?').slice(-2)+'</div><div style="flex:1"><b>'+a.phone+'</b><small>'+(a.role==='main'?'Main Admin 🔒':'Admin')+'</small></div><div class="row-actions">'+(a.phone!==MAIN_ADMIN?'<button class="btn btn-red btn-sm" onclick="removeAdminPhone(\''+a.phone+'\')">Remove</button>':'<span class="status st-Done">Main</span>')+'</div></div>'; }).join('');
+  w.innerHTML=list.map(function(a){ return '<div class="row"><div class="avatar">'+(a.phone||'?').slice(-2)+'</div><div style="flex:1"><b>'+a.phone+'</b><small>'+(a.role==='main'?'Main Admin':'Admin')+'</small></div><div class="row-actions">'+(a.phone!==MAIN_ADMIN?'<button class="btn btn-red btn-sm" onclick="removeAdminPhone(\''+a.phone+'\')">Remove</button>':'<span class="status st-Done">Main</span>')+'</div></div>'; }).join('');
 }
 async function addAdminPhone(){
   var p=normalizePhone(document.getElementById('newAdminPhone').value||'');
@@ -340,7 +342,7 @@ async function addAdminPhone(){
   if(!pw || pw.length<4){ msg.className='msg bad'; msg.innerText='Password eka min 4 chars'; return; }
   await db.collection('adminPhones').doc(p.replace('+','')).set({phone:p, pwHash:await hashPw(pw), role:'admin', createdAt:new Date().toISOString()});
   document.getElementById('newAdminPhone').value=''; document.getElementById('newAdminPw').value='';
-  msg.className='msg ok'; msg.innerText='Added ✅ '+p+' - Password hash wela save wuna, kohewath penne na';
+  msg.className='msg ok'; msg.innerText='Added ✅ '+p;
   loadAdminPhones();
 }
 async function removeAdminPhone(phone){ if(!confirm('Remove '+phone+'?')) return; await db.collection('adminPhones').doc(phone.replace('+','')).delete(); loadAdminPhones(); }
@@ -361,7 +363,7 @@ async function changeMyPassword(){
     if(data.pwHash && curHash!==data.pwHash && !(await checkMainPw(cur))){ msg.className='msg bad'; msg.innerText='Current Password eka waradi!'; return; }
     await ref.set({phone:phone, pwHash:await hashPw(nw), role:data.role||'admin', createdAt:new Date().toISOString()}, {merge:true});
     document.getElementById('curPw').value=''; document.getElementById('newMyPw').value='';
-    msg.className='msg ok'; msg.innerText='Password Changed ✅ - Next time login wenna New Password eken';
+    msg.className='msg ok'; msg.innerText='Password Changed - Next time login wenna New Password eken';
     alert('Password Changed ✅\nNext time login wenna New Password eken');
   }catch(e){ msg.className='msg bad'; msg.innerText='Error: '+e.message; }
 }
@@ -377,7 +379,7 @@ function renderAll(){
   var ps=[].concat(s.pricing).sort(function(a,b){ return (a.order||0)-(b.order||0); });
   document.getElementById('pricingList').innerHTML=ps.map(function(p){ return '<div class="row"><div class="avatar">Rs</div><div style="flex:1"><b>'+p.name+' - '+p.price+'</b><small>'+(p.old?'Old: '+p.old+' | ':'')+p.desc+'</small></div><div class="row-actions"><button class="btn btn-blue btn-sm" onclick="editPricing(\''+p.id+'\')">Edit</button><button class="btn btn-red btn-sm" onclick="delPricing(\''+p.id+'\')">Delete</button></div></div>'; }).join('');
   var rs=[].concat(s.reviews).sort(function(a,b){ return (a.order||0)-(b.order||0); });
-  document.getElementById('reviewList').innerHTML=rs.map(function(r){ return '<div class="row"><div class="avatar">'+(r.name||'?')[0]+'</div><div style="flex:1"><b>'+r.name+' - '+'⭐'.repeat(r.stars||5)+'</b><small>'+(r.service||'')+' • '+(r.city||'')+'<br>'+(r.text||'')+'</small></div><div class="row-actions"><button class="btn btn-blue btn-sm" onclick="editReview(\''+r.id+'\')">Edit</button><button class="btn btn-red btn-sm" onclick="delReview(\''+r.id+'\')">Delete</button></div></div>'; }).join('') || '<p style="color:var(--muted);text-align:center">No reviews yet</p>';
+  document.getElementById('reviewList').innerHTML=rs.map(function(r){ return '<div class="row"><div class="avatar">'+(r.name||'?')[0]+'</div><div style="flex:1"><b>'+r.name+' - '+r.stars+' Stars</b><small>'+(r.service||'')+' • '+(r.city||'')+'<br>'+(r.text||'')+'</small></div><div class="row-actions"><button class="btn btn-blue btn-sm" onclick="editReview(\''+r.id+'\')">Edit</button><button class="btn btn-red btn-sm" onclick="delReview(\''+r.id+'\')">Delete</button></div></div>'; }).join('') || '<p style="color:var(--muted);text-align:center">No reviews yet</p>';
   document.getElementById('sHero1').value=s.hero1; document.getElementById('sHero2').value=s.hero2; document.getElementById('sBanner').value=s.banner; document.getElementById('sWa1').value=s.wa1; document.getElementById('sWa2').value=s.wa2; document.getElementById('sGifts').value=s.gifts;
 }
 function renderCustOrd(){
@@ -398,7 +400,7 @@ function addManualOrder(){
   if(!name||!phone||!designs){ document.getElementById('oMsg').className='msg bad'; document.getElementById('oMsg').innerText='Name + Phone + Design 3ma one!'; return; }
   var code=makeCode(); var obj={name:name,phone:phone,designs:designs,budget:document.getElementById('oBudget').value.trim(),date:document.getElementById('oDate').value,business:document.getElementById('oBusiness').value.trim(),code:code,status:'Pending',createdAt:new Date().toISOString()};
   if(!db){ document.getElementById('oMsg').innerText='Firebase na!'; return; }
-  db.collection('orders').add(obj).then(function(){ document.getElementById('oMsg').className='msg ok'; document.getElementById('oMsg').innerHTML='Order Added! Tracking Code: <b>'+code+'</b> - Copy Track Link button eken Customer ta yawanna.'; document.getElementById('oName').value=''; document.getElementById('oPhone').value=''; document.getElementById('oDesigns').value=''; loadAll(); }).catch(function(e){ document.getElementById('oMsg').innerText='Error: '+e.message; });
+  db.collection('orders').add(obj).then(function(){ document.getElementById('oMsg').className='msg ok'; document.getElementById('oMsg').innerHTML='Order Added! Tracking Code: <b>'+code+'</b>'; document.getElementById('oName').value=''; document.getElementById('oPhone').value=''; document.getElementById('oDesigns').value=''; loadAll(); }).catch(function(e){ document.getElementById('oMsg').innerText='Error: '+e.message; });
 }
 function saveDesign(){ var s=getSite(); var name=document.getElementById('dName').value.trim(); var price=document.getElementById('dPrice').value.trim(); if(!name||!price){ document.getElementById('dMsg').className='msg bad'; document.getElementById('dMsg').innerText='Name + Price dema one!'; return; } var id=document.getElementById('dEditId').value; var obj={id:id||('d'+Date.now()),name:name,price:price,desc:document.getElementById('dDesc').value.trim(),badge:document.getElementById('dBadge').value.trim(),order:parseInt(document.getElementById('dOrder').value)||99}; if(id){ s.designs=s.designs.map(function(d){ return d.id===id?obj:d; }); } else { s.designs.push(obj); } saveSite(s); document.getElementById('dMsg').className='msg ok'; document.getElementById('dMsg').innerText='Saved! Main site eke auto update wuna.'; cancelEditDesign(); }
 function editDesign(id){ var d=getSite().designs.find(function(x){ return x.id===id; }); if(!d) return; document.getElementById('dEditId').value=d.id; document.getElementById('dName').value=d.name; document.getElementById('dPrice').value=d.price; document.getElementById('dDesc').value=d.desc; document.getElementById('dBadge').value=d.badge||''; document.getElementById('dOrder').value=d.order; document.getElementById('dSaveBtn').innerText='Update Design'; document.getElementById('dCancelBtn').style.display='block'; window.scrollTo({top:0,behavior:'smooth'}); }
@@ -408,14 +410,19 @@ function savePricing(){ var s=getSite(); var name=document.getElementById('pName
 function editPricing(id){ var p=getSite().pricing.find(function(x){ return x.id===id; }); if(!p) return; document.getElementById('pEditId').value=p.id; document.getElementById('pName').value=p.name; document.getElementById('pPrice').value=p.price; document.getElementById('pOld').value=p.old||''; document.getElementById('pDesc').value=p.desc; document.getElementById('pOrder').value=p.order; document.getElementById('pSaveBtn').innerText='Update Pricing'; document.getElementById('pCancelBtn').style.display='block'; }
 function cancelEditPricing(){ document.getElementById('pEditId').value=''; document.getElementById('pName').value=''; document.getElementById('pPrice').value=''; document.getElementById('pOld').value=''; document.getElementById('pDesc').value=''; document.getElementById('pOrder').value='1'; document.getElementById('pSaveBtn').innerText='Save Pricing Plan'; document.getElementById('pCancelBtn').style.display='none'; }
 function delPricing(id){ if(!confirm('Delete this pricing plan?')) return; var s=getSite(); s.pricing=s.pricing.filter(function(p){ return p.id!==id; }); saveSite(s); }
-function saveReview(){ var s=getSite(); if(!s.reviews) s.reviews=[]; var name=document.getElementById('rName').value.trim(); var city=document.getElementById('rCity').value.trim(); var service=document.getElementById('rService').value.trim(); var text=document.getElementById('rText').value.trim(); if(!name||!city||!service||!text){ document.getElementById('rMsg').className='msg bad'; document.getElementById('rMsg').innerText='Name + City + Service + Review Text okkoma one!'; return; } var id=document.getElementById('rEditId').value; var obj={id:id||('r'+Date.now()),name:name,city:city,service:service,stars:parseInt(document.getElementById('rStars').value)||5,text:text,order:parseInt(document.getElementById('rOrder').value)||99}; if(id){ s.reviews=s.reviews.map(function(r){ return r.id===id?obj:r; }); } else { s.reviews.push(obj); } saveSite(s); document.getElementById('rMsg').className='msg ok'; document.getElementById('rMsg').innerText='Saved! Main site eke Footer udin Reviews Live Update wuna.'; cancelEditReview(); }
+function saveReview(){ var s=getSite(); if(!s.reviews) s.reviews=[]; var name=document.getElementById('rName').value.trim(); var city=document.getElementById('rCity').value.trim(); var service=document.getElementById('rService').value.trim(); var text=document.getElementById('rText').value.trim(); if(!name||!city||!service||!text){ document.getElementById('rMsg').className='msg bad'; document.getElementById('rMsg').innerText='Name + City + Service + Review Text okkoma one!'; return; } var id=document.getElementById('rEditId').value; var obj={id:id||('r'+Date.now()),name:name,city:city,service:service,stars:parseInt(document.getElementById('rStars').value)||5,text:text,order:parseInt(document.getElementById('rOrder').value)||99}; if(id){ s.reviews=s.reviews.map(function(r){ return r.id===id?obj:r; }); } else { s.reviews.push(obj); } saveSite(s); document.getElementById('rMsg').className='msg ok'; document.getElementById('rMsg').innerText='Saved! Main site eke Reviews Live Update wuna.'; cancelEditReview(); }
 function editReview(id){ var r=getSite().reviews.find(function(x){ return x.id===id; }); if(!r) return; document.getElementById('rEditId').value=r.id; document.getElementById('rName').value=r.name; document.getElementById('rCity').value=r.city; document.getElementById('rService').value=r.service; document.getElementById('rStars').value=r.stars||5; document.getElementById('rText').value=r.text; document.getElementById('rOrder').value=r.order; document.getElementById('rSaveBtn').innerText='Update Review'; document.getElementById('rCancelBtn').style.display='block'; window.scrollTo({top:0,behavior:'smooth'}); }
-function cancelEditReview(){ document.getElementById('rEditId').value=''; document.getElementById('rName').value=''; document.getElementById('rCity').value=''; document.getElementById('rService').value=''; document.getElementById('rStars').value='5'; document.getElementById('rText').value=''; document.getElementById('rOrder').value='1'; document.getElementById('rSaveBtn').innerText='⭐ Save Review'; document.getElementById('rCancelBtn').style.display='none'; }
+function cancelEditReview(){ document.getElementById('rEditId').value=''; document.getElementById('rName').value=''; document.getElementById('rCity').value=''; document.getElementById('rService').value=''; document.getElementById('rStars').value='5'; document.getElementById('rText').value=''; document.getElementById('rOrder').value='1'; document.getElementById('rSaveBtn').innerText='Save Review'; document.getElementById('rCancelBtn').style.display='none'; }
 function delReview(id){ if(!confirm('Delete this review? Site ekenuth ayin wenawa.')) return; var s=getSite(); s.reviews=(s.reviews||[]).filter(function(r){ return r.id!==id; }); saveSite(s); }
 function saveSettings(){ var s=getSite(); s.hero1=document.getElementById('sHero1').value.trim()||s.hero1; s.hero2=document.getElementById('sHero2').value.trim()||s.hero2; s.banner=document.getElementById('sBanner').value.trim(); s.wa1=document.getElementById('sWa1').value.trim().replace(/[^0-9]/g,''); s.wa2=document.getElementById('sWa2').value.trim().replace(/[^0-9]/g,''); s.gifts=document.getElementById('sGifts').value.trim(); saveSite(s); document.getElementById('sMsg').className='msg ok'; document.getElementById('sMsg').innerText='Settings saved!'; }
 function resetAll(){ if(!confirm('Reset all to default?')) return; localStorage.removeItem('rf_site_data'); if(db) db.collection('site').doc('main').delete().catch(function(){}); renderAll(); }
 function changeStatus(id,status){ if(!db) return; db.collection('orders').doc(id).update({status:status}).then(function(){ loadAll(); }); }
 renderAll();
+// PWA INSTALL
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn').style.display='block'; });
+document.getElementById('installBtn').addEventListener('click', async ()=>{ if(deferredPrompt){ deferredPrompt.prompt(); const r = await deferredPrompt.userChoice; if(r.outcome==='accepted'){ document.getElementById('installBtn').style.display='none'; } deferredPrompt=null; } });
 </script>
 </body>
 </html>
