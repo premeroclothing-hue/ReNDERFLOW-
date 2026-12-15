@@ -1,4 +1,4 @@
-const CACHE = 'renderflow-admin-v1';
+const CACHE = 'renderflow-admin-v3';
 const FILES = ['admin.html','index.html','track.html','manifest.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(()=>self.skipWaiting()));
