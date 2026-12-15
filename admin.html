@@ -108,6 +108,30 @@ label{font-size:12px;font-weight:800}
 body.dark .code-badge{background:#ffd700;color:#000}
 #dashBox{animation:dashIn 0.6s ease both}
 @keyframes dashIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.orbit-login{position:relative;overflow:hidden;text-align:left !important;padding:28px !important;background:linear-gradient(160deg, rgba(5,46,22,.94), rgba(15,23,42,.95) 55%, #000) !important;border:1px solid rgba(255,215,0,.35) !important;color:#fff !important;box-shadow:0 20px 50px rgba(0,0,0,.4), 0 0 0 1px rgba(255,215,0,.15) !important}
+.orbit-login h1{color:#fff}
+.orbit-login p{color:rgba(255,255,255,.65) !important}
+.orbit-blob{position:absolute;border-radius:50%;filter:blur(45px);pointer-events:none;z-index:0}
+.orbit-blob1{width:220px;height:220px;background:#1ed760;opacity:.45;top:-80px;left:-60px;animation:f1 12s ease-in-out infinite}
+.orbit-blob2{width:180px;height:180px;background:#ffd700;opacity:.35;bottom:-60px;right:-50px;animation:f2 14s ease-in-out infinite}
+.orbit-blob3{width:140px;height:140px;background:#2563eb;opacity:.3;top:40%;left:60%;animation:f1 16s ease-in-out infinite reverse}
+.orbit-login > *{position:relative;z-index:1}
+.orbit-label{font-size:10px;letter-spacing:2px;color:#ffd700;font-weight:800;text-transform:uppercase}
+.orbit-field{position:relative;margin:6px 0 14px}
+.orbit-field input{background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.18) !important;color:#fff !important;padding:16px 44px 16px 16px !important;border-radius:14px !important;font-size:15px;transition:.3s}
+.orbit-field input:focus{border-color:#1ed760 !important;box-shadow:0 0 0 3px rgba(30,215,96,.3) !important}
+.orbit-field input::placeholder{color:rgba(255,255,255,.35)}
+.orbit-tick{position:absolute;right:14px;top:50%;transform:translateY(-50%) scale(0);width:22px;height:22px;background:#1ed760;color:#000;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;transition:.3s}
+.orbit-tick.show{transform:translateY(-50%) scale(1)}
+.orbit-show{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.6);font-size:11px;font-weight:800;cursor:pointer;letter-spacing:1px}
+.orbit-wave{height:28px;width:100%;margin:4px 0 2px}
+.orbit-wave path{fill:none;stroke-width:2.5;stroke-linecap:round;transition:.4s}
+.orbit-strength{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.orbit-strength b{font-size:13px}
+.orbit-chips{display:flex;gap:6px;flex-wrap:wrap}
+.orbit-chip{font-size:11px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);font-weight:700;transition:.3s}
+.orbit-chip.ok{background:rgba(30,215,96,.25);color:#4ade80}
+.orbit-btn{background:linear-gradient(90deg,#ffd700,#1ed760) !important;color:#000 !important;font-weight:900 !important;font-size:15px !important;padding:15px !important;box-shadow:0 10px 30px rgba(255,215,0,.35), 0 10px 30px rgba(30,215,96,.25) !important}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:span 1}.row{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
@@ -122,23 +146,36 @@ body.dark .code-badge{background:#ffd700;color:#000}
 <div class="liquid"><div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div></div>
 <div class="wrap">
 <div class="glass topbar"><div class="logo">RENDERFLOW <span>• Admin</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="theme-btn" onclick="toggleTheme()"><span class="theme-knob" id="themeKnob">◐</span></button><a href="index.html"><button class="btn btn-dark">View Main Site</button></a><a href="track.html"><button class="btn btn-gold">Track Page</button></a><button class="btn btn-red" onclick="adminLogout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button></div></div>
-<div class="glass panel" id="loginBox" style="text-align:center">
+
+<!-- ✅ ADMIN COLOUR LOGIN - Green + Gold + Liquid -->
+<div class="glass panel orbit-login" id="loginBox">
+  <div class="orbit-blob orbit-blob1"></div><div class="orbit-blob orbit-blob2"></div><div class="orbit-blob orbit-blob3"></div>
   <div class="success-tick" id="successTick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
-  <div class="login-icon-wrap" id="loginIcon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-  <h1 style="font-size:22px;font-weight:900">Admin Dashboard</h1>
-  <p style="color:var(--muted);font-size:13px">Designs, Prices, Customers, Orders, Tracking - ඔක්කොම මෙතනින්</p>
-  <div style="text-align:left;margin-top:16px"><label>Phone Number</label>
-  <input id="loginPhone" type="tel" placeholder="+94715375553" value="+94" style="text-align:center;font-weight:800" autocomplete="off">
-  <label style="margin-top:10px;display:block">Admin Password</label>
-  <div class="pass-wrap">
-    <input id="adminPass" type="password" placeholder="Enter password" style="text-align:center" onkeydown="if(event.key==='Enter') checkAdmin()" autocomplete="off">
-    <button class="pass-eye" type="button" onclick="togglePass()"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <div id="loginIcon" style="display:none"></div>
+  <div style="text-align:center">
+    <div style="font-size:11px;letter-spacing:3px;color:#ffd700;font-weight:900">RENDERFLOW • ADMIN</div>
+    <h1 style="font-size:24px;font-weight:900;margin:6px 0 2px">Welcome back</h1>
+    <p style="font-size:13px">Takes ten seconds. No spam, ever.</p>
   </div>
+  <div style="margin-top:20px">
+    <label class="orbit-label">Phone Number</label>
+    <div class="orbit-field">
+      <input id="loginPhone" type="tel" placeholder="071 53 75 553" value="+94" autocomplete="off" oninput="checkPhoneTick()">
+      <span class="orbit-tick" id="phoneTick">✓</span>
+    </div>
+    <label class="orbit-label">Password</label>
+    <div class="orbit-field">
+      <input id="adminPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter') checkAdmin()" oninput="updateStrength()" autocomplete="off">
+      <button class="orbit-show" type="button" onclick="togglePass(event)">SHOW</button>
+    </div>
+    <svg class="orbit-wave" viewBox="0 0 300 28" preserveAspectRatio="none"><path id="strengthWave" d="M0 14 Q 25 14, 50 14 T 100 14 T 150 14 T 200 14 T 250 14 T 300 14"></path></svg>
+    <div class="orbit-strength"><b id="strengthLabel" style="color:rgba(255,255,255,.5)">Start typing</b><div class="orbit-chips"><span class="orbit-chip" id="chipLen">8+ chars</span><span class="orbit-chip" id="chipNum">Number</span><span class="orbit-chip" id="chipSym">Symbol</span><span class="orbit-chip" id="chipCase">Aa</span></div></div>
+    <button class="btn btn-green btn-block orbit-btn" id="loginBtn" onclick="checkAdmin()"><span id="loginBtnText">Unlock Dashboard →</span></button>
+    <div class="msg bad" id="loginMsg" style="text-align:center"></div>
+    <p style="font-size:11px;text-align:center;margin-top:8px">Only authorized numbers can login 🔒</p>
   </div>
-  <button class="btn btn-green btn-block" id="loginBtn" onclick="checkAdmin()"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="loginBtnText">Unlock Dashboard</span></button>
-  <div class="msg bad" id="loginMsg"></div>
-  <p style="font-size:11px;color:var(--muted);text-align:center">Only authorized numbers can login 🔒</p>
 </div>
+
 <div id="dashBox" style="display:none">
 <div class="glass panel">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h1 style="font-size:22px;font-weight:900">Welcome back, Sasanka</h1><p style="color:var(--muted);font-size:13px" id="lastSync">Last sync: -</p></div><button class="btn btn-blue" id="refreshBtn" onclick="loadAll()"><svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Refresh</button></div>
@@ -198,6 +235,11 @@ body.dark .code-badge{background:#ffd700;color:#000}
 <button class="btn btn-green btn-block" onclick="addAdminPhone()">Add Admin</button>
 <div class="msg" id="adminMsg"></div>
 <div style="margin-top:12px"><div id="adminPhonesList"></div></div>
+<h2 style="font-size:16px;font-weight:900;margin-top:18px">🔑 Change My Password</h2>
+<p style="color:var(--muted);font-size:13px">Login වෙලා ඉන්න Number එකේ Password එක මාරු කරන්න.</p>
+<div class="form-grid"><div><label>Current Password</label><input id="curPw" type="password" placeholder="••••••••"></div><div><label>New Password</label><input id="newMyPw" type="password" placeholder="New Password"></div></div>
+<button class="btn btn-gold btn-block" onclick="changeMyPassword()">Change Password</button>
+<div class="msg" id="changePwMsg"></div>
 <hr style="margin:20px 0;border:1px solid var(--border)">
 <h2 style="font-size:18px;font-weight:900">Main Site Settings</h2>
 <label>Hero Title Line 1</label><input id="sHero1" placeholder="Your Idea.">
@@ -231,7 +273,24 @@ var splashTexts=["Loading Dashboard...","Checking Security...","Welcome Back, Sa
 var splashTimer=setInterval(function(){ splashIdx=(splashIdx+1)%splashTexts.length; var el=document.getElementById('splashText'); if(el) el.innerText=splashTexts[splashIdx]; },500);
 window.addEventListener('load', function(){ setTimeout(function(){ clearInterval(splashTimer); document.getElementById('splash').classList.add('hide'); setTimeout(function(){ var p=document.getElementById('adminPass'); if(p){ p.value=''; p.focus(); } },400); },1600); });
 setTimeout(function(){ var s=document.getElementById('splash'); if(s) s.classList.add('hide'); },2600);
-function togglePass(){ var inp=document.getElementById('adminPass'); inp.type = inp.type==='password' ? 'text' : 'password'; inp.focus(); }
+function togglePass(e){ var inp=document.getElementById('adminPass'); var isPw=inp.type==='password'; inp.type=isPw?'text':'password'; if(e && e.target) e.target.innerText=isPw?'HIDE':'SHOW'; inp.focus(); }
+function checkPhoneTick(){ var p=normalizePhone(document.getElementById('loginPhone').value||''); var t=document.getElementById('phoneTick'); if(t) t.classList.toggle('show', p.length>=12); }
+function updateStrength(){
+  var pw=document.getElementById('adminPass').value||'';
+  var wave=document.getElementById('strengthWave'); var label=document.getElementById('strengthLabel');
+  if(!wave || !label) return;
+  var len=pw.length>=8, num=/[0-9]/.test(pw), sym=/[^A-Za-z0-9]/.test(pw), cs=/[a-z]/.test(pw)&&/[A-Z]/.test(pw);
+  var c1=document.getElementById('chipLen'); if(c1) c1.classList.toggle('ok', len);
+  var c2=document.getElementById('chipNum'); if(c2) c2.classList.toggle('ok', num);
+  var c3=document.getElementById('chipSym'); if(c3) c3.classList.toggle('ok', sym);
+  var c4=document.getElementById('chipCase'); if(c4) c4.classList.toggle('ok', cs);
+  var score=[len,num,sym,cs].filter(Boolean).length;
+  if(!pw){ label.innerText='Start typing'; label.style.color='rgba(255,255,255,.5)'; wave.setAttribute('d','M0 14 Q 25 14, 50 14 T 100 14 T 150 14 T 200 14 T 250 14 T 300 14'); wave.style.stroke='#666'; return; }
+  if(score<=1){ label.innerText='Weak'; label.style.color='#f87171'; wave.setAttribute('d','M0 14 Q 25 6, 50 20 T 100 10 T 150 18 T 200 8 T 250 20 T 300 14'); wave.style.stroke='#f87171'; }
+  else if(score===2){ label.innerText='Fair'; label.style.color='#ffd700'; wave.setAttribute('d','M0 14 Q 25 2, 50 24 T 100 4 T 150 22 T 200 6 T 250 24 T 300 14'); wave.style.stroke='#ffd700'; }
+  else if(score===3){ label.innerText='Strong'; label.style.color='#1ed760'; wave.setAttribute('d','M0 14 Q 25 0, 50 28 T 100 2 T 150 26 T 200 4 T 250 28 T 300 14'); wave.style.stroke='#1ed760'; }
+  else { label.innerText='Unbreakable'; label.style.color='#ffd700'; wave.setAttribute('d','M0 14 Q 25 -2, 50 30 T 100 0 T 150 28 T 200 2 T 250 30 T 300 14'); wave.style.stroke='#ffd700'; }
+}
 function makeCode(){ return 'RF-'+Math.floor(1000+Math.random()*9000); }
 function getSite(){ try{ return JSON.parse(localStorage.getItem('rf_site_data')||'null') || defaultSite(); }catch(e){ return defaultSite(); } }
 function defaultSite(){ return { hero1:"Your Idea.", hero2:"We Render It Beautifully.", banner:"Merry Christmas and Happy New Year 2027! | Christmas Offer - Up to 25% OFF | Use Code: XMAS10", wa1:"94715375553", wa2:"94775979930", gifts:"XMAS10, XMAS200, XMAS25, XMASFREE", designs:[ {id:'d1',name:'Logo Design',price:'From Rs.1,500',desc:'Clean, professional, memorable logos for your brand.',badge:'',order:1}, {id:'d2',name:'Poster / Flyer',price:'From Rs.800',desc:'Eye-catching posters that sell your product.',badge:'',order:2}, {id:'d3',name:'Social Media Post',price:'From Rs.500',desc:'Daily posts, stories and ads for Facebook / Instagram.',badge:'',order:3}, {id:'d4',name:'Business Card',price:'From Rs.1,000',desc:'Premium business cards that make you look pro.',badge:'',order:4}, {id:'d5',name:'Christmas Poster',price:'From Rs.600',desc:'Festive posters for Christmas and New Year season.',badge:'CHRISTMAS SPECIAL',order:5}, {id:'d6',name:'Custom Design',price:'Anything you imagine - just tell us!',desc:'Anything you imagine - just tell us!',badge:'',order:6} ], pricing:[ {id:'p1',name:'Single Design',price:'Rs.800',old:'',desc:'1 Design + 2 Revisions + 24H Delivery',order:1}, {id:'p2',name:'Business Pack',price:'Rs.1,999',old:'Rs.2,500',desc:'Most Popular - Logo + Poster + Social Post',order:2}, {id:'p3',name:'Monthly Plan',price:'Rs.8,000/mo',old:'',desc:'Unlimited designs for your business',order:3} ], reviews:[ {id:'r1',name:'Nimesh K.',city:'Colombo',service:'Logo Design',stars:5,text:'Logo eka super! Mage shop ekata perfect. 24H walinma labuna. Highly recommended!',order:1}, {id:'r2',name:'Tharushi F.',city:'Kandy',service:'Poster',stars:5,text:'Poster eka dakala customers la godak awa. Design eka godak lassanai. Thank you RENDERFLOW!',order:2}, {id:'r3',name:'Sasanka D.',city:'Galle',service:'Monthly Plan',stars:5,text:'Monthly plan eka gaththa. Harima lesi, WhatsApp ekenma okkoma karaganna puluwan. Best service!',order:3} ] }; }
@@ -257,15 +316,15 @@ async function checkAdmin(){
     }
     if(ok){
       localStorage.setItem('rf_admin_phone', phone);
-      setTimeout(function(){ document.getElementById('successTick').classList.add('show'); document.getElementById('loginIcon').style.display='none'; document.getElementById('loginMsg').className='msg ok'; document.getElementById('loginMsg').innerText='Welcome back! Dashboard Opening...'; setTimeout(function(){ loginBox.classList.add('success'); setTimeout(function(){ loginBox.style.display='none'; document.getElementById('dashBox').style.display='block'; loadAll(); },450); },700); },300);
+      setTimeout(function(){ document.getElementById('successTick').classList.add('show'); var li=document.getElementById('loginIcon'); if(li) li.style.display='none'; document.getElementById('loginMsg').className='msg ok'; document.getElementById('loginMsg').innerText='Welcome back! Dashboard Opening...'; setTimeout(function(){ loginBox.classList.add('success'); setTimeout(function(){ loginBox.style.display='none'; document.getElementById('dashBox').style.display='block'; loadAll(); },450); },700); },300);
     } else {
       document.getElementById('loginMsg').innerText='Wrong password / Access denied!';
       loginBox.classList.remove('shake'); void loginBox.offsetWidth; loginBox.classList.add('shake');
       document.getElementById('adminPass').value=''; document.getElementById('adminPass').focus();
-      btn.innerHTML='<span>Unlock Dashboard</span>';
+      btn.innerHTML='<span id="loginBtnText">Unlock Dashboard →</span>';
       setTimeout(function(){ loginBox.classList.remove('shake'); },600);
     }
-  }catch(e){ document.getElementById('loginMsg').innerText='Error: '+e.message; btn.innerHTML='<span>Unlock Dashboard</span>'; }
+  }catch(e){ document.getElementById('loginMsg').innerText='Error: '+e.message; btn.innerHTML='<span id="loginBtnText">Unlock Dashboard →</span>'; }
 }
 async function loadAdminPhones(){
   var w=document.getElementById('adminPhonesList'); if(!w) return;
@@ -285,7 +344,28 @@ async function addAdminPhone(){
   loadAdminPhones();
 }
 async function removeAdminPhone(phone){ if(!confirm('Remove '+phone+'?')) return; await db.collection('adminPhones').doc(phone.replace('+','')).delete(); loadAdminPhones(); }
-function adminLogout(){ localStorage.removeItem('rf_admin_phone'); var lb=document.getElementById('loginBox'); document.getElementById('dashBox').style.display='none'; lb.style.display='block'; lb.classList.remove('success'); lb.classList.remove('shake'); document.getElementById('successTick').classList.remove('show'); document.getElementById('loginIcon').style.display='flex'; document.getElementById('adminPass').value=''; document.getElementById('loginMsg').innerText=''; document.getElementById('loginBtn').innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="loginBtnText">Unlock Dashboard</span>'; }
+async function changeMyPassword(){
+  var cur=document.getElementById('curPw').value||'';
+  var nw=document.getElementById('newMyPw').value||'';
+  var msg=document.getElementById('changePwMsg');
+  var phone=localStorage.getItem('rf_admin_phone')||'';
+  if(!cur || !nw){ msg.className='msg bad'; msg.innerText='Current + New Password 2ma gahanna!'; return; }
+  if(nw.length<4){ msg.className='msg bad'; msg.innerText='New Password eka min 4 chars'; return; }
+  if(cur===nw){ msg.className='msg bad'; msg.innerText='New Password eka wenas ekak danna!'; return; }
+  try{
+    var ref=db.collection('adminPhones').doc(phone.replace('+',''));
+    var snap=await ref.get();
+    if(!snap.exists){ msg.className='msg bad'; msg.innerText='Admin doc eka hoyaganna ba'; return; }
+    var data=snap.data();
+    var curHash=await hashPw(cur);
+    if(data.pwHash && curHash!==data.pwHash && !(await checkMainPw(cur))){ msg.className='msg bad'; msg.innerText='Current Password eka waradi!'; return; }
+    await ref.set({phone:phone, pwHash:await hashPw(nw), role:data.role||'admin', createdAt:new Date().toISOString()}, {merge:true});
+    document.getElementById('curPw').value=''; document.getElementById('newMyPw').value='';
+    msg.className='msg ok'; msg.innerText='Password Changed ✅ - Next time login wenna New Password eken';
+    alert('Password Changed ✅\nNext time login wenna New Password eken');
+  }catch(e){ msg.className='msg bad'; msg.innerText='Error: '+e.message; }
+}
+function adminLogout(){ localStorage.removeItem('rf_admin_phone'); var lb=document.getElementById('loginBox'); document.getElementById('dashBox').style.display='none'; lb.style.display='block'; lb.classList.remove('success'); lb.classList.remove('shake'); document.getElementById('successTick').classList.remove('show'); var li=document.getElementById('loginIcon'); if(li) li.style.display='flex'; document.getElementById('adminPass').value=''; document.getElementById('loginMsg').innerText=''; document.getElementById('loginBtn').innerHTML='<span id="loginBtnText">Unlock Dashboard →</span>'; }
 function showTab(t){ tab=t; ['Designs','Pricing','Cust','Ord','Track','Reviews','Settings'].forEach(function(x){ var el=document.getElementById('tab'+x); if(el) el.classList.toggle('active', ('tab'+x).toLowerCase()==='tab'+t); }); document.getElementById('panelDesigns').style.display=t==='designs'?'block':'none'; document.getElementById('panelPricing').style.display=t==='pricing'?'block':'none'; document.getElementById('panelCust').style.display=t==='cust'?'block':'none'; document.getElementById('panelOrd').style.display=t==='ord'?'block':'none'; document.getElementById('panelTrack').style.display=t==='track'?'block':'none'; document.getElementById('panelReviews').style.display=t==='reviews'?'block':'none'; document.getElementById('panelSettings').style.display=t==='settings'?'block':'none'; renderAll(); renderTrack(); if(t==='settings') loadAdminPhones(); }
 function loadAll(){ document.getElementById('lastSync').innerText='Last sync: '+new Date().toLocaleTimeString(); if(db){ db.collection('site').doc('main').get().then(function(d){ if(d.exists){ localStorage.setItem('rf_site_data', JSON.stringify(d.data())); } renderAll(); loadCustOrd(); }).catch(function(){ renderAll(); loadCustOrd(); }); } else { renderAll(); loadCustOrd(); } }
 function loadCustOrd(){ if(!db){ customers=[]; orders=[]; renderCustOrd(); renderTrack(); return; } db.collection('customers').get().then(function(s){ customers=[]; s.forEach(function(d){ customers.push(d.data()); }); return db.collection('orders').get(); }).then(function(s){ orders=[]; s.forEach(function(d){ var o=d.data(); o._id=d.id; if(!o.status) o.status='Pending'; if(!o.code){ o.code=makeCode(); db.collection('orders').doc(d.id).update({code:o.code}).catch(function(){}); } orders.push(o); }); orders.sort(function(a,b){ return (b.createdAt||'').localeCompare(a.createdAt||''); }); renderCustOrd(); renderTrack(); }).catch(function(){ renderCustOrd(); renderTrack(); }); }
