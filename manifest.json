@@ -4,8 +4,8 @@
   "description": "Manage Designs, Prices & Orders",
   "start_url": "admin.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#EBEBEB",
+  "theme_color": "#EBEBEB",
   "orientation": "portrait",
   "icons": [
     {
