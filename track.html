@@ -70,6 +70,9 @@ a.back{display:block;text-align:center;margin-top:12px;color:var(--muted);font-s
 <p style="font-size:13px;text-align:center;margin:0"><span id="rPct">20%</span> Complete - Delivery: <b id="rDate">-</b></p>
 <div class="steps" id="steps"></div>
 <img id="rPreview" class="preview" alt="Design Preview">
+<!-- ✅ DOWNLOAD BUTTON - NEW -->
+<a id="downloadBtn" href="#" download style="display:none;text-decoration:none"><button style="background:#22c55e;margin-top:14px">⬇️ DESIGN DOWNLOAD කරන්න</button></a>
+<p id="downloadNote" style="display:none;font-size:12px;color:var(--muted);text-align:center;margin-top:8px">Download karala Gallery eke balanna</p>
 <a class="wa" href="https://wa.me/94715375553" target="_blank">Chat on WhatsApp</a>
 <button class="ghost" style="margin-top:12px" onclick="trackAgain()">Track Another Order</button>
 </div>
@@ -94,7 +97,6 @@ const firebaseConfig={apiKey:"AIzaSyCvWm00k4DJedp6BF7CMrq-bEike94Y0w",authDomain
 try{firebase.initializeApp(firebaseConfig);}catch(e){}
 var db=null; try{db=firebase.firestore();}catch(e){}
 
-// Admin eke Status -> Track Page eke Step
 var STEPS=[
   {k:'Pending', t:'Order Received', d:'Order eka confirm wela'},
   {k:'Accepted', t:'Accepted', d:'Order eka accept kala, design patan gannawa'},
@@ -147,6 +149,8 @@ function showDemo(){
   document.getElementById('dNote').innerText='Red colour, Modern style';
   renderSteps('Working');
   document.getElementById('rPreview').style.display='none';
+  document.getElementById('downloadBtn').style.display='none';
+  document.getElementById('downloadNote').style.display='none';
   document.getElementById('result').scrollIntoView({behavior:'smooth'});
 }
 
@@ -206,8 +210,18 @@ function track(){
     document.getElementById('dBusiness').innerText=d.business||'-';
     document.getElementById('dNote').innerText=d.details||d.note||'-';
     renderSteps(st);
+    // ✅ DOWNLOAD LOGIC - NEW
     var img=document.getElementById('rPreview');
-    if(d.preview){ img.src=d.preview; img.style.display='block'; } else { img.style.display='none'; }
+    var dl=document.getElementById('downloadBtn');
+    var dlNote=document.getElementById('downloadNote');
+    if(d.preview){
+      img.src=d.preview; img.style.display='block';
+      if(st==='Done'){
+        dl.href=d.preview; dl.download='RENDERFLOW-'+code+'.jpg'; dl.style.display='block'; dlNote.style.display='block';
+      } else {
+        dl.style.display='none'; dlNote.style.display='none';
+      }
+    } else { img.style.display='none'; dl.style.display='none'; dlNote.style.display='none'; }
     document.getElementById('result').scrollIntoView({behavior:'smooth'});
   }).catch(function(e){
     document.getElementById('msg').innerText='Error: '+e.message;
