@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>SINGHA - Graphic Design | Logo, Poster, Branding</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+:root{--text:#f2f7f9;--muted:#a3b2b8;--bg:#080a0c;--card:#0f1316;--glass:#0f1316;--line:rgba(255,255,255,.1);--glass-b:rgba(60,200,255,.28);--g1:#080a0c;--g3:#141b1f;--g4:#0a2230;--accent:#3cc8ff;--accent2:#a2e4ff;--accent-t:#00243a}
+:root[data-theme="light"]{--text:#10202a;--muted:#4f636d;--bg:#fff;--card:#f3f8fa;--glass:#f3f8fa;--line:rgba(0,0,0,.1);--glass-b:rgba(6,121,168,.25);--g1:#fff;--g3:#e4f0f5;--g4:#f0f9fd;--accent:#0679a8;--accent2:#0ea5e9;--accent-t:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:80px}*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.logo,.price,.date,.rev-name,.no,.hstats strong,.step b,.fw{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+nav{position:fixed;inset:0 0 auto;z-index:100;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:.3s}
+nav.scrolled{background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:.16em;color:var(--text);text-decoration:none}
+.logo-icon{width:32px;height:32px;border-radius:6px;background:var(--accent);color:var(--accent-t);display:grid;place-items:center;font-weight:900;font-size:17px;letter-spacing:0}
+.links{display:flex;gap:30px}.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:.2s}.links a:hover{color:var(--accent)}
+.theme-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center}.theme-btn:hover{border-color:var(--accent)}.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section{max-width:1180px;margin:0 auto;padding:80px 24px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:end;min-height:82vh;padding-top:140px}
+.eyebrow{display:inline-block;color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,7vw,92px);line-height:1.06;margin:0 0 24px;font-weight:800;letter-spacing:.01em}.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:18px;color:var(--muted);max-width:520px;margin:0 0 32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.hstats>div{border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;align-items:baseline}.hstats strong{font-size:44px;line-height:1;font-weight:800}.hstats span{color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.btn{display:inline-block;padding:14px 28px;border-radius:6px;background:var(--accent);color:var(--accent-t);font-weight:700;font-size:14px;letter-spacing:.05em;text-decoration:none;border:1px solid var(--accent);cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-3px);opacity:.92}.btn.ghost{background:transparent;color:var(--text);border-color:var(--text)}.btn.gold{background:var(--accent)}.btn.wa{background:var(--text);color:var(--bg);border-color:var(--text)}
+.marquee{overflow:hidden;padding:16px 0;border-block:1px solid var(--line)}.track{display:flex;width:max-content;animation:slide 30s linear infinite}.track span{padding:0 26px;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}.track span::after{content:"/";margin-left:52px;color:var(--accent)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.sh{display:grid;grid-template-columns:auto 1fr;column-gap:20px;border-top:1px solid var(--line);padding-top:22px;margin-bottom:38px}
+.no{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.2em;padding-top:12px}.sh h2{margin:0;font-size:clamp(28px,4.2vw,46px);font-weight:800;letter-spacing:.02em}.sh p{grid-column:2;margin:6px 0 0;color:var(--muted);max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.glass,.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.card{padding:26px;transition:.3s}.card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.card h3{margin:0 0 6px;font-size:19px;letter-spacing:.02em}.card p{margin:0;color:var(--muted);font-size:15px}
+.ico{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;margin-bottom:16px;background:var(--g4);border:1px solid var(--glass-b)}.ico svg{width:22px;height:22px;fill:var(--accent)}
+.price{color:var(--accent);font-weight:800;margin-top:12px;display:block}
+.date{display:inline-block;padding:4px 12px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.16em;margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.step{border-top:2px solid var(--accent);padding-top:16px}.step b{display:block;font-size:38px;color:var(--accent);line-height:1}.step h3{margin:10px 0 4px;font-size:18px}.step p{margin:0;color:var(--muted);font-size:15px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.track-box{max-width:640px;margin:0 auto;text-align:center;padding:40px 28px}.track-box input{width:100%;padding:16px 20px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:18px;font-weight:800;text-align:center;outline:none;letter-spacing:2px;text-transform:uppercase;margin:16px 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.form-card{padding:30px}.form-card label{font-weight:700;font-size:13px;display:block;margin:14px 0 6px}
+.form-card input,.form-card select,.form-card textarea{width:100%;padding:13px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:15px 'Plus Jakarta Sans',sans-serif;outline:none}.form-card input:focus,.form-card select:focus,.form-card textarea:focus,.track-box input:focus{border-color:var(--accent)}.form-card textarea{min-height:90px}
+.checks label{display:flex;gap:10px;align-items:center;font-weight:600;margin:8px 0;cursor:pointer}.checks input{width:20px;height:20px;accent-color:var(--accent)}
+.rev-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}.rev-avatar{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-t);display:grid;place-items:center;font-weight:900;font-size:17px;flex-shrink:0}
+.rev-text{font-size:15px;margin:8px 0 0}.rev-name{font-weight:800;font-size:15px}.rev-meta{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding:56px 24px 36px;text-align:center;color:var(--muted);font-size:14px}.fw{font-size:clamp(44px,12vw,140px);font-weight:900;letter-spacing:.12em;color:var(--g3);line-height:1;margin-bottom:22px}
+footer a{color:var(--accent);font-weight:700;text-decoration:none;margin:0 10px}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@media (max-width:820px){.links{display:none}.hero,.form-grid{grid-template-columns:1fr}.hero{min-height:auto;padding-top:110px;gap:30px}section{padding:56px 20px}.cta .btn{width:100%;text-align:center}.hstats strong{font-size:34px}.logo{font-size:17px}}
+.pf-filter{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.pf-filter button{padding:9px 18px;border-radius:999px;border:1px solid var(--glass-b);background:var(--glass);color:var(--text);font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.25s}
+.pf-filter button:hover{border-color:var(--accent)}
+.pf-filter button.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.pf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));grid-auto-rows:170px;grid-auto-flow:dense;gap:14px}
+.tile{position:relative;margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--glass-b);background:var(--g3);transition:transform .35s,box-shadow .35s;animation:fadeUp .6s ease both}
+.tile.tall{grid-row:span 2}.tile.wide{grid-column:span 2}.tile.hide{display:none}
+.tile:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(60,200,255,.25)}
+.tile .art{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;transition:transform .5s}
+.tile:hover .art{transform:scale(1.06)}
+.tile .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff}
+.tile figcaption small{display:block;color:#a2e4ff;font-size:11px;font-weight:700;letter-spacing:.14em}
+.tile figcaption b{font:700 15px 'Plus Jakarta Sans',sans-serif}
+@media (max-width:820px){.pf{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.tile.wide{grid-column:span 2}}
+.st{width:16px;height:16px;fill:var(--accent);vertical-align:-2px}.btn .st{fill:currentColor;margin-right:4px}.st-inline{display:inline-block}
+.rev-stars{display:flex;gap:3px}
+.theme-btn{display:grid;place-items:center}.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body{font-weight:500}
+h1,h2,h3,.hero h1,.sh h2,.card h3,.step h3,.hstats strong,.price,.rev-name{font-weight:900}
+.hero p,.sh p,.card p,.step p,.rev-text,.rev-meta,.hstats span,.form-card label,.checks label{font-weight:600}
+.btn,.links a,.eyebrow,.date,.no,.pf-filter button{font-weight:800}
+.logo,.fw{font-weight:900}
+.form-card input,.form-card select,.form-card textarea{font-weight:600}
+h1,h2,h3,.hero h1,.sh h2{letter-spacing:-.025em}.hero h1{line-height:1.05}.price,.hstats strong,.step b,.no{letter-spacing:0}
+:root{--lg:rgba(255,255,255,.07);--lgb:rgba(255,255,255,.18);--lsh:0 14px 44px rgba(0,0,0,.4);--lhi:rgba(255,255,255,.28)}
+:root[data-theme="light"]{--lg:rgba(255,255,255,.55);--lgb:rgba(255,255,255,.9);--lsh:0 14px 40px rgba(6,121,168,.16);--lhi:rgba(255,255,255,.95)}
+body{background:var(--bg)}
+.liquid{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(120% 90% at 50% 0%,var(--g4),var(--bg) 70%)}
+.liquid i{position:absolute;width:46vmax;height:46vmax;filter:blur(70px);opacity:.55;border-radius:60% 40% 30% 70%/60% 30% 70% 40%;animation:morph 18s ease-in-out infinite,drift 26s ease-in-out infinite}
+.liquid i:nth-child(1){background:#3cc8ff;top:-12vmax;left:-10vmax}
+.liquid i:nth-child(2){background:#2563eb;bottom:-16vmax;right:-12vmax;animation-delay:-6s,-9s}
+.liquid i:nth-child(3){background:#22d3ee;top:38%;left:42%;width:30vmax;height:30vmax;opacity:.35;animation-delay:-11s,-4s}
+:root[data-theme="light"] .liquid{background:radial-gradient(120% 90% at 50% 0%,#e6f6ff,#fff 70%)}
+:root[data-theme="light"] .liquid i{opacity:.4}
+@keyframes morph{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6vmax,5vmax) rotate(40deg)}}
+.glass,.card,.hstats,.tile,.theme-btn,.btn.ghost,.pf-filter button,nav.scrolled{background:var(--lg);border:1px solid var(--lgb);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 1px 0 var(--lhi),inset 0 -1px 0 rgba(255,255,255,.05),var(--lsh)}
+.glass,.card{border-radius:26px;position:relative;overflow:hidden}
+.glass::before,.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,var(--lhi),transparent 38%);opacity:.35;pointer-events:none}
+.hstats{border-radius:26px;padding:8px 26px}.hstats>div:first-child{border-top:0}
+.tile{border-radius:24px}.tile .art{border-radius:inherit}
+nav.scrolled{border-bottom:1px solid var(--lgb)}
+.btn{border-radius:999px;background:linear-gradient(180deg,var(--accent2),var(--accent));border:1px solid var(--lhi);box-shadow:inset 0 1px 0 var(--lhi),0 10px 28px rgba(60,200,255,.35)}
+.btn.wa{background:linear-gradient(180deg,var(--text),var(--muted));color:var(--bg)}
+.btn.ghost{background:var(--lg);color:var(--text)}
+.btn:hover{transform:translateY(-3px) scale(1.03);opacity:1}
+.pf-filter button{border-radius:999px}.pf-filter button.on{background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--accent-t);border-color:var(--lhi)}
+.form-card input,.form-card select,.form-card textarea,.track-box input{background:rgba(255,255,255,.06);border:1px solid var(--lgb);border-radius:16px;box-shadow:inset 0 1px 0 var(--lhi)}
+:root[data-theme="light"] .form-card input,:root[data-theme="light"] .form-card select,:root[data-theme="light"] .form-card textarea,:root[data-theme="light"] .track-box input{background:rgba(255,255,255,.7)}
+.ico{border-radius:16px;background:var(--lg);box-shadow:inset 0 1px 0 var(--lhi)}
+.date{border-radius:999px;background:var(--lg)}
+.step{background:var(--lg);border:1px solid var(--lgb);border-radius:24px;padding:22px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 var(--lhi),var(--lsh)}
+.logo-icon{border-radius:12px;background:linear-gradient(180deg,var(--accent2),var(--accent));box-shadow:inset 0 1px 0 var(--lhi)}
+footer{border-top:1px solid var(--lgb)}
+@media (prefers-reduced-motion:reduce){.liquid i{animation:none}}
+.tile .phd{width:84px;height:84px;border-radius:22px;background:var(--accent);color:var(--accent-t);display:grid;place-items:center;font-weight:800;font-size:38px}
+.tile .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* ===== animations ===== */
+.prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--accent2),var(--accent));box-shadow:0 0 12px var(--accent);pointer-events:none}
+nav.hide{transform:translateY(-110%)}
+@keyframes rise{from{opacity:0;transform:translateY(36px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes glow{50%{box-shadow:0 0 36px color-mix(in srgb,var(--accent) 50%,transparent)}}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hero .reveal>*{opacity:0;animation:rise .95s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .reveal>*:nth-child(1){animation-delay:.1s}.hero .reveal>*:nth-child(2){animation-delay:.25s}.hero .reveal>*:nth-child(3){animation-delay:.4s}.hero .reveal>*:nth-child(4){animation-delay:.55s}
+.hstats>div{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.hstats>div:nth-child(1){animation-delay:.5s}.hstats>div:nth-child(2){animation-delay:.65s}.hstats>div:nth-child(3){animation-delay:.8s}
+.hero h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.logo-icon{animation:bob 4s ease-in-out infinite}
+.sh{position:relative}.sh::before{content:"";position:absolute;top:-1px;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),transparent);transition:width 1.4s ease}.sh.in::before{width:100%}
+.card::after,.tile::after,.step::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 24%,transparent),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.step{position:relative;overflow:hidden}
+.card:hover::after,.tile:hover::after,.step:hover::after{opacity:1}
+.card,.tile{will-change:transform;transition:transform .25s ease-out,border-color .3s,box-shadow .35s}
+.ico{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.card:hover .ico{transform:translateY(-4px) rotate(-8deg) scale(1.08)}
+.card[style*="2px solid"]{animation:glow 3.2s ease-in-out infinite}
+.marquee:hover .track{animation-play-state:paused}
+.btn{position:relative;overflow:hidden;translate:var(--tx,0) var(--ty,0);transition:transform .25s,translate .2s ease-out,opacity .25s}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .65s ease-out;pointer-events:none}
+.theme-btn svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.theme-btn:hover svg{transform:rotate(90deg) scale(1.1)}
+.links a{position:relative}.links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--accent);transition:width .3s}.links a:hover::after{width:100%}
+.pf-filter button{transition:transform .25s,background .3s,color .3s,border-color .3s}.pf-filter button:hover{transform:translateY(-2px)}
+.step b{transition:transform .5s}.step:hover b{transform:scale(1.15);transform-origin:left}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.hero .reveal>*{opacity:1}}
+.tile:nth-child(1){animation-delay:0.07s}.tile:nth-child(2){animation-delay:0.14s}.tile:nth-child(3){animation-delay:0.21s}.tile:nth-child(4){animation-delay:0.28s}.tile:nth-child(5){animation-delay:0.35s}.tile:nth-child(6){animation-delay:0.42s}.tile:nth-child(7){animation-delay:0.49s}.tile:nth-child(8){animation-delay:0.56s}.tile:nth-child(9){animation-delay:0.63s}.tile:nth-child(10){animation-delay:0.70s}.tile:nth-child(11){animation-delay:0.77s}.tile:nth-child(12){animation-delay:0.84s}
+.tile{animation-fill-mode:backwards!important}
+</style>
+</head>
+<body>
+<div class="liquid" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="prog" id="prog"></div>
+<nav id="nav">
+  <a class="logo" href="#top"><span class="logo-icon">S</span>SINGHA</a>
+  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#order">Order</a></div>
+  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</nav>
+<section class="hero" id="top">
+  <div class="reveal">
+    <span class="eyebrow" id="eyebrow">Graphic Design Studio</span>
+    <h1><span id="hero1">Your Idea.</span><br><em id="hero2">We Design It Beautifully.</em></h1>
+    <p id="heroText">Logo, Poster, Social Post, Business Card - All Professional Designs. 24H Delivery, From Rs.500.</p>
+    <div class="cta"><a class="btn" href="#order">Order Now</a><a class="btn ghost" href="track.html">Track Order</a></div>
+  </div>
+  <div class="hstats reveal d2"><div><strong data-count="100">0</strong><span>Happy Clients</span></div><div><strong data-count="500">0</strong><span>Designs Done</span></div><div><strong data-count="24">0</strong><span>Hour Delivery</span></div></div>
+</section>
+<div class="marquee"><div class="track"><span>Logo Design</span><span>Poster / Flyer</span><span>Social Media Post</span><span>Business Card</span><span>Banner / Thumbnail</span><span>Packaging</span><span>Branding</span><span>Menu Design</span><span>Logo Design</span><span>Poster / Flyer</span><span>Social Media Post</span><span>Business Card</span><span>Banner / Thumbnail</span><span>Packaging</span><span>Branding</span><span>Menu Design</span></div></div>
+
+<section id="work"><div class="sh reveal"><span class="no">01</span><h2>Our Work</h2><p>Real Clients, Real Results.</p></div>
+  <div class="pf-filter reveal d1"><button class="on" data-f="all">All</button><button data-f="logo">Logo</button><button data-f="poster">Poster</button><button data-f="branding">Branding</button><button data-f="social">Social</button><button data-f="print">Print</button></div>
+  <div class="pf" id="pf">
+    <figure class="tile tall" data-cat="logo"><div class="art" style="background:radial-gradient(circle at 30% 20%,var(--g4),var(--g3))"><div style="width:96px;height:96px;border-radius:50%;border:6px solid var(--accent);display:grid;place-items:center;font:900 44px 'Plus Jakarta Sans',sans-serif;color:var(--accent)">T</div></div><figcaption><small>LOGO</small><b>Tech Logo</b></figcaption></figure>
+    <figure class="tile " data-cat="poster"><div class="art" style="background:var(--accent)"><div style="text-align:center;color:var(--accent-t)"><div style="font:900 44px/1 'Plus Jakarta Sans',sans-serif">SALE</div><div style="font:700 12px 'Plus Jakarta Sans';letter-spacing:.2em;margin-top:6px">UP TO 50% OFF</div></div></div><figcaption><small>POSTER</small><b>SALE Poster</b></figcaption></figure>
+    <figure class="tile wide" data-cat="branding"><div class="art" style="background:radial-gradient(circle at 30% 20%,var(--g4),var(--g3))"><div style="display:flex;gap:10px"><i style="width:54px;height:54px;border-radius:12px;background:var(--accent)"></i><i style="width:54px;height:54px;border-radius:12px;background:var(--accent2)"></i><i style="width:54px;height:54px;border-radius:12px;background:var(--text)"></i><i style="width:54px;height:54px;border-radius:12px;border:2px solid var(--accent)"></i></div></div><figcaption><small>BRANDING</small><b>Cafe Branding</b></figcaption></figure>
+    <figure class="tile " data-cat="social"><div class="art" style="background:radial-gradient(circle at 30% 20%,var(--g4),var(--g3))"><div style="width:56%;aspect-ratio:1;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:var(--accent-t);font:900 26px 'Plus Jakarta Sans',sans-serif">NEW</div></div><figcaption><small>SOCIAL POST</small><b>Instagram Post</b></figcaption></figure>
+    <figure class="tile " data-cat="print"><div class="art" style="background:radial-gradient(circle at 30% 20%,var(--g4),var(--g3))"><div style="width:130px;height:78px;border-radius:8px;border:2px solid var(--accent);padding:10px;display:flex;flex-direction:column;justify-content:space-between"><b style="font:900 14px 'Plus Jakarta Sans',sans-serif;color:var(--accent)">SINGHA</b><i style="height:3px;width:60%;background:var(--text);opacity:.6"></i></div></div><figcaption><small>PRINT</small><b>Business Card</b></figcaption></figure>
+    <figure class="tile " data-cat="logo"><div class="art" style="background:radial-gradient(circle at 30% 20%,var(--g4),var(--g3))"><div style="width:84px;height:84px;border-radius:18px;background:var(--accent);display:grid;place-items:center;font:900 40px 'Plus Jakarta Sans',sans-serif;color:var(--accent-t)">C</div></div><figcaption><small>LOGO</small><b>Clothing Logo</b></figcaption></figure>
+    <figure class="tile wide" data-cat="social"><div class="art" style="background:radial-gradient(circle at 30% 20%,var(--g4),var(--g3))"><div style="display:flex;align-items:center;gap:14px"><span style="width:46px;height:46px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:var(--accent-t)"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><b style="font:900 28px 'Plus Jakarta Sans',sans-serif;letter-spacing:.1em;color:var(--text)">YOUR BRAND</b></div></div><figcaption><small>BANNER</small><b>YouTube Banner</b></figcaption></figure>
+    <figure class="tile tall" data-cat="print"><div class="art" style="background:radial-gradient(circle at 30% 20%,var(--g4),var(--g3))"><div style="width:84px;height:120px;border-radius:10px;border:3px solid var(--accent);display:grid;place-items:center;text-align:center"><div><div style="font:900 15px 'Plus Jakarta Sans',sans-serif;color:var(--accent)">SINGHA</div><div style="width:34px;height:3px;background:var(--text);margin:8px auto 0;opacity:.6"></div></div></div></div><figcaption><small>PACKAGING</small><b>Product Label</b></figcaption></figure>
+  </div>
+  <p style="text-align:center;margin-top:26px"><a class="btn wa" href="https://wa.me/94775979930?text=Hi%20SINGHA!%20I%20want%20to%20see%20more%20designs">See More on WhatsApp</a></p>
+</section>
+
+<section id="services">
+  <div class="sh reveal"><span class="no">02</span><h2>What We Do</h2><p>Your Business needs the right Design. Choose one.</p></div>
+  <div class="grid" id="designGrid">
+    <div class="glass card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/></svg></div><h3>Logo Design</h3><p>Memorable Logo for your Brand.</p><span class="price">From Rs.1,500</span></div>
+    <div class="glass card reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11 14 3v7h7l-11 8v-7H3z"/></svg></div><h3>Poster / Flyer</h3><p>Shop, Event, Offer Poster - Eye-catching.</p><span class="price">From Rs.800</span></div>
+    <div class="glass card reveal d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4zM2 20h20v2H2z"/></svg></div><h3>Social Media Post</h3><p>Post, Story, Reel Cover to Grow your Page.</p><span class="price">From Rs.500</span></div>
+    <div class="glass card reveal d3"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20 4H4v16h16zM8 8h8v2H8zM8 12h8v2H8z"/></svg></div><h3>Business Card</h3><p>Print Ready Business Card - Premium Look.</p><span class="price">From Rs.1,000</span></div>
+    <div class="glass card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM4 7l8 6 8-6z"/></svg></div><h3>Banner / Thumbnail</h3><p>YouTube, FB Cover, Shop Banner.</p><span class="price">From Rs.700</span></div>
+    <div class="glass card reveal d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 8 12 2 3 8v8l9 6 9-6zM12 4l7 4.5L12 13 5 8.5z"/></svg></div><h3>Packaging</h3><p>Product Label, Box, Sticker Design.</p><span class="price">From Rs.2,500</span></div>
+  </div>
+</section>
+
+<section id="process"><div class="sh reveal"><span class="no">03</span><h2>How It Works</h2><p>Four simple steps from idea to finished design.</p></div>
+  <div class="steps"><div class="step reveal"><b>01</b><h3>Choose a Design</h3><p>Pick the service you need.</p></div><div class="step reveal d1"><b>02</b><h3>Submit Your Order</h3><p>Fill in the short form.</p></div><div class="step reveal d2"><b>03</b><h3>Get Your Tracking Code</h3><p>Follow progress live anytime.</p></div><div class="step reveal d3"><b>04</b><h3>Receive in 24H</h3><p>Final files, revisions included.</p></div></div></section>
+
+<section id="pricing"><div class="sh reveal"><span class="no">04</span><h2>Pricing</h2><p>Simple Pricing, No Hidden Charges.</p></div>
+  <div class="grid" id="pricingGrid">
+    <div class="glass card reveal"><span class="date">BASIC</span><h3>Single Design - Rs.800</h3><p>1 Design<br>2 Revisions<br>24H Delivery<br>All Files (PNG / JPG / PDF)</p><br><a class="btn" href="#order" style="width:100%;text-align:center">Order This</a></div>
+    <div class="glass card reveal d1" style="border:2px solid var(--accent)"><span class="date" style="background:var(--accent);color:var(--accent-t)">MOST POPULAR</span><h3>Business Pack - Rs.1,999</h3><p>Logo + Poster + 3 Posts<br>Unlimited Revisions<br>Priority Delivery<br>All Files + Source File</p><br><a class="btn gold" href="#order" style="width:100%;text-align:center">Order This</a></div>
+    <div class="glass card reveal d2"><span class="date">MONTHLY</span><h3>Monthly Plan - Rs.8,000/mo</h3><p>15 Social Posts<br>Priority Support<br>Monthly Branding<br>Cancel Anytime</p><br><a class="btn" href="#order" style="width:100%;text-align:center">Order This</a></div>
+  </div>
+</section>
+
+<section id="track"><div class="glass track-box reveal" style="max-width:640px;margin:0 auto;text-align:center;padding:40px 28px"><h2 style="margin:0">Track Your Order</h2><p style="color:var(--muted)">Enter your tracking code - Ex: SG-2481</p><input id="trackCode" placeholder="SG-XXXX" maxlength="10"><button class="btn" style="width:100%" onclick="goTrack()">Track My Order</button><p style="font-size:13px;color:var(--muted);margin-top:12px">Lost your code? Message us on WhatsApp - 077 59 79 930</p></div></section>
+
+<section id="order"><div class="sh reveal"><span class="no">05</span><h2>Order Your Design</h2><p>Fill in the form - your order is saved, you receive a Tracking Code, and the details are sent to us on WhatsApp.</p></div>
+  <div class="form-grid">
+    <div class="glass form-card reveal"><form id="briefForm"><label>Full Name *</label><input id="name" placeholder="Ex: Sasanka" required><label>WhatsApp Number *</label><input id="phone" placeholder="07XXXXXXXX" required><label>Business Name</label><input id="business" placeholder="Ex: Sasanka Designs"><label>Select Your Design *</label><div class="checks"><label><input type="checkbox" name="service[]" value="Logo Design"> Logo Design</label><label><input type="checkbox" name="service[]" value="Poster / Flyer"> Poster / Flyer</label><label><input type="checkbox" name="service[]" value="Business Card"> Business Card</label><label><input type="checkbox" name="service[]" value="Social Media Post"> Social Media Post</label><label><input type="checkbox" name="service[]" value="Banner / Thumbnail"> Banner / Thumbnail</label></div><label>Budget</label><select id="budget"><option>Below Rs.1000</option><option>Rs.1000 - Rs.3000</option><option>Rs.3000 - Rs.5000</option><option>Above Rs.5000</option></select><label>Needed Date *</label><input type="date" id="deadline" required><label>Details</label><textarea id="details" placeholder="Shop name? Colours? Style?"></textarea><button type="submit" class="btn wa" style="width:100%;margin-top:14px" id="orderBtn">SUBMIT - Get Tracking Code + WhatsApp</button><div id="orderMsg" style="text-align:center;font-weight:700;margin-top:10px;min-height:20px"></div></form></div>
+    <div class="glass form-card reveal d1"><h3 style="margin-top:0">Why SINGHA?</h3><p style="color:var(--muted)">Fast: 24H Delivery<br><br>Professional: 100+ Clients<br><br>Easy: Order directly on WhatsApp<br><br>Revisions: Perfected until you are happy<br><br>Tracking: Check your order status live</p><hr style="border:1px solid var(--glass-b)"><div class="row"><b>WhatsApp</b><span class="ph1">077 59 79 930</span></div><div class="row"><b>Delivery</b><span>24 Hours</span></div><div class="row"><b>Music Site</b><span><a href="music.html" style="color:var(--accent);font-weight:800">SINGHA Music</a></span></div></div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="sh reveal"><span class="no">06</span><h2>What Our Customers Say</h2><p><span class="st-inline"><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg></span> 4.9 / 5 - 100+ Happy Clients - Real Reviews</p></div>
+  <div class="grid" id="reviewGrid">
+    <div class="glass card reveal"><div class="rev-top"><div class="rev-avatar">N</div><div><div class="rev-name">Nimesh K.</div><div class="rev-meta">Logo Design • Colombo</div></div></div><div class="rev-stars"><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg></div><p class="rev-text">"The logo is super! Perfect for my shop, and I got it within 24 hours. Highly recommended!"</p></div>
+    <div class="glass card reveal d1"><div class="rev-top"><div class="rev-avatar">T</div><div><div class="rev-name">Tharushi F.</div><div class="rev-meta">Poster • Kandy</div></div></div><div class="rev-stars"><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg></div><p class="rev-text">"Many customers came in after seeing the poster. The design is beautiful. Thank you SINGHA!"</p></div>
+    <div class="glass card reveal d2"><div class="rev-top"><div class="rev-avatar">S</div><div><div class="rev-name">Sasanka D.</div><div class="rev-meta">Monthly Plan • Galle</div></div></div><div class="rev-stars"><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg></div><p class="rev-text">"I took the monthly plan. So easy, everything handled on WhatsApp. Best service!"</p></div>
+    <div class="glass card reveal"><div class="rev-top"><div class="rev-avatar">K</div><div><div class="rev-name">Kavindu P.</div><div class="rev-meta">Business Card • Moratuwa</div></div></div><div class="rev-stars"><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg></div><p class="rev-text">"The printed business card has a real premium look. Excellent quality. Value for money!"</p></div>
+    <div class="glass card reveal d1"><div class="rev-top"><div class="rev-avatar">A</div><div><div class="rev-name">Anudi S.</div><div class="rev-meta">Social Post • Negombo</div></div></div><div class="rev-stars"><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg></div><p class="rev-text">"My page reach went up thanks to these posts. Very creative designs. Will order again!"</p></div>
+    <div class="glass card reveal d2"><div class="rev-top"><div class="rev-avatar">D</div><div><div class="rev-name">Dilshan R.</div><div class="rev-meta">Branding • Colombo</div></div></div><div class="rev-stars"><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg></div><p class="rev-text">"Took the full branding pack - Logo + Menu + Posts. Everything done perfectly. Super team!"</p></div>
+  </div>
+  <p style="text-align:center;margin-top:26px"><a class="btn wa" href="https://wa.me/94775979930?text=Hi%20SINGHA!%20I%20want%20to%20leave%20a%20review"><svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg> Leave a Review on WhatsApp</a></p>
+</section>
+
+<footer><div class="fw">SINGHA</div>
+<div><a href="music.html">SINGHA Music</a><a href="track.html">Track Order</a><a href="#reviews">Reviews</a><a href="admin.html" style="color:var(--muted);font-weight:500">Admin</a></div>
+<p style="margin-top:18px">© 2026 - 2027 SINGHA | Graphic Design | WhatsApp: <span class="ph1">077 59 79 930</span></p></footer>
+
+<script>
+const firebaseConfig={apiKey:"AIzaSyCvWm00k4DJedp6BF7CMrq-bEike94Y0w",authDomain:"renderflow-c9879.firebaseapp.com",projectId:"renderflow-c9879",storageBucket:"renderflow-c9879.firebasestorage.app",messagingSenderId:"904377594976",appId:"1:904377594976:web:8221ce407fcd78c565bf05",measurementId:"G-2T4D4GF47N"};
+try{firebase.initializeApp(firebaseConfig);}catch(e){}
+var db=null; try{db=firebase.firestore();}catch(e){}
+var STAR='<svg class="st" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01z"/></svg>',SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+var WA1='94775979930';
+function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML}
+function ea(t){return esc(t).replace(/"/g,'&quot;')}
+function wn(p){p=(p||'').replace(/\D/g,'');if(p[0]==='0')p='94'+p.slice(1);return p}
+function makeCode(){ return 'SG-'+Math.floor(1000+Math.random()*9000); }
+(function(){var nav=document.getElementById('nav');function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40)}window.addEventListener('scroll',onScroll,{passive:true});onScroll();var els=document.querySelectorAll('.reveal');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add('in')})}document.querySelectorAll('[data-count]').forEach(function(el){var end=+el.getAttribute('data-count'),t0=null;function step(t){if(!el.hasAttribute("data-count"))return;if(!t0)t0=t;var p=Math.min((t-t0)/1800,1);el.textContent=Math.floor(end*(1-Math.pow(1-p,3)))+'+';if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);});})();
+function goTrack(){var c=document.getElementById('trackCode').value.trim().toUpperCase();if(!c){alert('Please enter your tracking code - Ex: SG-2481');return;}window.location.href='track.html?code='+encodeURIComponent(c);}
+function toggleTheme(){var r=document.documentElement;var cur=r.getAttribute('data-theme')||'dark';var n=cur==='dark'?'light':'dark';r.setAttribute('data-theme',n);localStorage.setItem('rf_theme',n);document.getElementById('themeBtn').innerHTML=n==='dark'?SUN:MOON;}
+(function(){var s=localStorage.getItem('rf_theme')||'dark';document.documentElement.setAttribute('data-theme',s);document.getElementById('themeBtn').innerHTML=s==='dark'?SUN:MOON;})();
+function loadSite(){
+  if(!db) return;
+  db.collection('site').doc('main').get().then(function(d){
+    if(!d.exists) return;
+    var s=d.data();
+    if(s.hero1) document.getElementById('hero1').innerText=s.hero1;
+if(s.eyebrow)document.getElementById('eyebrow').innerText=s.eyebrow;
+if(s.heroText)document.getElementById('heroText').innerText=s.heroText;
+if(s.stats&&s.stats.length){var sd=document.querySelectorAll('.hstats>div');s.stats.slice(0,3).forEach(function(x,i){if(sd[i]){var st=sd[i].querySelector('strong');st.removeAttribute('data-count');st.innerText=x.num+'+';sd[i].querySelector('span').innerText=x.label}})}
+if(s.marquee&&s.marquee.length){document.querySelector('.marquee .track').innerHTML=s.marquee.concat(s.marquee).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')}
+if(s.portfolio&&s.portfolio.length){document.getElementById('pf').innerHTML=[].concat(s.portfolio).sort(function(a,b){return (a.order||0)-(b.order||0)}).map(function(x){
+  var art=x.image?'<img src="'+ea(x.image)+'" alt="'+ea(x.title)+'" loading="lazy">':'<div class="phd">'+esc((x.title||'?').charAt(0).toUpperCase())+'</div>';
+  return '<figure class="tile '+ea(x.size||'')+'" data-cat="'+ea(x.cat||'logo')+'"><div class="art" style="background:radial-gradient(circle at 30% 20%,var(--g4),var(--g3))">'+art+'</div><figcaption><small>'+esc((x.cat||'').toUpperCase())+'</small><b>'+esc(x.title)+'</b></figcaption></figure>'}).join('')}
+if(s.phone1&&wn(s.phone1)!=='94715375553'){WA1=wn(s.phone1);document.querySelectorAll('.ph1').forEach(function(e){e.innerText=s.phone1});document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+WA1)})}
+if(s.phone2){document.querySelectorAll('.ph2').forEach(function(e){e.innerText=s.phone2})}
+    if(s.hero2) document.getElementById('hero2').innerText=s.hero2;
+    if(s.designs && s.designs.length){
+      var ds=[].concat(s.designs).sort(function(a,b){return (a.order||0)-(b.order||0);});
+      document.getElementById('designGrid').innerHTML=ds.map(function(x){return '<div class="glass card reveal in"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/></svg></div>'+(x.badge?'<span class="date">'+x.badge+'</span>':'')+'<h3>'+x.name+'</h3><p>'+(x.desc||'')+'</p><span class="price">'+x.price+'</span></div>';}).join('');
+    }
+    if(s.pricing && s.pricing.length){
+      var ps=[].concat(s.pricing).sort(function(a,b){return (a.order||0)-(b.order||0);});
+      document.getElementById('pricingGrid').innerHTML=ps.map(function(x){return '<div class="glass card reveal in"><span class="date">'+x.name+'</span><h3>'+x.name+' - '+x.price+'</h3><p>'+(x.old?'<s style="color:var(--muted)">'+x.old+'</s> ':'')+(x.desc||'')+'</p><br><a class="btn" href="#order" style="width:100%;text-align:center">Order This</a></div>';}).join('');
+    }
+    if(s.reviews && s.reviews.length){
+      var rs=[].concat(s.reviews).sort(function(a,b){return (a.order||0)-(b.order||0);});
+      document.getElementById('reviewGrid').innerHTML=rs.map(function(x,i){return '<div class="glass card reveal in"><div class="rev-top"><div class="rev-avatar">'+(x.name||'?').charAt(0).toUpperCase()+'</div><div><div class="rev-name">'+x.name+'</div><div class="rev-meta">'+(x.service||'')+' • '+(x.city||'')+'</div></div></div><div class="rev-stars">'+STAR.repeat(x.stars||5)+'</div><p class="rev-text">"'+x.text+'"</p></div>';}).join('');
+    }
+  }).catch(function(e){console.log(e);});
+}
+loadSite();
+document.getElementById('briefForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name=document.getElementById('name').value.trim();
+  var phone=document.getElementById('phone').value.trim();
+  var business=document.getElementById('business').value||"-";
+  var budget=document.getElementById('budget').value;
+  var deadline=document.getElementById('deadline').value;
+  var details=document.getElementById('details').value||"-";
+  var s=[...document.querySelectorAll('input[name="service[]"]')].filter(b=>b.checked).map(b=>b.value);
+  if(s.length==0){alert('Please select one design!');return;}
+  var code=makeCode();
+  var btn=document.getElementById('orderBtn'); btn.innerText='Saving...'; btn.disabled=true;
+  var orderObj={name:name,phone:phone,business:business,designs:s.join(", "),budget:budget,date:deadline,details:details,code:code,status:'Pending',createdAt:new Date().toISOString()};
+  function afterSave(){
+    document.getElementById('orderMsg').innerHTML='Order Saved! Tracking Code: <b>'+code+'</b> - <a href="track.html?code='+code+'" style="color:var(--accent);font-weight:800">Track Here</a>';
+    var msg="*NEW ORDER - SINGHA*%0A%0A*Tracking Code:* "+code+"%0A*Name:* "+name+"%0A*Phone:* "+phone+"%0A*Business:* "+business+"%0A%0A*Designs:* "+s.join(", ")+"%0A*Budget:* "+budget+"%0A*Date:* "+deadline+"%0A%0A*Details:* "+details;
+    window.open("https://wa.me/"+WA1+"?text="+msg,'_blank');
+    btn.innerText='SUBMIT - Get Tracking Code + WhatsApp'; btn.disabled=false;
+  }
+  if(db){
+    db.collection('orders').add(orderObj).then(function(){
+      db.collection('customers').add({name:name,phone:phone,business:business,createdAt:new Date().toISOString()}).catch(function(){});
+      afterSave();
+    }).catch(function(err){
+      document.getElementById('orderMsg').innerText='Firebase Error: '+err.message;
+      afterSave();
+    });
+  } else { afterSave(); }
+});
+</script>
+<script>
+document.querySelectorAll('.pf-filter button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.pf-filter button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+var f=b.dataset.f;document.querySelectorAll('#pf .tile').forEach(function(t){t.classList.toggle('hide',f!=='all'&&t.dataset.cat!==f)})})});
+</script>
+<script>
+(function(){
+var fine=matchMedia('(pointer:fine)').matches,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var pr=document.getElementById('prog'),nav=document.getElementById('nav'),ly=0;
+addEventListener('scroll',function(){var h=document.documentElement,y=h.scrollTop;if(pr)pr.style.width=(y/((h.scrollHeight-h.clientHeight)||1)*100)+'%';if(nav&&!rm)nav.classList.toggle('hide',y>ly+4&&y>240);if(y<ly-4)nav&&nav.classList.remove('hide');ly=y},{passive:true});
+if(rm)return;
+function cl(e,s){return e.target.closest&&e.target.closest(s)}
+document.addEventListener('mousemove',function(e){
+  var t=cl(e,'.card,.tile,.step');
+  if(t){var r=t.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;t.style.setProperty('--mx',x+'px');t.style.setProperty('--my',y+'px');
+    if(fine&&!t.classList.contains('step')){t.style.transform='perspective(900px) rotateX('+(((y/r.height)-.5)*-8)+'deg) rotateY('+(((x/r.width)-.5)*8)+'deg) translateY(-4px)'}}
+  var b=cl(e,'.btn');if(b&&fine){var q=b.getBoundingClientRect();b.style.setProperty('--tx',((e.clientX-q.left-q.width/2)*.22)+'px');b.style.setProperty('--ty',((e.clientY-q.top-q.height/2)*.3)+'px')}
+},{passive:true});
+document.addEventListener('mouseout',function(e){
+  var t=cl(e,'.card,.tile');if(t&&!t.contains(e.relatedTarget))t.style.transform='';
+  var b=cl(e,'.btn');if(b&&!b.contains(e.relatedTarget)){b.style.removeProperty('--tx');b.style.removeProperty('--ty')}
+});
+document.addEventListener('click',function(e){var b=cl(e,'.btn');if(!b)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='ripple';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},700)});
+})();
+</script>
+</body>
+</html>
