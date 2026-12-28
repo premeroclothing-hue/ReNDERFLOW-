@@ -238,7 +238,7 @@ var ST=['Pending','Confirmed','In Progress','Review','Completed','Cancelled'];
 var orders=[],custs=[],started=false,SD={};
 function unlock(){
   var g=document.getElementById('gerr');g.innerText='';
-  firebase.auth().signInWithEmailAndPassword(document.getElementById('email').value.trim(),document.getElementById('pin').value).catch(function(e){g.innerText=e.code==='auth/network-request-failed'?'Network error':'Wrong email or password'});
+  firebase.auth().signInWithEmailAndPassword(document.getElementById('email').value.trim(),document.getElementById('pin').value).catch(function(e){g.innerText=e.code==='auth/network-request-failed'?'Network error':'Wrong email or password ('+e.code+')'});
 }
 function logout(){firebase.auth().signOut().then(function(){location.reload()})}
 document.getElementById('pin').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
