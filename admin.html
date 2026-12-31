@@ -203,7 +203,7 @@ nav,nav.scrolled{background:var(--bg)!important}
 <button class="nv" onclick="logout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Log out</span></button>
 <a class="nv" href="index.html" target="_blank"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg><span>View site</span></a>
 <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme"></button></aside>
-<main class="main"><div class="top"><h1 id="ttl">Overview</h1><div class="live"><i></i>Live</div></div>
+<main class="main"><div class="top"><h1 id="ttl">Overview</h1><span class="ny-hi">Happy New Year 2027</span><div class="live"><i></i>Live</div></div>
 <div class="view on" id="v_overview"><div class="stats" id="stats"></div><div class="two"><div class="glass pn"><h3>Orders - last 7 days</h3><div class="bars" id="bars"></div></div><div class="glass pn"><h3>Recent orders</h3><div id="recent"></div></div></div></div>
 <div class="view" id="v_orders"><div class="fl"><input id="q" placeholder="Search code, name, phone, design..." oninput="rOrders()"><select id="sf" onchange="rOrders()"><option value="">All statuses</option></select></div><div class="ol" id="ol"></div></div>
 <div class="view" id="v_customers"><div class="cg" id="cg"></div></div>
@@ -362,6 +362,38 @@ function saveDel(){
 }
 function cu(e){var to=+e.innerText,t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/900,1);e.innerText=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.btn,.pb.pri');if(!b)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='ripple';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},700)});
+</script>
+<style>
+#nyL,#nyfx,.ny-hi{display:none}
+.newyear #nyL{display:flex;position:fixed;inset:0 0 auto;z-index:200;justify-content:space-around;border-top:1px solid rgba(60,200,255,.5);pointer-events:none}
+#nyL i{width:6px;height:9px;margin-top:4px;border-radius:50%;background:#f2cc7a;box-shadow:0 0 9px 2px rgba(242,204,122,.55);animation:nytw 2.8s ease-in-out infinite}
+#nyL i:nth-child(even){background:#3cc8ff;box-shadow:0 0 9px 2px rgba(60,200,255,.55);margin-top:8px;animation-delay:-1.4s}
+@keyframes nytw{50%{opacity:.35}}
+.newyear #nyfx{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:190;pointer-events:none}
+.newyear .ny-hi{display:inline-block;margin-left:auto;margin-right:14px;color:var(--accent);font-weight:800;font-size:14px}
+</style>
+<div id="nyL" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<canvas id="nyfx" aria-hidden="true"></canvas>
+<script>
+(function(){
+if(Date.now()>=new Date(2027,0,15))return;
+document.documentElement.classList.add('newyear');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var c=document.getElementById('nyfx'),x=c.getContext('2d'),P=[],on=false;
+c.width=innerWidth;c.height=innerHeight;
+function burst(){
+  var bx=c.width*(.15+Math.random()*.7),by=c.height*(.15+Math.random()*.3),col=Math.random()<.6?'#3cc8ff':'#a2e4ff';
+  for(var i=0;i<40;i++){var a=i/40*6.283,v=1+Math.random()*2.4;P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col})}
+  if(!on){on=true;requestAnimationFrame(draw)}
+}
+function draw(){
+  x.clearRect(0,0,c.width,c.height);x.lineWidth=2;
+  P=P.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+.03;p.l-=.014;if(p.l<=0)return false;
+    x.globalAlpha=p.l;x.strokeStyle=p.c;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*4,p.y-p.vy*4);x.stroke();return true});
+  if(P.length)requestAnimationFrame(draw);else on=false;
+}
+for(var i=0;i<6;i++)setTimeout(burst,i*500); // once per page load, then stays quiet
+})();
 </script>
 </body>
 </html>
