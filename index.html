@@ -147,14 +147,39 @@ nav.hide{transform:translateY(-110%)}
 nav,nav.scrolled{background:var(--bg)!important}
 .card,.tile{will-change:auto!important}
 </style>
+<style id="ny-css">
+/* ===== New Year 2027 ===== */
+:root{--gold:#f2cc7a}:root[data-theme="light"]{--gold:#93660f}
+.ny-lights,#nyfx{display:none}
+html.newyear .ny-lights{display:flex}html.newyear #nyfx{display:block}
+#nyfx{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+.ny-lights{position:absolute;left:0;right:0;top:100%;justify-content:space-around;border-top:1px solid color-mix(in srgb,var(--gold) 45%,transparent);pointer-events:none;transition:opacity .3s}
+.ny-lights i{width:7px;height:10px;margin-top:5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--gold);box-shadow:0 0 10px 2px color-mix(in srgb,var(--gold) 55%,transparent);position:relative;animation:nytw 2.8s ease-in-out infinite}
+.ny-lights i::before{content:"";position:absolute;bottom:100%;left:3px;width:1px;height:5px;background:var(--gold);opacity:.5}
+.ny-lights i:nth-child(even){background:var(--accent);box-shadow:0 0 10px 2px color-mix(in srgb,var(--accent) 55%,transparent);margin-top:11px;animation-delay:-1.4s}
+.ny-lights i:nth-child(even)::before{height:11px}
+nav.hide .ny-lights{opacity:0}
+@keyframes nytw{50%{opacity:.35}}
+@media (max-width:820px){.ny-lights i:nth-child(n+15){display:none}}
+.ny-wish{display:none}
+html.newyear .ny-wish{display:block;margin-top:28px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--accent) 45%,transparent);max-width:520px;color:var(--accent);font-weight:800;font-size:20px;line-height:1.4;animation-delay:.7s}
+.hero .reveal>.ny-wish span{display:block;margin-top:4px;color:var(--muted);font-size:15px;font-weight:600}
+.ny-big{display:none}
+html.newyear .hero{position:relative;isolation:isolate}
+html.newyear .ny-big{display:block;max-width:340px;margin:0 auto 18px;pointer-events:none;user-select:none}
+.ny-big svg{display:block;width:100%;height:auto;color:var(--text)}
+.ny-big text{font-family:'Pirata One',serif;fill:currentColor;stroke:var(--bg);stroke-width:5;paint-order:stroke;text-anchor:middle}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap">
 </head>
 <body>
 <div class="liquid" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="prog" id="prog"></div>
 <nav id="nav">
-  <a class="logo" href="#top"><span class="logo-icon">S</span>SINGHA</a>
+  <a class="logo" href="#top"><span class="logo-icon" style="position:relative">S<span id="nyStar" aria-hidden="true" style="display:none;position:absolute;top:-9px;right:-8px;color:#f2b632;font-size:17px;line-height:1">★</span></span>SINGHA</a>
   <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#order">Order</a></div>
   <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <div class="ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </nav>
 <section class="hero" id="top">
   <div class="reveal">
@@ -162,8 +187,23 @@ nav,nav.scrolled{background:var(--bg)!important}
     <h1><span id="hero1">Your Idea.</span><br><em id="hero2">We Design It Beautifully.</em></h1>
     <p id="heroText">Logo, Poster, Social Post, Business Card - All Professional Designs. 24H Delivery, From Rs.500.</p>
     <div class="cta"><a class="btn" href="#order">Order Now</a><a class="btn ghost" href="track.html">Track Order</a></div>
+    <div class="ny-wish">Happy New Year 2027!<span>Wishing you and your business a bright and successful year. From all of us at SINGHA.</span></div>
   </div>
+  <div>
+  <div class="ny-big"><svg viewBox="0 0 320 320" role="img" aria-label="2027">
+<g fill="none" stroke="var(--accent)"><path d="M160 24 292 160 160 296 28 160Z" stroke-width="3"/><path d="M160 40 276 160 160 280 44 160Z" stroke-width="1"/></g>
+<g fill="currentColor"><path d="M160 62C150 30 118 22 98 36C82 48 90 68 106 64C118 60 114 46 104 49C112 34 140 38 160 62Z"/>
+<path d="M128 40C100 16 62 26 40 54C66 40 92 36 120 48Z"/>
+<path d="M160 244C146 272 116 280 96 266C84 256 90 240 104 243C114 246 111 257 103 255C112 270 140 266 160 244Z"/>
+<path d="M92 214C66 230 46 222 30 200C50 212 68 212 84 202Z"/><g transform="matrix(-1 0 0 1 320 0)"><path d="M160 62C150 30 118 22 98 36C82 48 90 68 106 64C118 60 114 46 104 49C112 34 140 38 160 62Z"/>
+<path d="M128 40C100 16 62 26 40 54C66 40 92 36 120 48Z"/>
+<path d="M160 244C146 272 116 280 96 266C84 256 90 240 104 243C114 246 111 257 103 255C112 270 140 266 160 244Z"/>
+<path d="M92 214C66 230 46 222 30 200C50 212 68 212 84 202Z"/></g>
+<path d="M160 4 166 40 160 72 154 40ZM160 316 154 272 160 232 166 272Z"/></g>
+<text x="85" y="192" font-size="112">2</text><text x="133" y="208" font-size="140">0</text><text x="187" y="192" font-size="140">2</text><text x="235" y="208" font-size="112">7</text>
+</svg></div>
   <div class="hstats reveal d2"><div><strong data-count="100">0</strong><span>Happy Clients</span></div><div><strong data-count="500">0</strong><span>Designs Done</span></div><div><strong data-count="24">0</strong><span>Hour Delivery</span></div></div>
+  </div>
 </section>
 <div class="marquee"><div class="track"><span>Logo Design</span><span>Poster / Flyer</span><span>Social Media Post</span><span>Business Card</span><span>Banner / Thumbnail</span><span>Packaging</span><span>Branding</span><span>Menu Design</span><span>Logo Design</span><span>Poster / Flyer</span><span>Social Media Post</span><span>Business Card</span><span>Banner / Thumbnail</span><span>Packaging</span><span>Branding</span><span>Menu Design</span></div></div>
 
@@ -330,6 +370,36 @@ document.addEventListener('mouseout',function(e){
 });
 document.addEventListener('click',function(e){var b=cl(e,'.btn');if(!b)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='ripple';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},700)});
 })()
+</script>
+<script>if(Date.now()<new Date(2027,0,15))document.getElementById('nyStar').style.display='block'</script>
+<canvas id="nyfx" aria-hidden="true"></canvas>
+<script>
+(function(){
+var start=new Date(2027,0,1),end=new Date(2027,0,15);
+if(Date.now()>=end)return; // decorations switch off by themselves
+document.documentElement.classList.add('newyear');
+var $=function(i){return document.getElementById(i)},rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var c=$('nyfx'),x=c.getContext('2d'),P=[],running=false,done=false;
+function size(){var r=Math.min(devicePixelRatio||1,2);c.width=innerWidth*r;c.height=innerHeight*r;x.setTransform(r,0,0,r,0,0)}
+size();addEventListener('resize',size);
+function burst(){
+  if(rm||document.hidden||scrollY>innerHeight*.6)return;
+  var bx=innerWidth*(.12+Math.random()*.76),by=innerHeight*(.14+Math.random()*.28);
+  var css=getComputedStyle(document.documentElement),col=css.getPropertyValue(Math.random()<.6?'--accent':'--accent2');
+  for(var i=0;i<46;i++){var a=i/46*6.283,v=1.2+Math.random()*2.4;P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col})}
+  if(!running){running=true;requestAnimationFrame(draw)}
+}
+function draw(){
+  x.clearRect(0,0,innerWidth,innerHeight);x.lineWidth=2;x.lineCap='round';
+  P=P.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+.03;p.l-=.014;
+    if(p.l<=0)return false;x.globalAlpha=p.l;x.strokeStyle=p.c;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*4,p.y-p.vy*4);x.stroke();return true});
+  if(P.length)requestAnimationFrame(draw);else running=false;
+}
+function show(n){for(var i=0;i<n;i++)setTimeout(burst,i*450)}
+show(3);
+if(start>Date.now())setTimeout(function(){show(8)},start-Date.now());
+setInterval(burst,4500);
+})();
 </script>
 </body>
 </html>
